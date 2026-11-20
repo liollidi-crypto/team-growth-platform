@@ -22,7 +22,7 @@
     var root = body.getAttribute("data-root") || "./";
     if (root !== "" && !root.endsWith("/")) root += "/";
     var tree = window.NAV_TREE || [];
-    var here = normalize(location.pathname);
+    var here = normalize(location.pathname) + location.hash;
 
     function resolve(href) {
       return new URL(root + href, location.href);
@@ -34,7 +34,7 @@
       var url = resolve(page.href);
       a.href = url.href;
       a.textContent = page.title;
-      if (normalize(url.pathname) === here) {
+      if (normalize(url.pathname) + url.hash === here) {
         a.setAttribute("aria-current", "page");
       }
       li.appendChild(a);
