@@ -12,5 +12,8 @@
  *   { title: "Екран", href: "...", children: [ ...сторінки ] }     — сторінка з вкладеними (наприклад, стани)
  */
 window.NAV_TREE = [
-  { title: "Старт", href: "index.html" }
+  { title: "Старт", href: "index.html" },
+  { branch: "Ресерч", pages: [
+    { title: "Дослідження: зведення", href: "research/research.html" }
+  ] }
 ];

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Назва продукту] — Дослідження: зведення кроків 03–06</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <style>
+    :root { color-scheme: dark; --bg:#121416; --panel:#1a1d20; --line:#31363b; --text:#e6e8ea; --muted:#a3abb3; --link:#8fc1ff; --warn:#f0c674; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    /* Сторінка завжди темна, тож і навігатор тут темний незалежно від системної теми. */
+    .repo-nav { --rn-bg:#1a1d20; --rn-border:#31363b; --rn-text:#d6d9dc; --rn-muted:#a3abb3; --rn-hover:#262b30; --rn-current-bg:#343a40; --rn-focus:#8fc1ff; }
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; text-wrap: balance; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 0 0 16px; }
+    h3 { font-size: 18px; margin: 32px 0 8px; }
+    section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+    p, li { max-width: 76ch; }
+    ul, ol { padding-left: 22px; }
+    li + li { margin-top: 4px; }
+    .lead { color: var(--muted); margin: 0 0 8px; }
+    a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+    a:focus-visible, .table:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    code { font-size: .9em; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .unk { color: var(--warn); font-weight: 600; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 24px 0 0; }
+    .toc li { margin: 0; }
+    .table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; }
+    table.wide { min-width: 1040px; }
+    caption { text-align: left; padding: 10px 12px; color: var(--muted); }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+    thead th { background: var(--panel); }
+    tbody th { font-weight: 600; }
+    .num td, .num thead th + th { text-align: center; font-variant-numeric: tabular-nums; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin: 24px 0; }
+    figure { margin: 0; max-width: 720px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body data-root="../">
+<main>
+<h1>Дослідження: зведення кроків 03–06</h1>
+<p class="lead">Зібрано 2026-12-01 з <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/03-competitors.md">03-competitors</a>, <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/04-matrix.md">04-matrix</a>, <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05-benchmark.md">05-benchmark</a>, <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05b-game-experience.md">05b-game-experience</a>, <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/06-patterns.md">06-patterns</a>.</p>
+<p class="lead">Ключові публічні джерела повторно відкрито 2026-12-01. Де результат відрізняється від нотаток, діє цей документ; розбіжності перелічено в кінці.</p>
+<p class="lead">Механізми, патерн і гіпотези — 🟡 пропозиції. Обсяг v1 і правила брифу вони не змінюють.</p>
+<nav aria-label="Секції сторінки"><ul class="toc"><li><a href="#konkurenty">Конкуренти</a></li><li><a href="#benchmark">Бенчмарк</a></li><li><a href="#paterny">Патерни</a></li><li><a href="#vysnovky">Висновки</a></li></ul></nav>
+<section>
+<h2>Як читати джерела</h2>
+<div class="table" tabindex="0" role="region" aria-label="Позначки джерел"><table class=""><caption>Позначки джерел</caption><thead><tr><th scope="col">Позначка</th><th scope="col">Що означає</th></tr></thead><tbody>
+<tr><th scope="row">👤 <strong>власний акаунт</strong></th><td>Побачено після входу у власний акаунт власника продукту</td></tr>
+<tr><th scope="row">🌐 <strong>публічна сторінка</strong></th><td>Відкрито без логіну: сайт, довідка, блог, демо, App Store або їхній скрін</td></tr>
+<tr><th scope="row">📄 <strong>бриф</strong></th><td>Рішення власника продукту з <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></td></tr>
+<tr><th scope="row">💭 <strong>аналіз</strong></th><td>Наше судження на основі наведених фактів, не факт про ринок</td></tr>
+<tr><th scope="row"><span class="unk">дані не підтверджені</span></th><td>Надійного джерела немає, або його не вдалося відкрити</td></tr></tbody></table></div>
+<p><strong>👤 З власного акаунта: нічого.</strong> У нотатках немає жодного спостереження з кабінету, теки <code>research/screens/own/</code> не існує. Усі факти про продукти нижче — 🌐 з публічних сторінок. Демо Boot.dev і вступ Duolingo проходили без входу. Екрани продуктів на промосторінках показують те, що обрав показати вендор.</p>
+</section>
+<section id="konkurenty">
+<h2>1. КОНКУРЕНТИ</h2>
+<h3>Матриця</h3>
+<p>Усі клітинки — 🌐, якщо не вказано інше. «Не описано» не означає «немає».</p>
+<div class="table" tabindex="0" role="region" aria-label="Матриця п’яти конкурентів"><table class="wide"><caption>Матриця п’яти конкурентів</caption><thead><tr><th scope="col">Вісь</th><th scope="col">Collaborator LMS (хард)</th><th scope="col">PeopleForce (хард)</th><th scope="col">TalentLMS (софт)</th><th scope="col">Bonusly (софт)</th><th scope="col">Trailhead (аспіраційний)</th></tr></thead><tbody>
+<tr><th scope="row"><strong>1. Перший екран</strong></th><td>«Створюйте навчання швидше з AI», кнопка «Замовити демо», редактор тестів. <a href="screens/04-collaborator-biz.png">скрін</a></td><td>«Лідер з HR-автоматизації для українського бізнесу», «Замовити демо», «Тур платформою». <a href="screens/04-peopleforce-home-uk.png">скрін</a></td><td>«The gamification LMS built to grip learners' attention», Sign up (сторінка гейміфікації, не головна). <a href="screens/04-talentlms-gamification.png">скрін</a></td><td>«Great work deserves to be seen, celebrated, and rewarded», Get a Demo, Get Started for Free. <a href="screens/04-bonusly-home.png">скрін</a></td><td>«Build Salesforce and AI Skills», Sign Up, Login. <a href="screens/04-trailhead-home.png">скрін</a></td></tr>
+<tr><th scope="row"><strong>2. Ключова задача</strong></th><td>Каталог: вільне проходження або заявка, групи доступу. «Практикуми»: практичні завдання, обмін файлами, перевірка з оцінкою. <a href="https://collaborator.biz/functions_and_price/">функції</a> Повернення на доопрацювання: <span class="unk">дані не підтверджені</span></td><td>Kudos: згадати колегу, написати, надіслати. <a href="https://help.peopleforce.io/en/articles/11784555-kudos">довідка</a> Бейдж видає адміністратор у профілі. <a href="https://help.peopleforce.io/en/articles/15122889-badges">довідка</a> «Завдання» є в меню, <a href="screens/04-peopleforce-home-uk.png">скрін</a>; їхній зміст: <span class="unk">дані не підтверджені</span></td><td>Assignment: подання, оцінка інструктором, статуси «Not Passed» і «Pending» із новою спробою. Можливе й автозарахування після завантаження. <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">довідка</a> Обов'язковий коментар: <span class="unk">дані не підтверджені</span></td><td>Колега пише подяку в Givebox, бали залежать від програми компанії. <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">інструкція</a> Завдання й погодження: не описано</td><td>Сторінка superbadge: бали, рівень, роль, час, етапи до старту. <a href="screens/04-trailhead-superbadge-detail.png">скрін</a> · <a href="https://trailhead.salesforce.com/content/learn/superbadges/superbadge_governing_access_sbu">сторінка</a> Хто й як перевіряє: <span class="unk">дані не підтверджені</span></td></tr>
+<tr><th scope="row"><strong>3. Практичне застосування на першому екрані</strong></th><td><strong>Ні</strong>: створення навчання. <a href="screens/04-collaborator-biz.png">скрін</a></td><td><strong>Ні</strong>: HR-автоматизація. <a href="screens/04-peopleforce-home-uk.png">скрін</a></td><td><strong>Ні</strong>: engagement і completion rates. <a href="screens/04-talentlms-gamification.png">скрін</a></td><td><strong>Ні</strong>: визнання роботи без зв'язку з навичками. <a href="screens/04-bonusly-home.png">скрін</a></td><td><strong>Так</strong>: «hands-on training», «real-world expertise». <a href="screens/04-trailhead-home.png">скрін</a></td></tr>
+<tr><th scope="row"><strong>4. Завершення задачі</strong></th><td>Автоматичний бейдж за завдання, бонуси обмінюють у магазині подарунків. <a href="https://collaborator.biz/functions_and_price/">функції</a> Статуси видачі: <span class="unk">дані не підтверджені</span></td><td>Kudos: сповіщення і стрічка. <a href="https://help.peopleforce.io/en/articles/11784555-kudos">довідка</a> Бейдж у профілі. <a href="https://help.peopleforce.io/en/articles/15122889-badges">довідка</a> Призи: не описано</td><td>Бали, рівні, бейджі, лідерборд. <a href="https://www.talentlms.com/features/gamification-lms">сторінка</a> Обмін балів на брендовані матеріали є у цитаті клієнта на тій самій сторінці; як функцію продукту <span class="unk">дані не підтверджені</span></td><td>Бали обмінюють на приз із каталогу компанії. <a href="screens/04-bonusly-redeem.png">скрін</a> Картка одразу або поштою за 1–3 тижні. <a href="https://help.bonus.ly/en/articles/357138-redeeming-rewards">довідка</a></td><td>Бейджі дають бали для рангу. <a href="screens/04-trailhead-ranks.png">скрін</a> Наприклад, Explorer: 5 бейджів і 3 000 балів. <a href="https://trailhead.salesforce.com/trailblazer-ranks">ранги</a> Реальні призи: не описано</td></tr>
+<tr><th scope="row"><strong>5. Мова</strong></th><td>Українська на сайті й екрані продукту. <a href="screens/04-collaborator-biz.png">скрін</a> Повний список: <span class="unk">дані не підтверджені</span></td><td>Українська на сайті й екрані продукту. <a href="screens/04-peopleforce-home-uk.png">скрін</a> Застосунок: лише EN. <a href="https://apps.apple.com/us/app/peopleforce/id1659363500">App Store</a></td><td>Української немає у списку застосунку. <a href="https://apps.apple.com/us/app/talentlms/id1063795268">App Store</a> Вебверсія: <span class="unk">дані не підтверджені</span></td><td>Чеська, англійська, французька, німецька, італійська, португальська, іспанська. <a href="https://help.bonus.ly/en/articles/6042981-how-to-change-the-default-language-in-bonusly">довідка</a></td><td>Української немає у застосунку <a href="https://apps.apple.com/us/app/trailhead-go/id1478801670">App Store</a> та перемикачі мов сайту. <a href="https://trailhead.salesforce.com/">сайт</a></td></tr></tbody></table></div>
+<p>Smart-IT до матриці не взяли: сторінка <a href="https://hr.smart-it.com/hcm/gamification/">повертала 403</a> (📄 <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/04-matrix.md">04</a>), тому його механіки — <span class="unk">дані не підтверджені</span>.</p>
+<div class="shots">
+  <figure><a href="screens/04-collaborator-biz.png"><img src="screens/04-collaborator-biz.png" width="1440" height="900" loading="lazy" alt="Головна Collaborator: заголовок «Створюйте навчання швидше з AI» та редактор тестів"></a><figcaption>Collaborator: перший екран · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-peopleforce-home-uk.png"><img src="screens/04-peopleforce-home-uk.png" width="1440" height="900" loading="lazy" alt="Головна PeopleForce: заголовок «Лідер з HR-автоматизації для українського бізнесу»"></a><figcaption>PeopleForce: перший екран, демодані вендора · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-talentlms-gamification.png"><img src="screens/04-talentlms-gamification.png" width="1440" height="900" loading="lazy" alt="TalentLMS: заголовок The gamification LMS built to grip learners’ attention"></a><figcaption>TalentLMS: сторінка гейміфікації · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-bonusly-home.png"><img src="screens/04-bonusly-home.png" width="1440" height="900" loading="lazy" alt="Головна Bonusly: заголовок Great work deserves to be seen, celebrated, and rewarded"></a><figcaption>Bonusly: перший екран · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-trailhead-home.png"><img src="screens/04-trailhead-home.png" width="1440" height="900" loading="lazy" alt="Головна Trailhead: заголовок Build Salesforce and AI Skills"></a><figcaption>Trailhead: перший екран · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-bonusly-redeem.png"><img src="screens/04-bonusly-redeem.png" width="1440" height="900" loading="lazy" alt="Довідка Bonusly: стаття Redeeming rewards"></a><figcaption>Bonusly: отримання винагороди · публічна сторінка</figcaption></figure>
+  <figure><a href="screens/04-trailhead-ranks.png"><img src="screens/04-trailhead-ranks.png" width="1440" height="900" loading="lazy" alt="Сторінка Trailblazer Ranks із поясненням рангів"></a><figcaption>Trailhead: ранги, демопрофіль вендора · публічна сторінка</figcaption></figure>
+</div>
+<h3>Три спільні патерни ринку</h3>
+<p>Ідеться лише про п'ять продуктів матриці.</p>
+<ol>
+  <li><strong>Прогрес тримається на балах.</strong> Бали або бонуси є в чотирьох із п'яти: <a href="https://collaborator.biz/functions_and_price/">Collaborator</a>, <a href="https://www.talentlms.com/features/gamification-lms">TalentLMS</a>, <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">Bonusly</a> (бали залежать від програми) та <a href="https://trailhead.salesforce.com/trailblazer-ranks">Trailhead</a>. 💭 У нас валюти немає, тому цінність зірочок доведеться пояснити без моделі «заробив і витратив».</li>
+  <li><strong>Людське рев'ю існує, але всередині навчання.</strong> <a href="https://collaborator.biz/functions_and_price/">Практикуми Collaborator</a> перевіряють з оцінкою, <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">Assignment у TalentLMS</a> оцінює інструктор і дає нову спробу. 💭 Отже, саме рев'ю нас не відрізняє.</li>
+  <li><strong>Перший екран частіше продає компанії, ніж показує шлях працівника.</strong> Чотири з п'яти: <a href="screens/04-collaborator-biz.png">Collaborator</a>, <a href="screens/04-peopleforce-home-uk.png">PeopleForce</a>, <a href="screens/04-talentlms-gamification.png">TalentLMS</a>, <a href="screens/04-bonusly-home.png">Bonusly</a>. <a href="screens/04-trailhead-home.png">Trailhead</a> говорить із тим, хто вчиться. 💭 Визначення адресата є нашим прочитанням заголовків і кнопок.</li>
+</ol>
+<h3>Три відмінності</h3>
+<ol>
+  <li><strong>За що нагороджують.</strong> За завдання в навчанні (<a href="https://collaborator.biz/functions_and_price/">Collaborator</a>, <a href="https://www.talentlms.com/features/gamification-lms">TalentLMS</a>), за внесок на розсуд колеги чи адміністратора (<a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">Bonusly</a>, <a href="https://help.peopleforce.io/en/articles/15122889-badges">PeopleForce</a>), за застосування навичок до бізнес-задач (<a href="screens/04-trailhead-superbadge-detail.png">Trailhead</a>).</li>
+  <li><strong>Чим закінчується шлях.</strong> Подарунок із магазину (<a href="https://collaborator.biz/functions_and_price/">Collaborator</a>, <a href="https://help.bonus.ly/en/articles/357138-redeeming-rewards">Bonusly</a>), бейдж у профілі (<a href="https://help.peopleforce.io/en/articles/15122889-badges">PeopleForce</a>), бали, рівень і лідерборд (<a href="https://www.talentlms.com/features/gamification-lms">TalentLMS</a>), ранг (<a href="screens/04-trailhead-ranks.png">Trailhead</a>).</li>
+  <li><strong>Українська мова.</strong> Підтверджена лише в <a href="screens/04-collaborator-biz.png">Collaborator</a> і <a href="screens/04-peopleforce-home-uk.png">PeopleForce</a>. Їхня придатність для команди 5–10 дизайнерів: <span class="unk">дані не підтверджені</span>.</li>
+</ol>
+</section>
+<section id="benchmark">
+<h2>2. БЕНЧМАРК</h2>
+<h3>Вимір: практичне застосування навичок</h3>
+<p><strong>Що бачить людина до старту:</strong> яку реальну задачу виконати, який результат зарахують і чим його підтвердити. Обрано, бо на переглянутих перших екранах чотирьох із п'яти продуктів практичного застосування не видно (вісь 3 матриці). Це стосується <strong>подачі</strong>, а не наявності функцій.</p>
+<p>Сім критеріїв, шкала 1–5, деталі в <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05-benchmark.md">05</a>: К1 реальність задачі, К2 видимість до старту, К3 критерії приймання, К4 вимога до доказу, К5 рішення про зарахування, К6 доопрацювання, К7 слід.</p>
+<div class="table" tabindex="0" role="region" aria-label="Оцінки бенчмарку за критеріями К1–К7"><table class="num"><caption>Оцінки бенчмарку за критеріями К1–К7</caption><thead><tr><th scope="col">Продукт</th><th scope="col">К1</th><th scope="col">К2</th><th scope="col">К3</th><th scope="col">К4</th><th scope="col">К5</th><th scope="col">К6</th><th scope="col">К7</th><th scope="col">Сума</th></tr></thead><tbody>
+<tr><th scope="row">Frontend Mentor</th><td>4</td><td>4</td><td>4</td><td>5</td><td>3</td><td>4</td><td>4</td><td>28</td></tr>
+<tr><th scope="row">Trailhead</th><td>4</td><td>5</td><td>4*</td><td>4*</td><td>3*</td><td>3*</td><td>3</td><td>26*</td></tr>
+<tr><th scope="row">Exercism</th><td>2</td><td>3</td><td>4</td><td>4</td><td>3</td><td>5</td><td>4</td><td>25</td></tr>
+<tr><th scope="row">Credly</th><td>2</td><td>5</td><td>3</td><td>3</td><td>4</td><td>1</td><td>5</td><td>23</td></tr></tbody></table></div>
+<p>Бали — 💭 експертна оцінка, не вимірювання. <strong>*</strong> Критерії етапів, автоматична перевірка й повторні спроби Trailhead: <span class="unk">дані не підтверджені</span> (на поточній сторінці <a href="https://trailhead.salesforce.com/trailblazer-community/topics/trailheadsuperbadges">спільноти</a> прямого опису немає). Суму Trailhead для порівняння не використовуємо. Вага критеріїв умовно рівна, а К1 = 5 ми самі визначили близько до власного продукту.</p>
+<h3>Топ-3 механізми для MVP 🟡</h3>
+<p><strong>1. Домовленість до старту</strong> (Trailhead + Credly)</p>
+<ul>
+  <li><strong>Що взяти:</strong> навичка, очікуваний результат, критерії приймання, потрібний доказ і зірочки видні до початку.</li>
+  <li><strong>Доказ:</strong> 🌐 Trailhead показує бали, рівень, роль, час та етапи до старту (<a href="screens/04-trailhead-superbadge-detail.png">скрін</a>), а навички нижче на <a href="https://trailhead.salesforce.com/content/learn/superbadges/superbadge_governing_access_sbu">сторінці</a>. 🌐 Credly показує тип, рівень, час, вартість, навички й Earning Criteria (<a href="https://www.credly.com/org/credly/badge/credly-credential-expert">бейдж</a>).</li>
+  <li><strong>Чому для MVP:</strong> 💭 використовує вже затверджені критерії приймання й видиму кількість зірочок (📄 розділ 3), нової механіки не потребує.</li>
+</ul>
+<p><strong>2. Подання з короткою ретроспективою</strong> (Frontend Mentor)</p>
+<ul>
+  <li><strong>Що взяти:</strong> до посилання — 2–3 запитання про застосування та користь.</li>
+  <li><strong>Доказ:</strong> 🌐 Frontend Mentor вимагає Live URL і репозиторій, радить перевірити посилання в інкогніто й ставить три запитання ретроспективи (<a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a>).</li>
+  <li><strong>Чому для MVP:</strong> 💭 посилання доводить, що робота є, а відповіді показують користь, яку мають оцінити керівники (📄 метрики v1). Бриф передбачає коментар «за потреби», тому обов'язковість ❓ треба погодити.</li>
+</ul>
+<p><strong>3. Рев'ю за критеріями з історією версій</strong> (Exercism)</p>
+<ul>
+  <li><strong>Що взяти:</strong> рішення за кожним критерієм, адресний коментар і збережені попередні подання.</li>
+  <li><strong>Доказ:</strong> 🌐 Exercism приймає роботу ітераціями, ментор пише адресний відгук і веде розмову (<a href="https://exercism.org/docs/using/feedback">довідка</a>). Покритеріальна оцінка рев'юером в Exercism: <span class="unk">дані не підтверджені</span>, це наше доповнення 💭.</li>
+  <li><strong>Чому для MVP:</strong> 💭 повернення на доопрацювання стає навчанням, а не відмовою. Коментар при поверненні вже обов'язковий (📄 розділ 4).</li>
+</ul>
+<div class="shots">
+  <figure><a href="screens/04-trailhead-superbadge-detail.png"><img src="screens/04-trailhead-superbadge-detail.png" width="1440" height="900" loading="lazy" alt="Сторінка superbadge: бали, рівень, роль, час та етапи до старту"></a><figcaption>Trailhead superbadge: домовленість до старту · публічна сторінка</figcaption></figure>
+</div>
+<h3>Не спрацює: автоматична перевірка результату</h3>
+<ul>
+  <li><strong>Доказ:</strong> 🌐 Frontend Mentor автоматично дає чотири звіти з балами до 100: доступність, HTML, CSS, JavaScript (<a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a>). Тобто система перевіряє структуру коду.</li>
+  <li><strong>Чому ні:</strong> 💭 наш доказ — посилання на роботу в реальному проєкті, а її користь для команди чи клієнта автоматика не оцінить. Висока автооцінка створила б хибне відчуття застосованої навички. Крім того, автоматичного зарахування немає (📄 розділ 4).</li>
+  <li>Автоматичність Check Challenge у Trailhead: <span class="unk">дані не підтверджені</span>, тому аргумент на неї не спирається.</li>
+</ul>
+</section>
+<section id="paterny">
+<h2>3. ПАТЕРНИ</h2>
+<p><strong>Ключова задача (📄):</strong> дизайнер обирає завдання з відомими умовами, виконує його в роботі й подає результат на перевірку, щоб отримати зірочки та наблизитися до трофея й винагороди.</p>
+<h3>Обраний патерн 🟡: дошка викликів</h3>
+<p>Усі доступні завдання відкриті одночасно. Людина порівнює умови, критерії та нагороду, вільно бере завдання й веде його до підтвердження. ✅ Затверджено основу, вільний вибір незалежних завдань; назва й сам патерн ще 🟡.</p>
+<p><strong>Де механізм видно:</strong></p>
+<ul>
+  <li>🌐 Boot.dev пропонує вибір із трьох квестів: 250, 1 000 або 3 000 XP (<a href="screens/05b-bootdev-demo-3.png">скрін</a>).</li>
+  <li>🌐 Frontend Mentor: бриф і рівень видно до старту, результат подають посиланням (<a href="https://www.frontendmentor.io/challenges/color-palette-generator">завдання</a> · <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a>).</li>
+  <li>🌐 Trailhead: умови superbadge видно до старту (<a href="screens/04-trailhead-superbadge-detail.png">скрін</a>).</li>
+</ul>
+<p>Приклади ілюструють механізм. Його ефективність у дизайн-команді: <span class="unk">дані не підтверджені</span>.</p>
+<div class="shots">
+  <figure><a href="screens/05b-bootdev-demo-3.png"><img src="screens/05b-bootdev-demo-3.png" width="1440" height="900" loading="lazy" alt="Демо Boot.dev: три квести Easy 250 XP, Medium 1000 XP, Hard 3000 XP"></a><figcaption>Boot.dev: вибір із трьох квестів, демо без входу · публічна сторінка</figcaption></figure>
+</div>
+<h3>Чому саме він під наш контекст</h3>
+<ol>
+  <li><strong>Збігається із затвердженим вибором.</strong> Орієнтовно 10 переважно незалежних завдань, довільний порядок, без рівнів і дедлайнів (📄 розділ 3).</li>
+  <li><strong>Тримається на домовленості до старту.</strong> Критерії та 1–3 зірочки відомі наперед (📄 розділ 3), це механізм 1 бенчмарку.</li>
+  <li><strong>Переживає паузу рев'ю і малий строк.</strong> Ліміту паралельних завдань немає (📄 розділ 3). 💭 Патерн складається з функцій, що вже входять у v1 (📄 розділ 8).</li>
+</ol>
+<p><strong>Чому не інші</strong> (💭, деталі в <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/06-patterns.md">06</a>):</p>
+<ul>
+  <li><strong>Карта шляху:</strong> більшість завдань незалежні, тому лише локальний маршрут для напрямів з етапами.</li>
+  <li><strong>Від мети назад:</strong> пороги винагород не визначені (📄 ❓ 1, 4).</li>
+  <li><strong>Спершу зроблене:</strong> умови й зірочки з'являлися б після роботи, це суперечить брифу.</li>
+  <li><strong>Провідник:</strong> для 5–10 людей і близько 10 завдань замало даних для влучної підказки.</li>
+</ul>
+<p><strong>Межі обраного патерну</strong> 💭: гра не виникає сама; дошка скінченна (10–30 зірочок, тобто 2–7 трофеїв при 🟡 порозі 4, якщо доступні всі 10 завдань); набори завдань у людей можуть відрізнятися.</p>
+</section>
+<section id="vysnovky">
+<h2>4. ВИСНОВКИ</h2>
+<p>Прогалина — те, чого не показали переглянуті джерела або чого не закриває обраний патерн. Гіпотези <strong>не перевірені з користувачами</strong>: підтвердження кожної — <span class="unk">дані не підтверджені</span>. Г1–Г6 відсилають до <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05b-game-experience.md">05b</a>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Прогалини та гіпотези"><table class="wide"><caption>Прогалини та гіпотези</caption><thead><tr><th scope="col">#</th><th scope="col">Прогалина</th><th scope="col">Гіпотеза</th><th scope="col">Випливає з розділу</th><th scope="col">Що її спростує</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Практичне застосування не видно на перших екранах 4 із 5 продуктів</td><td>Якщо дизайнер одразу бачить реальну робочу задачу, користь для нього зрозуміліша, ніж від обіцянки балів чи бейджів</td><td><strong>КОНКУРЕНТИ</strong>: вісь 3, патерн 3</td><td>Дизайнер обирає за призом або балами, задача не впливає</td></tr>
+<tr><th scope="row">2</th><td>У бенчмарку жоден продукт не має 5 одночасно за реальність задачі й рішення людини</td><td>Реальна робота, прийнята лідом за наперед відомими критеріями, сприймається ціннішою за навчальну вправу</td><td><strong>БЕНЧМАРК</strong>: К1, К5, механізм 1</td><td>Дизайнери не бачать різниці або вважають критерії контролем</td></tr>
+<tr><th scope="row">3</th><td>Посилання саме по собі не показує користі роботи</td><td>2–3 запитання ретроспективи допомагають ліду оцінити користь і не відлякують від подання</td><td><strong>БЕНЧМАРК</strong>: механізм 2</td><td>Відповіді формальні або форма зупиняє подання</td></tr>
+<tr><th scope="row">4</th><td>Рев'ю за окремими критеріями з поверненням у корпоративних продуктах матриці не описано</td><td>Відгук за критеріями робить доробку зрозумілою спробою, і людина подає роботу повторно</td><td><strong>КОНКУРЕНТИ</strong>: вісь 2 + <strong>БЕНЧМАРК</strong>: механізм 3</td><td>Після повернення завдання покидають</td></tr>
+<tr><th scope="row">5</th><td>У 4 із 5 продуктів прогрес тримається на балах, у нас валюти немає</td><td>Зірочки й право одного вибору зрозумілі без «гаманця», якщо видно, скільки лишилося до призу</td><td><strong>КОНКУРЕНТИ</strong>: патерн 1, відмінність 2</td><td>Люди питають, де баланс, і чекають списання</td></tr>
+<tr><th scope="row">6</th><td>Між поданням і рішенням людини є пауза; в Exercism відгук ментора може чекати <a href="https://exercism.org/docs/using/feedback">години чи дні</a></td><td>Можливість узяти інше завдання утримує інтерес під час рев'ю (пов'язано з Г3)</td><td><strong>ПАТЕРНИ</strong>: причина 3 + <strong>БЕНЧМАРК</strong>: механізм 3</td><td>Інтерес зникає раніше за 🟡 3 робочі дні</td></tr>
+<tr><th scope="row">7</th><td>Дошка сама не створює відчуття гри</td><td>Ігрова подача виклику і мала перемога за завдання роблять дошку грою, а не трекером, і не заважають читати критерії (Г1, Г5)</td><td><strong>ПАТЕРНИ</strong>: межі</td><td>Дошку називають трекером або подачу — дитячою</td></tr>
+<tr><th scope="row">8</th><td>Вільний вибір з ~10 завдань не перевірено</td><td>Для більшості вибір мотивує сильніше за заданий шлях (Г2)</td><td><strong>ПАТЕРНИ</strong>: причина 1</td><td>Люди просять, щоб їм сказали, що робити</td></tr>
+<tr><th scope="row">9</th><td>Набори завдань можуть відрізнятися, тож і максимум зірочок різний</td><td>Різні набори сприймаються справедливо, якщо кожен може дійти хоча б до першого трофея</td><td><strong>ПАТЕРНИ</strong>: межі</td><td>Учасники порівнюють максимум і вважають набір нечесним</td></tr>
+<tr><th scope="row">10</th><td>Українською підтверджено лише два продукти, їхня придатність для малої дизайн-команди не підтверджена</td><td>Українська мова й фокус на дизайнерах полегшують запуск у команді 5–10 людей</td><td><strong>КОНКУРЕНТИ</strong>: відмінність 3</td><td>Команди готові користуватися англійською або наявною LMS</td></tr></tbody></table></div>
+<p><strong>Гіпотеза відмінності</strong> 💭 (КОНКУРЕНТИ + БЕНЧМАРК + ПАТЕРНИ): реальна робота, рев'ю ліда за критеріями й цілісний ігровий досвід для малої дизайн-команди. Унікальність такого поєднання: <span class="unk">дані не підтверджені</span>. Окремі частини ринок уже має, найближче <a href="https://collaborator.biz/functions_and_price/">Collaborator</a>: практикуми, бейджі, магазин подарунків. Вибірка мала, кабінети закриті.</p>
+<p><strong>Перші до перевірки</strong> 💭: 1, 7 і 8. Якщо вони хибні, змінюється основа продукту, а не деталь.</p>
+</section>
+<section>
+<h2>Межі й розбіжності</h2>
+<p><strong>Дані не підтверджені (зведено):</strong></p>
+<ul>
+  <li>Автоматична перевірка, критерії етапів і повторні спроби Trailhead.</li>
+  <li>Рев'ю Udacity за рубрикою: у <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05-benchmark.md">05</a> лише пошуковий виклад, довідка повертала 403. Тут не використано.</li>
+  <li>Вплив гри на роботі (Mollick, Rothbard; метааналіз із <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/notes/05b-game-experience.md">05b</a>): <a href="https://papers.ssrn.com/abstract=2277103">SSRN</a> заблокував доступ, метааналіз повторно не відкривали. У висновках не використано.</li>
+  <li>Внутрішні кабінети, відгуки користувачів і відеодемо жодного продукту не вивчали.</li>
+</ul>
+<p><strong>Чим цей документ точніший за нотатки:</strong></p>
+<ul>
+  <li><strong>TalentLMS Assignments:</strong> у 04 і 05 джерело позначено як 403 і лише пошук. 2026-12-01 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">довідка</a> відкрилася в браузері. Обов'язковість коментаря в ній не підтвердили.</li>
+  <li><strong>Trailhead Check Challenge:</strong> 04–05 посилаються на спільноту. На поточній сторінці опису механіки не знайшли, тому знижено до «дані не підтверджені».</li>
+  <li><strong>Теза з 06 «це найслабше місце ринку»</strong> про відомі критерії та зірочки сильніша за доказ. Матриця показує слабкість подачі практичного застосування на першому екрані, а не відсутність критеріїв. Тут тезу не використано.</li>
+</ul>
+<p><strong>Що повторно відкрито 2026-12-01:</strong> усі 🌐 посилання нижче, крім SSRN (403) та головної Trailhead (є скрін; перемикач мов бачили в підвалі спільноти). Мови App Store перевірено через публічний API. Сторінка superbadge без браузера віддає 404, у браузері відкривається. Скріни — з кроків 04 і 05b.</p>
+</section>
+</main>
+
+<script src="../_nav/tree.js"></script>
+<script src="../_nav/nav.js"></script>
+</body>
+</html>
