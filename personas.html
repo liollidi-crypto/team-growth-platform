@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Назва продукту] — Персони та jobs</title>
+  <link rel="stylesheet" href="./_nav/nav.css">
+  <style>
+    :root { color-scheme: dark; --bg:#121416; --panel:#1a1d20; --line:#31363b; --text:#e6e8ea; --muted:#a3abb3; --link:#8fc1ff; --warn:#f0c674; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    /* Сторінка завжди темна, тож і навігатор тут темний незалежно від системної теми. */
+    .repo-nav { --rn-bg:#1a1d20; --rn-border:#31363b; --rn-text:#d6d9dc; --rn-muted:#a3abb3; --rn-hover:#262b30; --rn-current-bg:#343a40; --rn-focus:#8fc1ff; }
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; text-wrap: balance; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 0 0 16px; }
+    h3 { font-size: 18px; margin: 32px 0 8px; }
+    section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+    p, li { max-width: 76ch; }
+    ul, ol { padding-left: 22px; }
+    li + li { margin-top: 4px; }
+    .lead { color: var(--muted); margin: 0 0 8px; }
+    a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+    a:focus-visible, .table:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    code { font-size: .9em; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .unk { color: var(--warn); font-weight: 600; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 24px 0 0; }
+    .toc li { margin: 0; }
+    .table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; }
+    table.wide { min-width: 1040px; }
+    caption { text-align: left; padding: 10px 12px; color: var(--muted); }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+    thead th { background: var(--panel); }
+    tbody th { font-weight: 600; }
+    .num td, .num thead th + th { text-align: center; font-variant-numeric: tabular-nums; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin: 24px 0; }
+    figure { margin: 0; max-width: 720px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    h4 { font-size: 15px; margin: 0 0 6px; }
+    .tag { display: inline-block; font-size: 13px; line-height: 1.4; font-weight: 600; padding: 0 7px; border: 1px solid; border-radius: 4px; white-space: nowrap; }
+    .hyp { color: var(--warn); border-style: dashed; }
+    .ok { color: #9ad6a3; }
+    .no { color: #f2a3a3; }
+    .role { color: var(--muted); font-size: 14px; }
+    .card { margin-top: 24px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    .card.primary { border: 2px solid var(--link); }
+    .card.primary .role { color: var(--bg); background: var(--link); font-weight: 700; padding: 1px 8px; border-radius: 4px; }
+    .card header, .jobhead { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 8px; }
+    .card h3 { margin: 0; font-size: 22px; }
+    .card .tag, .card .unk { overflow-wrap: anywhere; }
+    .card code { background: var(--bg); }
+    .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px 32px; margin-top: 16px; font-size: 15px; }
+    .block { min-width: 0; }
+    .block ul { margin: 0; }
+    .block p { margin: 0 0 8px; }
+    .block.quote { grid-column: 1 / -1; }
+    .facts { color: var(--muted); font-size: 14px; }
+    .job { margin: 12px 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    .job.main { border: 2px solid var(--link); }
+    .jobhead h4 { margin: 0; font-size: 16px; }
+    .say { margin: 0 0 8px; }
+    .branch { margin-left: 16px; padding-left: 20px; border-left: 2px solid var(--line); }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 0 24px; }
+    .two > div { min-width: 0; }
+    summary { cursor: pointer; color: var(--link); font-size: 14px; }
+    summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    details ul { font-size: 14px; margin: 8px 0 0; }
+    td:not(:first-child) { min-width: 120px; }
+    @media (max-width: 720px) { .branch { margin-left: 0; padding-left: 12px; } .card { padding: 16px; } }
+  </style>
+</head>
+<body data-root="./">
+<main>
+<h1>Персони та jobs to be done</h1>
+<p class="lead">Зібрано 2026-12-01 з <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/personas.md">personas.md</a> і <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/jtbd.md">jtbd.md</a>. Якщо тексти розійдуться, діють ці файли.</p>
+<p class="lead">🟡 Усі персони та jobs — <span class="tag hyp">гіпотеза [?]</span> щодо нашої аудиторії. Відгуки стосуються користувачів Trailhead GO, TalentLMS і Bonusly, не українських дизайнерів.</p>
+<nav aria-label="Секції сторінки"><ul class="toc"><li><a href="#persony">Персони</a></li><li><a href="#jobs">Ієрархія jobs</a></li><li><a href="#matrytsia">JTBD-матриця</a></li></ul></nav>
+<section><h2>Як читати</h2>
+<ul>
+<li><strong>Факт 🌐 / 🖼</strong> — що показано на сторінці продукту або скріні. Це факт про <strong>продукт</strong>, не про людину.</li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span></strong> — наше припущення про <strong>людину</strong>. Посилання поруч лише показує, звідки виникло припущення, і не доводить його.</li>
+<li><strong><span class="tag ok">Підтверджено відгуками</span></strong> — щонайменше 3 відгуки (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>). Стосується користувачів тих продуктів. 1–2 відгуки — <strong><span class="tag hyp">сигнал [?]</span></strong>.</li>
+<li><strong>📄</strong> — рішення брифу. Обмежує персону, але не є доказом про людей.</li>
+</ul>
+</section>
+<section id="persony"><h2>Персони</h2>
+<p><strong>Теперішні способи.</strong> Чим дизайнери справді користуються для розвитку: <span class="unk">[?]</span>. Тому в болях узято способи й канали, які є в research.md: LMS, HR-платформа з подяками, сервіс винагород, навчальна платформа з ментором або автоперевіркою.</p>
+<p><strong>Головне для аудиторії.</strong> Бриф прямо не називає, довіра до чого для аудиторії головна. З метрик v1 (📄 розділ 1) береться робоче прочитання 🟡: <strong>чи зарахована відзнака справді означає застосовану навичку й користь у роботі</strong>. Тригери довіри нижче — саме про це. Прочитання потребує підтвердження власника продукту.</p>
+<article class="card primary"><header><h3>Практик</h3><span class="role">★ primary</span><span class="tag hyp">гіпотеза [?]</span></header><p class="lead">Цінує навичку, корисну для роботи чи кар'єри. Чи обирає за цим завдання: <span class="unk">[?]</span>. Роль: Учасник.</p><div class="blocks"><div class="block"><h4>Контекст</h4><ul>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> дизайнер у команді 5–10 людей (📄 розділ 1), який працює над реальним проєктом.</li>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> приходить сам заради навички, кар'єри чи сертифіката (J: 3 (Trailhead GO 3)) або тому, що це задала організація (F: 6 (Trailhead GO 2, TalentLMS 2, Bonusly 2)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li>Чи бракує ясного наступного кроку: <span class="unk">[?]</span></li>
+<li><strong>Факт:</strong> Trailhead звертається до того, хто вчиться, обіцянкою «hands-on training» і «real-world expertise». 🖼 <a href="research/screens/04-trailhead-home.png">Trailhead</a> (С4, С8)</li>
+<li>Що саме спонукає прийти та скільки є часу: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Jobs</h4><ul>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> хочу навичок, корисних для роботи чи кар'єри (B: 12 (Trailhead GO 7, TalentLMS 5)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> хочу наперед знати, чи зможу це виконати (E: 8 (Trailhead GO 8)). Ідеться про вправи, недоступні на телефоні. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> хочу наперед бачити очікуваний результат і доказ; хочу застосувати навичку саме в реальному проєкті (A: 6 (Trailhead GO 4, TalentLMS 2), мало й не все про власну роботу).<ul class="facts"><li><strong>Факт:</strong> Trailhead показує умови superbadge до старту, Boot.dev дає вибір із трьох квестів. 🖼 <a href="research/screens/04-trailhead-superbadge-detail.png">superbadge</a> · 🖼 <a href="research/screens/05b-bootdev-demo-3.png">Boot.dev</a> (С8)</li></ul></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> коли я подав роботу, хочу отримати адресний відгук і змогти її доробити.<ul class="facts"><li><strong>Факт:</strong> в Exercism ментор пише відгук, а робота йде ітераціями. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> (С11)</li></ul></li>
+</ul></div><div class="block"><h4>Болі</h4><ul>
+<li><strong>Навчальна платформа. <span class="tag ok">Підтверджено відгуками</span>:</strong> лише в кінці з'ясовується, що вправу тут не виконати (E). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>LMS і HR-платформи. <span class="tag no">Спростовано у вибірці</span>:</strong> «важко зрозуміти, як це допоможе в моїй роботі». Таких скарг 0, а 5 відгуків TalentLMS кажуть про користь. Про HR-платформу даних немає <span class="unk">[?]</span>. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a><ul class="facts"><li><strong>Факт:</strong> на переглянутих перших екранах Collaborator, PeopleForce, TalentLMS і Bonusly практичного застосування навичок не видно. Це про подачу, а не про брак функцій. 🖼 <a href="research/screens/04-collaborator-biz.png">Collaborator</a> · 🖼 <a href="research/screens/04-peopleforce-home-uk.png">PeopleForce</a> · 🖼 <a href="research/screens/04-talentlms-gamification.png">TalentLMS</a> · 🖼 <a href="research/screens/04-bonusly-home.png">Bonusly</a></li></ul></li>
+<li><strong>Навчальна платформа з ментором. <span class="tag hyp">Гіпотеза [?]</span>:</strong> пауза до відгуку збиває інтерес.<ul class="facts"><li><strong>Факт:</strong> відгук ментора в Exercism може чекати години чи дні. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> (С10)</li></ul></li>
+<li><strong>Подання посиланням. <span class="tag hyp">Гіпотеза [?]</span>:</strong> роботу не зможуть відкрити й перевірити.<ul class="facts"><li><strong>Факт:</strong> Frontend Mentor радить перевірити посилання в інкогніто. 🌐 <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a> (С9)</li></ul></li>
+<li>Що з цього заважає <strong>найбільше</strong>: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Тригери довіри</h4><ul>
+<li><strong>Заспокоює, <span class="tag hyp">гіпотеза [?]</span>:</strong> критерії відомі до старту. <strong>Факт:</strong> Credly показує навички й Earning Criteria. 🌐 <a href="https://www.credly.com/org/credly/badge/credly-credential-expert">Credly</a></li>
+<li><strong>Заспокоює, <span class="tag hyp">гіпотеза [?]</span>:</strong> роботу дивиться людина й пояснює рішення. <strong>Факт:</strong> ментор Exercism веде розмову про роботу. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a></li>
+<li><strong>Насторожує, <span class="tag hyp">гіпотеза [?]</span>:</strong> зарахували, бо файл завантажено. <strong>Факт:</strong> TalentLMS дозволяє автозарахування після завантаження. 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a></li>
+<li><strong>Насторожує, <span class="tag hyp">гіпотеза [?]</span>:</strong> оцінку ставить автомат, який не бачить користі. <strong>Факт:</strong> Frontend Mentor автоматично дає чотири звіти з балами до 100. 🌐 <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a></li>
+</ul></div><div class="block quote"><h4>Цитата</h4><p>«I love my current career but if I want to advance I need these skills.» (Trailhead GO, App Store, US, 2021-05-04, 5★, <code>7296309025</code>)</p>
+<p>Інший бік: «There is no replacement for hands-on learning on the job.» (Trailhead GO, App Store, US, 2022-09-20, 3★, <code>9104542280</code>). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></p></div></div></article><article class="card"><header><h3>Збирач</h3><span class="role">secondary</span><span class="tag hyp">гіпотеза [?]</span></header><p class="lead">Цінує відзнаки, ранги й видимий поступ. Чи обирає за цим завдання: <span class="unk">[?]</span>. Роль: Учасник.</p><div class="blocks"><div class="block"><h4>Контекст</h4><ul>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> дизайнер тієї самої команди.</li>
+<li><strong><span class="tag hyp">Не підтвердилося [?]</span>:</strong> приходить, бо помітив нагороду або визнання колеги. Жодного такого відгуку.</li>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> користування нерідко задає організація чи навчання (F: 6 (Trailhead GO 2, TalentLMS 2, Bonusly 2)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Факт:</strong> Bonusly на першому екрані обіцяє, що роботу «seen, celebrated, and rewarded». 🖼 <a href="research/screens/04-bonusly-home.png">Bonusly</a> (С7)</li>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> людям подобаються бейджі, ранги й гра або вони спонукають (C: 13 (Trailhead GO 12, TalentLMS 1)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li>Чи є така поведінка серед дизайнерів і наскільки поширена: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Jobs</h4><ul>
+<li><strong><span class="tag ok">Підтверджено відгуками</span>:</strong> хочу бачити прогрес і те, що вже пройдено (I: 6 (Trailhead GO 5, TalentLMS 1)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> хочу знати, скільки лишилося саме до нагороди. У відгуках цього немає.<ul class="facts"><li><strong>Факт:</strong> ранг Explorer у Trailhead має явну ціну: 5 бейджів і 3 000 балів. 🌐 <a href="https://trailhead.salesforce.com/trailblazer-ranks">ранги</a> (С5)</li></ul></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> коли я досяг порогу, хочу сам обрати приз. Відгуки скаржаться на отримання, а не на вибір.<ul class="facts"><li><strong>Факт:</strong> у Bonusly бали обмінюють на приз із каталогу, у Collaborator — у магазині подарунків. 🖼 <a href="research/screens/04-bonusly-redeem.png">Bonusly, обмін</a> · 🌐 <a href="https://collaborator.biz/functions_and_price/">Collaborator</a> (С6)</li></ul></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> коли я чогось досяг, хочу, щоб команда це побачила. Сигнал інший: показати бейдж назовні, у LinkedIn (N: 2 (Trailhead GO 2)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a><ul class="facts"><li><strong>Факт:</strong> Kudos PeopleForce потрапляє у стрічку. 🌐 <a href="https://help.peopleforce.io/en/articles/11784555-kudos">Kudos</a> (С7)</li></ul></li>
+</ul></div><div class="block"><h4>Болі</h4><ul>
+<li><strong>HR-платформа. <span class="tag hyp">Гіпотеза [?]</span>:</strong> відзнака ні до чого не веде.<ul class="facts"><li><strong>Факт:</strong> бейдж PeopleForce лишається в профілі; призів у переглянутих джерелах не описано, тобто вони можуть бути. 🌐 <a href="https://help.peopleforce.io/en/articles/15122889-badges">бейджі</a></li></ul></li>
+<li><strong>Сервіс винагород. <span class="tag ok">Підтверджено відгуками</span>:</strong> зароблену нагороду не вдається отримати або використати (G: 7 (Bonusly 7)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Сервіс винагород. <span class="tag hyp">Не підтвердилося [?]</span>:</strong> нагороду треба довго чекати.<ul class="facts"><li><strong>Факт:</strong> картку Bonusly дають одразу або поштою за 1–3 тижні. 🌐 <a href="https://help.bonus.ly/en/articles/357138-redeeming-rewards">винагороди</a></li></ul></li>
+<li><strong>Подяки від колег. <span class="tag hyp">Гіпотеза [?]</span>:</strong> отримання залежить від чужої волі, а не від мого плану.<ul class="facts"><li><strong>Факт:</strong> у Bonusly визнання пише колега. 🌐 <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">як дати визнання</a> (С2)</li></ul></li>
+<li>Що з цього заважає <strong>найбільше</strong>: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Тригери довіри</h4><ul>
+<li><strong>Заспокоює, <span class="tag hyp">гіпотеза [?]</span>:</strong> нагорода відома до старту. <strong>Факт:</strong> Trailhead показує бали superbadge до старту. 🖼 <a href="research/screens/04-trailhead-superbadge-detail.png">superbadge</a></li>
+<li><strong>Насторожує, <span class="tag hyp">сигнал [?]</span>:</strong> відзнаки дістаються «своїм» за звичайну роботу (L: 1 (Bonusly 1)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Насторожує, <span class="tag hyp">гіпотеза [?]</span>:</strong> відзнаки роздають на чийсь розсуд, тож вони нічого не кажуть про навичку. <strong>Факт:</strong> бейдж PeopleForce видає адміністратор. 🌐 <a href="https://help.peopleforce.io/en/articles/15122889-badges">бейджі</a></li>
+<li><strong>Насторожує, <span class="tag hyp">сигнал [?]</span>:</strong> дрібні призи замість грошей принижують дорослих (K: 1 (Bonusly 1)); примус користуватися (M: 2 (Bonusly 2)). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Насторожує, <span class="tag hyp">гіпотеза [?]</span>:</strong> накопичене не має зрозумілої цінності. <strong>Факт:</strong> бали або бонуси є у чотирьох із п'яти продуктів, у нас валюти немає (📄 розділ 2). 🌐 <a href="https://collaborator.biz/functions_and_price/">Collaborator</a> · 🌐 <a href="https://www.talentlms.com/features/gamification-lms">TalentLMS</a> · 🌐 <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">Bonusly</a> · 🌐 <a href="https://trailhead.salesforce.com/trailblazer-ranks">Trailhead</a> (С5)</li>
+</ul></div><div class="block quote"><h4>Цитата</h4><p>«the ability to earn different ranks makes me want to learn more to earn those higher rank!» (Trailhead GO, App Store, US, 2024-01-28, 5★, <code>10875621547</code>)</p>
+<p>Інший бік: «I don't want to get 'good job' points that can be exchanged for 'fun' prizes, I want a raise.» (Bonusly, Google Play, US, 2022-03-18, 1★, <code>4f7a27d2acb7</code>). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></p></div></div></article><article class="card"><header><h3>Оцінювач</h3><span class="role">secondary</span><span class="tag hyp">гіпотеза [?]</span></header><p class="lead">Не виконує, а вирішує, чи зарахувати чужу роботу. Роль: Рев'юер.</p><div class="blocks"><div class="block"><h4>Контекст</h4><ul>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> дизайн-лід або CEO (📄 розділ 6), який відповідає за команду й приймає роботу поряд з основними обов'язками.</li>
+<li><strong>Факт:</strong> у TalentLMS роботу оцінює інструктор, в Exercism відгук пише ментор. 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> · 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> (С1)</li>
+<li>Скільки часу має на рев'ю і як перевіряє зараз: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Jobs</h4><ul>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> коли приходить робота, хочу швидко порівняти її з критеріями та зрозуміти користь, щоб ухвалити обґрунтоване рішення.<ul class="facts"><li><strong>Факт:</strong> Frontend Mentor просить Live URL, репозиторій і три відповіді ретроспективи. 🌐 <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a></li></ul></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> коли робота ще не готова, хочу повернути її так, щоб людина доробила, а не кинула.<ul class="facts"><li><strong>Факт:</strong> TalentLMS має «Not Passed» із новою спробою, в Exercism робота йде ітераціями. 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> · 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> (С11)</li></ul></li>
+<li><strong><span class="tag hyp">Гіпотеза [?]</span>:</strong> хочу бачити, чи застосовують навички в проєктах. Джерела в research.md: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Болі</h4><ul>
+<li><strong>LMS. <span class="tag hyp">Гіпотеза [?]</span>:</strong> оцінка не показує, чи навичка запрацювала в проєкті.<ul class="facts"><li><strong>Факт:</strong> практикуми Collaborator перевіряють з оцінкою, роботу в TalentLMS оцінюють усередині навчання. 🌐 <a href="https://collaborator.biz/functions_and_price/">Collaborator</a> · 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> (С1)</li></ul></li>
+<li><strong>Подяки й бейджі. <span class="tag hyp">Гіпотеза [?]</span>:</strong> визнання не підкріплене доказом роботи.<ul class="facts"><li><strong>Факт:</strong> Kudos пишуть і надсилають колезі; завдань і погодження в Bonusly не описано. 🌐 <a href="https://help.peopleforce.io/en/articles/11784555-kudos">Kudos</a> · 🌐 <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">Bonusly</a> (С2)</li></ul></li>
+<li><strong>Рев'ю людиною. <span class="tag hyp">Гіпотеза [?]</span>:</strong> черга робіт накопичується.<ul class="facts"><li><strong>Факт:</strong> відгук в Exercism може чекати години чи дні, причина в research.md не названа. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> (С10)</li></ul></li>
+<li>Що з цього заважає <strong>найбільше</strong>: <span class="unk">[?]</span></li>
+</ul></div><div class="block"><h4>Тригери довіри</h4><ul>
+<li><strong>Заспокоює, <span class="tag hyp">гіпотеза [?]</span>:</strong> є доступний доказ і пояснення автора. <strong>Факт:</strong> вимоги подання Frontend Mentor. 🌐 <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a></li>
+<li><strong>Заспокоює, <span class="tag hyp">гіпотеза [?]</span>:</strong> видно попередні спроби. <strong>Факт:</strong> ітерації в Exercism. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a></li>
+<li><strong>Насторожує, <span class="tag hyp">гіпотеза [?]</span>:</strong> роботу зараховано без людини. <strong>Факт:</strong> можливе автозарахування в TalentLMS. 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a></li>
+</ul></div><div class="block quote"><h4>Цитата</h4><p><span class="unk">[?]</span> Відгуків і форумних цитат у <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md">research.md</a> немає.</p></div></div></article>
+<h3>Чому primary — Практик</h3>
+<p>Вибір 🟡, зроблений за брифом, а не за даними про поширеність: скільки людей поводиться так, <span class="unk">[?]</span>.</p>
+<ol>
+<li><strong>Він ближчий до мети продукту.</strong> Мета й метрики v1 — розвиток і застосування навичок із користю (📄 розділ 1). Частина збігу закладена нами: персону описано словами мети.</li>
+<li><strong>Інтерес до навичок, корисних для роботи чи кар'єри, є у відгуках</strong> (B: 12 (Trailhead GO 7, TalentLMS 5)). Те саме стосується відзнак (C: 13 (Trailhead GO 12, TalentLMS 1)), тому перевагу Практика кількість не доводить. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Застосування в реальній роботі — <span class="unk">[?]</span>.</strong> Наперед заданий критерій спростування спрацював: про нього пишуть 6 із 382 відгуків. На перших екранах чотирьох із п'яти продуктів його не видно (вісь 3), але попиту це не доводить. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+</ol>
+<p><strong>Тому primary умовний:</strong> Практик лишається ним за брифом, до розмов із дизайнерами. Відгуки не дають підстав замінити його на Збирача: бажаності призів не підтверджено.</p>
+<p><strong>Чому не Збирач.</strong> Нагороду він отримує тим самим шляхом, тож шлях персони не розрізняє; на стимулах уже тримаються продукти матриці (С5–С7). Пороги винагород ще не визначені (📄 ❓ 1, 4).</p>
+<p><strong>Чому не Оцінювач.</strong> Він умова роботи продукту, але мотивацію v1 перевіряє на дизайнерах. Водночас без нього завдання не зарахувати, тому це найважливіша secondary.</p>
+<p><strong>Що змінить вибір:</strong> якщо в розмовах дизайнери обиратимуть за призом або балами, а задача не впливатиме (спростування <span class="tag hyp">гіпотези</span> 1), primary треба переглянути на користь Збирача.</p>
+<h3>Кого не виділено в персону</h3>
+<ul>
+<li><strong>Той, хто платить.</strong> Є лише непрямий слід С4. Хто це і як вирішує: <span class="unk">[?]</span>. Білінг поза MVP (📄 розділ 1).</li>
+<li><strong>Колега, який дякує або підтверджує допомогу.</strong> Відзначати колег приємно (H: 8 (Bonusly 8), <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>). Болів і мотиву саме підтверджувати допомогу немає <span class="unk">[?]</span>. У брифі це епізодична дія учасника (📄 розділ 4).</li>
+</ul>
+</section>
+<section id="jobs"><h2>Ієрархія jobs</h2>
+<p>Жоден job не перевірено на нашій аудиторії. «Є відгуки» означає, що його підтримують голоси користувачів інших продуктів.</p>
+<h3>Main job</h3><div class="job main"><div class="jobhead"><h4>M. Здобути навичку, корисну для роботи</h4><span class="role">Практик (primary)</span><span class="tag hyp">гіпотеза [?]</span><span class="tag ok">є відгуки</span></div><p class="say"><strong>Коли</strong> я хочу зростати у професії, <strong>я хочу</strong> опановувати навички, які мені справді знадобляться, <strong>щоб</strong> впевненіше просуватися в роботі чи кар'єрі.</p><details><summary>Дані й висновок: M</summary><ul>
+<li><strong>Відгуки:</strong> користь для роботи чи кар'єри — B: 12 (Trailhead GO 7, TalentLMS 5). «I love my current career but if I want to advance I need these skills.» (Trailhead GO, App Store, US, 2021-05-04, 5★, <code>7296309025</code>). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Факт:</strong> Trailhead обіцяє «hands-on training» і «real-world expertise», а його superbadge пов'язує відзнаку із застосуванням навичок до бізнес-задач. 🖼 <a href="research/screens/04-trailhead-home.png">перший екран</a> · 🖼 <a href="research/screens/04-trailhead-superbadge-detail.png">superbadge</a> (розділ 1: вісь 3, відмінність 1)</li>
+<li><strong>Наш висновок:</strong> те саме стосується дизайнерів: <span class="unk">[?]</span>.</li>
+<li><strong>Що змінилося:</strong> попередній main job «застосовувати нові навички до справжніх задач» перенесено в <span class="tag hyp">гіпотези</span> як Г13. Про застосування пишуть 6 із 382 відгуків, і не всі про власну роботу. Користь для команди в job не внесено: див. Г1.</li>
+</ul></details></div>
+<div class="branch"><h3>Related jobs</h3><div class="job"><div class="jobhead"><h4>R1. Свідомо обрати, за що взятися</h4><span class="role">Практик</span><span class="tag hyp">гіпотеза [?]</span><span class="tag ok">є відгуки</span></div><p class="say"><strong>Коли</strong> переді мною кілька можливостей розвиватися, <strong>я хочу</strong> наперед розуміти, чого кожна від мене вимагатиме і що дасть, <strong>щоб</strong> вкладати зусилля у свідомо обране.</p><details><summary>Дані й висновок: R1</summary><ul>
+<li><strong>Факт:</strong> Trailhead показує роль, час, рівень та етапи до старту. Credly показує навички, час, вартість і критерії отримання. Boot.dev дає порівняти три квести за XP. 🖼 <a href="research/screens/04-trailhead-superbadge-detail.png">superbadge</a> · 🌐 <a href="https://www.credly.com/org/credly/badge/credly-credential-expert">Credly</a> · 🖼 <a href="research/screens/05b-bootdev-demo-3.png">Boot.dev</a> (розділ 2: механізм 1; розділ 3)</li>
+<li><strong>Відгуки:</strong> наперед знати, чи вдасться виконати — E: 8 (Trailhead GO 8). «It's very frustrating to get to the end of a great badge and realise I can't complete it on my phone.» (Trailhead GO, Google Play, US, 2022-03-29, 4★, <code>32d717558f05</code>). Ідеться про обмеження телефона. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Наш висновок:</strong> людині важливо зважити зусилля до початку. Чи важлива наперед користь: <span class="unk">[?]</span>.</li>
+<li><strong>Шлях до M:</strong> вибір того, де навичка знадобиться.</li>
+</ul></details></div><div class="job"><div class="jobhead"><h4>R2. Зробити свою роботу зрозумілою іншому</h4><span class="role">Практик</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> я завершив роботу, <strong>я хочу</strong> пояснити її так, щоб інша людина побачила і результат, і мої рішення, <strong>щоб</strong> отримати оцінку по суті.</p><details><summary>Дані й висновок: R2</summary><ul>
+<li><strong>Факт:</strong> Frontend Mentor просить робоче посилання, репозиторій і відповіді на три запитання ретроспективи. 🌐 <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">гайд</a> (розділ 2: механізм 2)</li>
+<li><strong>Наш висновок:</strong> автор сам хоче пояснити роботу, а не лише виконує вимогу.</li>
+<li><strong>Шлях до M:</strong> навичка стає видимою і придатною до оцінки.</li>
+</ul></details></div><div class="job"><div class="jobhead"><h4>R3. Довести роботу до сильнішого результату</h4><span class="role">Практик</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> моя робота ще не досягла потрібної якості, <strong>я хочу</strong> зрозуміти, що саме змінити, <strong>щоб</strong> наступна спроба була кращою.</p><details><summary>Дані й висновок: R3</summary><ul>
+<li><strong>Факт:</strong> Exercism приймає роботу ітераціями, ментор пише адресний відгук. TalentLMS дає нову спробу після «Not Passed». 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> · 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> (розділ 2: механізм 3; розділ 1: вісь 2)</li>
+<li><strong>Наш висновок:</strong> людина хоче доробляти, а не зупинитися.</li>
+<li><strong>Шлях до M:</strong> навичка міцнішає через спроби.</li>
+</ul></details></div><div class="job"><div class="jobhead"><h4>R4. Допомогти людині зробити наступний крок</h4><span class="role">Оцінювач</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> мені показують роботу, <strong>я хочу</strong> пояснити, що в ній варто змінити, <strong>щоб</strong> людина могла її покращити.</p><details><summary>Дані й висновок: R4</summary><ul>
+<li><strong>Факт:</strong> ментор Exercism пише адресний відгук і веде розмову про роботу. У TalentLMS інструктор оцінює роботу, і можлива нова спроба. 🌐 <a href="https://exercism.org/docs/using/feedback">Exercism</a> · 🌐 <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> (розділ 2: механізм 3; розділ 1: вісь 2)</li>
+<li><strong>Наш висновок:</strong> дизайн-лід прагне того самого, що ментор навчальної платформи.</li>
+<li><strong>Шлях до M:</strong> інша сторона R3.</li>
+</ul></details></div><div class="job"><div class="jobhead"><h4>R5. Дійти до того, що для мене цінне</h4><span class="role">Збирач</span><span class="tag hyp">гіпотеза [?]</span><span class="tag ok">є відгуки</span></div><p class="say"><strong>Коли</strong> я довго вкладаю зусилля, <strong>я хочу</strong> розуміти, скільки ще до мети, <strong>щоб</strong> дійти до того, що сам вважаю цінним.</p><details><summary>Дані й висновок: R5</summary><ul>
+<li><strong>Факт:</strong> Trailhead називає ціну рангу (Explorer: 5 бейджів і 3 000 балів). У Bonusly й Collaborator накопичене обмінюють на приз або подарунок. 🌐 <a href="https://trailhead.salesforce.com/trailblazer-ranks">ранги</a> · 🖼 <a href="research/screens/04-bonusly-redeem.png">Bonusly</a> · 🌐 <a href="https://collaborator.biz/functions_and_price/">Collaborator</a> (розділ 1: вісь 4)</li>
+<li><strong>Відгуки:</strong> бачити прогрес і пройдене — I: 6 (Trailhead GO 5, TalentLMS 1); відзнаки й ранги спонукають або тішать — C: 13 (Trailhead GO 12, TalentLMS 1). <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a></li>
+<li><strong>Наш висновок:</strong> близькість мети підтримує зусилля. Що мета — саме приз: <span class="unk">[?]</span>. Про призи пишуть тоді, коли їх не вдається отримати (G: 7 (Bonusly 7)).</li>
+<li><strong>Шлях до M:</strong> непрямий. Привід продовжувати, але не доказ застосування навички.</li>
+</ul></details></div></div>
+<div class="two"><div><h3>Emotional jobs</h3><div class="job"><div class="jobhead"><h4>E1. Відчути, що зусилля недаремні</h4><span class="role">Збирач</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> я добре попрацював, <strong>я хочу</strong> відчути, що мою роботу поцінували, <strong>щоб</strong> знати, що зусилля були недаремні.</p><details><summary>Дані й висновок: E1</summary><ul>
+<li><strong>Факт:</strong> перший екран Bonusly: «Great work deserves to be seen, celebrated, and rewarded». 🖼 <a href="research/screens/04-bonusly-home.png">Bonusly</a> (розділ 1: вісь 1)</li>
+<li><strong>Наш висновок:</strong> обіцянка відповідає потребі людини. Це рекламний заголовок, тому опора слабка.</li>
+</ul></details></div><p>Решта emotional jobs не має джерела: Г3–Г7, див. таблицю гіпотез.</p></div><div><h3>Social jobs</h3><div class="job"><div class="jobhead"><h4>S1. Бути поміченим за внесок</h4><span class="role">Збирач</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> я зробив щось варте уваги, <strong>я хочу</strong>, щоб про це дізналися колеги, <strong>щоб</strong> мій внесок бачили в команді.</p><details><summary>Дані й висновок: S1</summary><ul>
+<li><strong>Факт:</strong> Kudos PeopleForce супроводжуються сповіщенням і стрічкою, Bonusly обіцяє, що хорошу роботу побачать. 🌐 <a href="https://help.peopleforce.io/en/articles/11784555-kudos">Kudos</a> · 🖼 <a href="research/screens/04-bonusly-home.png">Bonusly</a> (розділ 1: осі 1 і 4)</li>
+<li><strong>Наш висновок:</strong> людина сама цього хоче. Чи комфортна їй публічність: <span class="unk">[?]</span>.</li>
+</ul></details></div><div class="job"><div class="jobhead"><h4>S2. Мати переконливе свідчення вміння</h4><span class="role">Практик</span><span class="tag hyp">гіпотеза [?]</span></div><p class="say"><strong>Коли</strong> я довів, що володію навичкою, <strong>я хочу</strong> мати зрозуміле іншим свідчення, <strong>щоб</strong> вони бачили, за що саме мене визнали.</p><details><summary>Дані й висновок: S2</summary><ul>
+<li><strong>Факт:</strong> публічна сторінка Credly показує рівень, навички та критерії отримання. 🌐 <a href="https://www.credly.com/org/credly/badge/credly-credential-expert">Credly</a> (розділ 2: механізм 1)</li>
+<li><strong>Наш висновок:</strong> свідчення потрібне самій людині для інших. Research.md описує вміст сторінки, а не її вплив на репутацію.</li>
+</ul></details></div></div></div>
+<h3>Jobs-гіпотези</h3>
+<p>Не належать до основного списку. Чи існують ці jobs: <span class="unk">[?]</span>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Jobs-гіпотези"><table class=""><caption>Jobs-гіпотези</caption><thead><tr><th scope="col">#</th><th scope="col">Job</th><th scope="col">Персона</th><th scope="col">Чому <span class="tag hyp">гіпотеза</span></th></tr></thead><tbody>
+<tr><th scope="row">Г1</th><td><strong>Коли</strong> я опановую нове, <strong>я хочу</strong> приносити цим користь команді чи клієнту, <strong>щоб</strong> моє зростання мало значення для спільної справи.</td><td>Практик</td><td>Є лише в цілях і метриках 📄 брифу</td></tr>
+<tr><th scope="row">Г2</th><td><strong>Коли</strong> я відповідаю за команду, <strong>я хочу</strong> бачити, що нові вміння змінюють роботу, <strong>щоб</strong> розуміти, чи вона справді зростає.</td><td>Оцінювач</td><td>У personas.md позначено <span class="unk">[?]</span>, джерела немає</td></tr>
+<tr><th scope="row">Г3</th><td><strong>Коли</strong> я беруся за незнайоме, <strong>я хочу</strong> почуватися впевнено щодо очікувань, <strong>щоб</strong> не боятися помилитися.</td><td>Практик</td><td>Про страхи даних немає</td></tr>
+<tr><th scope="row">Г4</th><td><strong>Коли</strong> моя робота ще не готова, <strong>я хочу</strong> зберегти відчуття власної спроможності, <strong>щоб</strong> мати сили спробувати знову.</td><td>Практик</td><td>Про емоції після невдачі даних немає</td></tr>
+<tr><th scope="row">Г5</th><td><strong>Коли</strong> я чекаю на чужу відповідь, <strong>я хочу</strong> не втратити запалу, <strong>щоб</strong> продовжувати рухатися.</td><td>Практик</td><td>Джерело описує паузу (Exercism), але не реакцію людини</td></tr>
+<tr><th scope="row">Г6</th><td><strong>Коли</strong> я розвиваюся серед буденної роботи, <strong>я хочу</strong> відчувати цікавість і маленькі перемоги, <strong>щоб</strong> хотілося продовжувати.</td><td>Практик</td><td>Є лише в 📄 баченні та 💭 <span class="tag hyp">гіпотезі</span> 7</td></tr>
+<tr><th scope="row">Г7</th><td><strong>Коли</strong> мене визнають, <strong>я хочу</strong> знати, що це заслужено моєю роботою, <strong>щоб</strong> пишатися цим визнанням.</td><td>Практик</td><td>Тригер довіри з personas.md, ставлення людей невідоме</td></tr>
+<tr><th scope="row">Г8</th><td><strong>Коли</strong> поруч розвиваються колеги, <strong>я хочу</strong> мати рівні з ними можливості, <strong>щоб</strong> вважати порівняння чесним.</td><td>Збирач</td><td>Лише 💭 <span class="tag hyp">гіпотеза</span> 9</td></tr>
+<tr><th scope="row">Г9</th><td><strong>Коли</strong> я вирішую щодо чужої роботи, <strong>я хочу</strong> бути послідовним і справедливим, <strong>щоб</strong> команда довіряла моєму судженню.</td><td>Оцінювач</td><td>Про мотиви й репутацію Оцінювача даних немає</td></tr>
+<tr><th scope="row">Г10</th><td><strong>Коли</strong> багато людей чекають на мою думку, <strong>я хочу</strong> швидко зрозуміти суть кожної роботи, <strong>щоб</strong> не занедбати власну.</td><td>Оцінювач</td><td>Про навантаження даних немає</td></tr>
+<tr><th scope="row">Г11</th><td><strong>Коли</strong> колега мені допоміг, <strong>я хочу</strong> висловити вдячність, <strong>щоб</strong> він відчув цінність своєї допомоги.</td><td><span class="unk">[?]</span></td><td>Мотив відзначати колег підтверджують відгуки Bonusly (H: 8, <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>). Вдячність саме за допомогу <span class="unk">[?]</span>. Персони немає</td></tr>
+<tr><th scope="row">Г12</th><td><strong>Коли</strong> я вкладаю гроші в розвиток команди, <strong>я хочу</strong> розуміти, що це дає, <strong>щоб</strong> обґрунтувати витрати.</td><td><span class="unk">[?]</span></td><td>Платник невідомий</td></tr>
+<tr><th scope="row">Г13</th><td><strong>Коли</strong> я опанував нове, <strong>я хочу</strong> застосувати це до справжньої задачі, <strong>щоб</strong> набути досвіду, який працює поза навчанням.</td><td>Практик</td><td>Колишній main job. Обіцянка є в Trailhead, а у відгуках тема рідкісна (A: 6 із 382): <span class="unk">[?]</span></td></tr>
+</tbody></table></div>
+</section>
+<section id="matrytsia"><h2>JTBD-матриця</h2>
+<p><strong>Важливість — <span class="unk">[?]</span> в усіх 66 клітинках, і це результат, а не пропуск.</strong> Шкала 1–3 вимагає даних про те, чого люди прагнуть і чим поступаються. <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">Доресерч</a> показує, <strong>що згадують</strong> у відгуках, але не що важливіше, і не про нашу аудиторію. Тому числа не з'явилися і після нього; де є відгуки, додано їхню кількість. Сторінка конкурента доводить, що job комусь <strong>пропонують</strong>, а не що він важливий для персони. Оцінка з таких джерел була б здогадкою.</p>
+<ul>
+<li><strong>● <span class="unk">[?]</span></strong> — job сформульовано для цієї персони; поруч джерело, <strong>з якого виріс job</strong>. Важливості воно не підтверджує.</li>
+<li><strong><span class="unk">[?]</span></strong> — job для персони не досліджено. Це не «1» і не «неважливо».</li>
+<li><strong>КОНКУРЕНТИ</strong> — лише п'ять продуктів матриці research.md: Collaborator, PeopleForce, TalentLMS, Bonusly, Trailhead. Суміжні продукти (Frontend Mentor, Exercism, Credly, Boot.dev) підписано окремо. «Так» означає «функцію або обіцянку описано», а не «людині це допомогло». «Не описано» не означає «немає».</li>
+<li><strong>ФУНКЦІЯ</strong> — зв'язок функції з job є нашим судженням 💭.</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="Матриця: основний список"><table class="wide"><caption>Матриця: основний список</caption><thead><tr><th scope="col">Job</th><th scope="col">Практик (primary)</th><th scope="col">Збирач</th><th scope="col">Оцінювач</th><th scope="col">ФУНКЦІЯ</th><th scope="col">КОНКУРЕНТИ</th></tr></thead><tbody>
+<tr><th scope="row"><strong>M.</strong> Здобути навичку, корисну для роботи</th><td>● <span class="unk">[?]</span> відгуки B: 12 (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>) · <a href="research/screens/04-trailhead-home.png">скрін</a></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Каталог і сторінка завдання (v1 №1) разом із поданням (№2)</td><td><strong>Так, за відгуками:</strong> Trailhead і TalentLMS (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>, B). <strong>Частково:</strong> Collaborator, практикуми всередині навчання (<a href="https://collaborator.biz/functions_and_price/">функції</a>)</td></tr>
+<tr><th scope="row"><strong>R1.</strong> Свідомо обрати, за що взятися</th><td>● <span class="unk">[?]</span> відгуки E: 8 (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>) · <a href="research/screens/04-trailhead-superbadge-detail.png">скрін</a> · <a href="https://www.credly.com/org/credly/badge/credly-credential-expert">Credly</a> · <a href="research/screens/05b-bootdev-demo-3.png">скрін</a></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Каталог і сторінка завдання (№1)</td><td><strong>Частково:</strong> Trailhead показує умови superbadge (<a href="research/screens/04-trailhead-superbadge-detail.png">скрін</a>), але в Trailhead GO не завжди видно, чи вдасться виконати (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>, E). У решти чотирьох умови до старту не описано. Суміжні: Credly, Boot.dev</td></tr>
+<tr><th scope="row"><strong>R2.</strong> Зробити свою роботу зрозумілою іншому</th><td>● <span class="unk">[?]</span> <a href="https://www.frontendmentor.io/guides/how-to-submit-solutions">Frontend Mentor</a></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Подання: посилання й коментар (№2)</td><td><strong>Не описано</strong> в жодного з п'яти. Подання роботи є в <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> і <a href="https://collaborator.biz/functions_and_price/">Collaborator</a>, пояснення автора не описано. Суміжний: Frontend Mentor</td></tr>
+<tr><th scope="row"><strong>R3.</strong> Довести роботу до сильнішого результату</th><td>● <span class="unk">[?]</span> <a href="https://exercism.org/docs/using/feedback">Exercism</a> · <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Повторне подання (№2), повернення з коментарем (№4)</td><td><strong>Частково:</strong> <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a>, нова спроба; обов'язковий коментар не підтверджено. Collaborator: доопрацювання не підтверджено. Суміжний: Exercism</td></tr>
+<tr><th scope="row"><strong>R4.</strong> Допомогти людині зробити наступний крок</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span> <a href="https://exercism.org/docs/using/feedback">Exercism</a> · <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a></td><td>Черга рев'ю та повернення з коментарем (№4)</td><td><strong>Частково:</strong> <a href="https://help.talentlms.com/hc/en-us/articles/9651387967004-How-to-work-with-assignments-in-TalentLMS">TalentLMS</a> і <a href="https://collaborator.biz/functions_and_price/">Collaborator</a> оцінюють, пояснення не підтверджено. Суміжний: Exercism</td></tr>
+<tr><th scope="row"><strong>R5.</strong> Дійти до того, що для мене цінне</th><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span> відгуки I: 6, C: 13 (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>) · <a href="research/screens/04-bonusly-redeem.png">скрін</a> · <a href="https://collaborator.biz/functions_and_price/">Collaborator</a></td><td><span class="unk">[?]</span></td><td>Каталог винагород і статуси (№5), прогрес у профілі (№6)</td><td><strong>Так:</strong> <a href="https://trailhead.salesforce.com/trailblazer-ranks">Trailhead</a>, <a href="https://collaborator.biz/functions_and_price/">Collaborator</a>. <strong>Частково:</strong> <a href="research/screens/04-bonusly-redeem.png">Bonusly</a>, є скарги на отримання (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>, G)</td></tr>
+<tr><th scope="row"><strong>E1.</strong> Відчути, що зусилля недаремні</th><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span> <a href="research/screens/04-bonusly-home.png">скрін</a></td><td><span class="unk">[?]</span></td><td>Відзнака після підтвердження, реакція колег (№11)</td><td><strong>Так, як обіцянка:</strong> <a href="research/screens/04-bonusly-home.png">Bonusly</a></td></tr>
+<tr><th scope="row"><strong>S1.</strong> Бути поміченим за внесок</th><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span> <a href="https://help.peopleforce.io/en/articles/11784555-kudos">Kudos</a> · <a href="research/screens/04-bonusly-home.png">скрін</a></td><td><span class="unk">[?]</span></td><td>Стрічка, досягнення колег (№11)</td><td><strong>Так:</strong> <a href="https://help.peopleforce.io/en/articles/11784555-kudos">PeopleForce</a>, <a href="research/screens/04-bonusly-home.png">Bonusly</a></td></tr>
+<tr><th scope="row"><strong>S2.</strong> Мати переконливе свідчення вміння</th><td>● <span class="unk">[?]</span> <a href="https://www.credly.com/org/credly/badge/credly-credential-expert">Credly</a></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Відзнака в профілі (№6), поширення назовні (№11)</td><td><strong>Частково:</strong> бейдж у профілі <a href="https://help.peopleforce.io/en/articles/15122889-badges">PeopleForce</a>, ранги <a href="https://trailhead.salesforce.com/trailblazer-ranks">Trailhead</a>. Суміжний: Credly</td></tr>
+</tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Матриця: гіпотези"><table class="wide"><caption>Матриця: гіпотези</caption><thead><tr><th scope="col">Job</th><th scope="col">Практик (primary)</th><th scope="col">Збирач</th><th scope="col">Оцінювач</th><th scope="col">ФУНКЦІЯ</th><th scope="col">КОНКУРЕНТИ</th></tr></thead><tbody>
+<tr><th scope="row">Г1. Приносити користь команді чи клієнту</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Критерії приймання (№1)</td><td>Не описано; близько Trailhead: бізнес-задачі (<a href="research/screens/04-trailhead-superbadge-detail.png">скрін</a>)</td></tr>
+<tr><th scope="row">Г2. Бачити, що вміння змінюють роботу</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span></td><td>Базова аналітика (№9)</td><td>Не описано</td></tr>
+<tr><th scope="row">Г3. Впевненість щодо очікувань</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Критерії приймання (№1)</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г4. Зберегти відчуття спроможності</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Необмежені повторні подання (№2)</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г5. Не втратити запалу в очікуванні</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Паралельні завдання; нагадування 🟡</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г6. Цікавість і маленькі перемоги</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Ігровий шар ❓ не обрано</td><td>Частково, як обіцянка: <a href="https://www.talentlms.com/features/gamification-lms">TalentLMS</a>. Вплив: <span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г7. Знати, що визнання заслужене</th><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Рев'ю без автозарахування (№4), підтвердження колегою (№3)</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г8. Рівні можливості з колегами</th><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Налаштування доступності завдань</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г9. Бути послідовним і справедливим</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span></td><td>Критерії приймання (№1), правило не перевіряти себе</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г10. Швидко зрозуміти суть роботи</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>● <span class="unk">[?]</span></td><td>Спільна черга (№4)</td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г11. Висловити вдячність за допомогу</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Підтвердження колегою (№3), частково</td><td>Так: <a href="https://help.bonus.ly/en/articles/7216623-how-to-give-recognition">Bonusly</a>, <a href="https://help.peopleforce.io/en/articles/11784555-kudos">PeopleForce</a></td></tr>
+<tr><th scope="row">Г12. Обґрунтувати витрати на розвиток</th><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td></tr>
+<tr><th scope="row">Г13. Застосувати навичку по-справжньому</th><td>● <span class="unk">[?]</span> відгуки A: 6 (<a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/research/research.md#доресерч-після-персон">доресерч</a>)</td><td><span class="unk">[?]</span></td><td><span class="unk">[?]</span></td><td>Завдання в реальному проєкті, подання (№2)</td><td>Так, як обіцянка: Trailhead (<a href="research/screens/04-trailhead-superbadge-detail.png">скрін</a>)</td></tr>
+</tbody></table></div>
+<p>Висновок про ядро MVP і функції-кандидати на видалення — у <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/jtbd.md#висновок">jtbd.md</a>.</p>
+</section>
+</main>
+
+<script src="./_nav/tree.js"></script>
+<script src="./_nav/nav.js"></script>
+</body>
+</html>

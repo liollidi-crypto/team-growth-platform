@@ -24,6 +24,9 @@
 | [_nav/nav.js](_nav/nav.js), [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового меню |
 | [research/research.md](research/research.md) | Зведення дослідження: конкуренти, бенчмарк, патерни, висновки |
 | [research/research.html](research/research.html) | Те саме односторінково, зі скрінами ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/research/research.html)) |
+| [personas.md](personas.md) | Персони (реєстр імен); primary — Практик, умовно |
+| [jtbd.md](jtbd.md) | Jobs to be done: ієрархія, гіпотези, JTBD-матриця, висновок |
+| [personas.html](personas.html) | Персони, jobs і матриця на одній сторінці ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/personas.html)) |
 | [research/notes/03-competitors.md](research/notes/03-competitors.md) | Список конкурентів і референсів |
 | [research/notes/04-matrix.md](research/notes/04-matrix.md) | Матриця п'яти конкурентів |
 | [research/notes/05-benchmark.md](research/notes/05-benchmark.md) | Бенчмарк «Практичне застосування навичок» |

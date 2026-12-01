@@ -146,13 +146,77 @@ Smart-IT до матриці не взяли: сторінка [повертал
 
 ---
 
+### Доресерч після персон
+
+> Зібрано 2026-12-01. Питання 1 з [personas-review](notes/personas-review.md): за що люди хвалять або кидають такі продукти — за застосовану навичку чи за бали, бейджі й призи?
+> Шукали там, де радить критика, і на сторінках цих продуктів у соцмережах.
+
+**Що відкрилося**
+
+| Джерело | Результат |
+|---|---|
+| App Store (US, GB, CA, AU, UA) і Google Play (US, англ.) | **382 відгуки**, розподіл нижче. З Google Play доступні лише 20 відгуків на продукт, які показує сторінка |
+| [Спільнота Trailblazer, Superbadges][th-c] | Відкрилася. Приблизно 20 дописів, здебільшого технічні; 2 на тему, обидва радять практику замість самих бейджів: «Focus on understanding how Agentforce works rather than just completing badges.» ([гілка][th-f], 18 жовтня, рік не вказано). Прочитано через переказ агента |
+| r/salesforce | **Не прочитано:** Reddit блокує автоматичний доступ |
+| LinkedIn Bonusly і TalentLMS, Facebook Trailhead і TalentLMS | **Коментарів не видно** без входу. Даних із соцмереж немає |
+
+| Продукт | App Store | Google Play | Разом | Дати |
+|---|:-:|:-:|:-:|---|
+| Trailhead GO | 204 | 20 | 224 | 2019-11-17 – 2026-11-24 |
+| TalentLMS | 81 | 20 | 101 | 2016-03-02 – 2026-11-24 |
+| Bonusly | 37 | 20 | 57 | 2015-09-25 – 2026-11-05 |
+
+**Як рахували.** Кодування ручне, одним проходом: кожен відгук може мати кілька кодів. **Тема** — щонайменше 3 різні відгуки, **сигнал [?]** — 1–2. Цей поріг наш 💭. Частота показує, про що пишуть, а не наскільки це важливо. ID — закінчення ідентифікатора відгуку в магазині.
+
+| Код | Про що | Відгуків | Вага | ID |
+|---|---|---|---|---|
+| **A** | Практика або застосування в роботі | 6 (Trailhead GO 4, TalentLMS 2) | тема | `9520950861`, `9104542280`, `5793071929`, `eaacfba94e61`, `11055406074`, `ca393381516d` |
+| **B** | Користь для роботи чи кар'єри | 12 (Trailhead GO 7, TalentLMS 5) | тема | `9520950861`, `7296309025`, `8509590272`, `6736215501`, `5843566016`, `5692854375`, `8626604397`, `11032512694`, `11071452371`, `9037029578`, `14667079940`, `12693516151` |
+| **C** | Бейджі, ранги або гра подобаються чи спонукають | 13 (Trailhead GO 12, TalentLMS 1) | тема | `10875621547`, `ce23f829b7ee`, `eaacfba94e61`, `5692854375`, `7314970693`, `8626604397`, `5161728441`, `5714442671`, `8021623347`, `5737024120`, `5169404932`, `5377825125`, `c8ffc6fc779c` |
+| **D** | З них: навички або розвиток у тому самому відгуку | 6 (Trailhead GO 5, TalentLMS 1) | тема | `eaacfba94e61`, `5692854375`, `7314970693`, `8626604397`, `5161728441`, `c8ffc6fc779c` |
+| **E** | Наперед знати, чи вдасться виконати (тут: чи на телефоні) | 8 (Trailhead GO 8) | тема | `32d717558f05`, `1dd7664c6d86`, `6649605027`, `5205522474`, `5492848965`, `5318245956`, `5221500542`, `5163434207` |
+| **F** | Користування задано роботодавцем, навчанням чи програмою | 6 (Trailhead GO 2, TalentLMS 2, Bonusly 2) | тема | `9520950861`, `8335045627`, `c8ffc6fc779c`, `12724731930`, `e1b7895e45db`, `13180638759` |
+| **G** | Винагороду не вдається переглянути, отримати або використати | 7 (Bonusly 7) | тема | `ee2afe8ad1fd`, `37d312e2c746`, `fcd90ee19da6`, `df6f0b76415f`, `14756059323`, `231650d1be9c`, `10425861535` |
+| **H** | Приємно відзначати колег | 8 (Bonusly 8) | тема | `37239d2c4d9c`, `3556813874`, `8609132727`, `8687012711`, `9772878478`, `9230282015`, `3693671666`, `ab7ac0f5317a` |
+| **I** | Бачити прогрес і пройдене | 6 (Trailhead GO 5, TalentLMS 1) | тема | `5173061603`, `10491107970`, `5178144993`, `fb929eeea5e7`, `6475296489`, `5489969547` |
+| **J** | Власна ініціатива: навичка, кар'єра, сертифікат | 3 (Trailhead GO 3) | тема | `7296309025`, `8977617658`, `7516783971` |
+| **K** | Гейміфікація принижує дорослих | 1 (Bonusly 1) | сигнал [?] | `4f7a27d2acb7` |
+| **L** | Відзнаки «своїм» за звичайну роботу | 1 (Bonusly 1) | сигнал [?] | `3e4691419bdd` |
+| **M** | Примус користуватися | 2 (Bonusly 2) | сигнал [?] | `e1b7895e45db`, `13180638759` |
+| **N** | Показати бейдж у LinkedIn | 2 (Trailhead GO 2) | сигнал [?] | `7672897662`, `7960924850` |
+
+**Цитати**
+- A/B, користь: «I market for a small business, and this service helped me hone in on relevant skills.» (Trailhead GO, App Store, US, 2023-01-18, 5★, `9520950861`) · «I love my current career but if I want to advance I need these skills.» (Trailhead GO, App Store, US, 2021-05-04, 5★, `7296309025`) · «relevant and helpful in improving job related knowledge» (TalentLMS, App Store, GB, 2024-03-11, 5★, `11032512694`)
+- A, межа навчання: «There is no replacement for hands-on learning on the job.» (Trailhead GO, App Store, US, 2022-09-20, 3★, `9104542280`)
+- C, відзнаки: «the ability to earn different ranks makes me want to learn more to earn those higher rank!» (Trailhead GO, App Store, US, 2024-01-28, 5★, `10875621547`) · «A playful way to learn, by wanting to earn badges.» (Trailhead GO, Google Play, US, 2024-01-01, 5★, `ce23f829b7ee`)
+- D, обидва мотиви: «The Trailhead app so incredible for up-leveling my skills. It makes learning new things easy and fun. I love earning badges» (Trailhead GO, App Store, US, 2021-05-08, 5★, `7314970693`)
+- E: «It's very frustrating to get to the end of a great badge and realise I can't complete it on my phone.» (Trailhead GO, Google Play, US, 2022-03-29, 4★, `32d717558f05`)
+- F: «Just signed up to start training requirements for new employment.» (Trailhead GO, App Store, US, 2022-02-08, 5★, `8335045627`) · «My teacher simply wanted us to earn badges» (Trailhead GO, App Store, US, 2023-01-18, 5★, `9520950861`)
+- G: «I cannot redeem my points. I have over 2000 points just sitting there.» (Bonusly, Google Play, US, 2023-01-16, 3★, `37d312e2c746`)
+- H: «It's great being able to recognize the little things that coworkers do that often get overlooked.» (Bonusly, Google Play, US, 2019-08-06, 5★, `37239d2c4d9c`)
+- K: «It's infantalizing to think that grown adults are supposed to be grateful for these microscopic incentives.» (Bonusly, Google Play, US, 2022-03-18, 1★, `4f7a27d2acb7`) · «I don't want to get 'good job' points that can be exchanged for 'fun' prizes, I want a raise.» (Bonusly, Google Play, US, 2022-03-18, 1★, `4f7a27d2acb7`)
+- L: «allows cliques to just keep giving each other points for doing their jobs.» (Bonusly, Google Play, US, 2021-11-22, 1★, `3e4691419bdd`)
+- M: «None of us should be forced to use it.» (Bonusly, Google Play, US, 2022-08-26, 1★, `e1b7895e45db`)
+- N: «My target audience to see the badges I’ve collected are on LinkedIn.» (Trailhead GO, App Store, CA, 2021-08-09, 4★, `7672897662`)
+
+**Висновки**
+1. **Однозначної відповіді «навичка чи бейджі» немає.** Є обидві теми: B (12) і C (13). У 6 із 13 відгуків групи C є і навички. Взаємовиключний поділ людей спростовано; поділ за тим, **що обирають**, відгуки не показують.
+2. **Про застосування в реальній роботі пишуть рідко:** A — 6 із 382, і не всі з них про власну роботу. Наперед заданий критерій «про застосування майже не згадують» спрацював. Користь для роботи й кар'єри (B) згадують частіше.
+3. **Бажаність призів не підтверджено.** Про призи пишуть переважно тоді, коли їх не вдалося отримати (G).
+4. **Біль «незрозуміло, як це допоможе в роботі» у вибірці не знайдено**: 0 скарг проти 5 відгуків TalentLMS про користь для роботи.
+5. **Люди часто не самі приходять:** F (6). Власна ініціатива також є: J (3).
+
+**Межі.** Вибірка не випадкова, відгуки здебільшого про зручність і збої застосунку. Trailhead GO — мобільний, тому E стосується телефона, а не критеріїв завдання; частина авторів просить **сховати** практичні вправи на телефоні. Чи є серед авторів українські дизайнери: [?] (українських відгуків у вибірці 2). Ці дані про користувачів трьох продуктів, а не про нашу аудиторію.
+
+---
+
 ## Межі й розбіжності
 
 **Дані не підтверджені (зведено):**
 - Автоматична перевірка, критерії етапів і повторні спроби Trailhead.
 - Рев'ю Udacity за рубрикою: у [05](notes/05-benchmark.md) лише пошуковий виклад, довідка повертала 403. Тут не використано.
 - Вплив гри на роботі (Mollick, Rothbard; метааналіз із [05b](notes/05b-game-experience.md)): [SSRN][mr] заблокував доступ, метааналіз повторно не відкривали. У висновках не використано.
-- Внутрішні кабінети, відгуки користувачів і відеодемо жодного продукту не вивчали.
+- Внутрішні кабінети й відеодемо жодного продукту не вивчали. Відгуки користувачів вивчено лише для питання 1, див. «Доресерч після персон».
 
 **Чим цей документ точніший за нотатки:**
 - **TalentLMS Assignments:** у 04 і 05 джерело позначено як 403 і лише пошук. 2026-12-01 [довідка][tl-a] відкрилася в браузері. Обов'язковість коментаря в ній не підтвердили.
@@ -190,3 +254,4 @@ Smart-IT до матриці не взяли: сторінка [повертал
 [exe-f]: https://exercism.org/docs/using/feedback
 [cre]: https://www.credly.com/org/credly/badge/credly-credential-expert
 [mr]: https://papers.ssrn.com/abstract=2277103
+[th-f]: https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000jAVgs0AG
