@@ -18,5 +18,8 @@ window.NAV_TREE = [
   ] },
   { branch: "Персони", pages: [
     { title: "Персони та jobs", href: "personas.html" }
+  ] },
+  { branch: "Механіка", pages: [
+    { title: "Ігрова механіка", href: "game-mechanics.html" }
   ] }
 ];
