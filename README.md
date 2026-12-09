@@ -21,7 +21,8 @@
 | [CLAUDE.md](CLAUDE.md) | Повний бриф продукту, правила роботи з репо, навігатор, імена |
 | [index.html](index.html) | Стартова сторінка сайту з навігатором ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/)) |
 | [_nav/tree.js](_nav/tree.js) | Дерево сторінок — єдине джерело для навігатора |
-| [_nav/nav.js](_nav/nav.js), [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового меню |
+| [_nav/nav.js](_nav/nav.js), [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового меню: три рівні (сторінки, розділи, підрозділи), розгортання, плавний скрол, підсвітка поточного розділу |
+| [_nav/build-toc.py](_nav/build-toc.py) → [_nav/toc.js](_nav/toc.js) | Генератор змісту сторінок для меню: id заголовків h2/h3 і пункти 2-го та 3-го рівнів |
 | [research/research.md](research/research.md) | Зведення дослідження: конкуренти, бенчмарк, патерни, висновки, реєстр гіпотез |
 | [research/research.html](research/research.html) | Те саме односторінково, зі скрінами ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/research/research.html)) |
 | [personas.md](personas.md) | Персони (реєстр імен); primary — Практик, умовно |
