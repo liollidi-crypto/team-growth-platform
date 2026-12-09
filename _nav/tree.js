@@ -21,5 +21,8 @@ window.NAV_TREE = [
   ] },
   { branch: "Механіка", pages: [
     { title: "Ігрова механіка", href: "game-mechanics.html" }
+  ] },
+  { branch: "Структура", pages: [
+    { title: "IA: sitemap, flows, трасування", href: "ia.html" }
   ] }
 ];

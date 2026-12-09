@@ -10,7 +10,7 @@
 - **Для кого v1:** одна компанія, команда з 5–10 дизайнерів, інтерфейс українською.
 - **Платформа:** вебзастосунок, desktop-first, з адаптивом до мобільних.
 - **Дедлайн v1:** 20 січня 2027.
-- **Поточний етап:** дослідження. Флоу, UI і код — лише після окремого рішення.
+- **Поточний етап:** дослідження та інформаційна архітектура (sitemap, навігація, user flows). Вайрфрейми, UI і код — лише після окремого рішення.
 
 Повний бриф зі статусами рішень (затверджено / пропозиція / відкрите питання) — у [CLAUDE.md](CLAUDE.md).
 
@@ -26,7 +26,10 @@
 | [research/research.html](research/research.html) | Те саме односторінково, зі скрінами ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/research/research.html)) |
 | [personas.md](personas.md) | Персони (реєстр імен); primary — Практик, умовно |
 | [jtbd.md](jtbd.md) | Jobs to be done: ієрархія, гіпотези, JTBD-матриця, висновок |
-| [sitemap.md](sitemap.md) | Реєстр сутностей: поля, jobs, зв'язки, статуси |
+| [sitemap.md](sitemap.md) | Карта екранів: реєстр сутностей і 13 екранів, навігація, матриця трасування jobs × екрани |
+| [flows.md](flows.md) | Маршрути: user flows у Mermaid для main job M і jobs R1, R3, R5, R4 зі станами й тупиками |
+| [ia.html](ia.html) | Знімок IA на одній сторінці: sitemap деревом, flows-діаграми, матриця трасування ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/ia.html)) |
+| [microcopy.md](microcopy.md) | Реєстр ключів тексту інтерфейсу |
 | [game-mechanics.md](game-mechanics.md) | Ігрова механіка: цикл, прогрес, зірочки, трофеї, сценарій, суперечності (чернетка на рев'ю) |
 | [personas.html](personas.html) | Персони, jobs і матриця на одній сторінці ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/personas.html)) |
 | [research/notes/03-competitors.md](research/notes/03-competitors.md) | Список конкурентів і референсів |

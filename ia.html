@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krona — IA: sitemap, flows, трасування</title>
+  <link rel="stylesheet" href="./_nav/nav.css">
+  <style>
+    :root { color-scheme: dark; --bg:#121416; --panel:#1a1d20; --line:#31363b; --text:#e6e8ea; --muted:#a3abb3; --link:#8fc1ff; --warn:#f0c674; --ok:#9ad6a3; --orphan:#4d3b10; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    /* Сторінка завжди темна, тож і навігатор тут темний незалежно від системної теми. */
+    .repo-nav { --rn-bg:#1a1d20; --rn-border:#31363b; --rn-text:#d6d9dc; --rn-muted:#a3abb3; --rn-hover:#262b30; --rn-current-bg:#343a40; --rn-focus:#8fc1ff; }
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; text-wrap: balance; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 0 0 16px; }
+    h3 { font-size: 18px; margin: 32px 0 8px; }
+    section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+    p, li { max-width: 76ch; }
+    ul, ol { padding-left: 22px; }
+    li + li { margin-top: 4px; }
+    .lead { color: var(--muted); margin: 0 0 8px; }
+    a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+    a:focus-visible, .table:focus-visible, .diagram:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    code { font-size: .9em; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .unk { color: var(--warn); font-weight: 600; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 24px 0 0; }
+    .toc li { margin: 0; }
+    .table { position: relative; overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; }
+    caption { text-align: left; padding: 10px 12px; color: var(--muted); }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+    thead th { background: var(--panel); }
+    tbody th { font-weight: 600; }
+    .tag { display: inline-block; font-size: 12px; line-height: 1.4; font-weight: 600; padding: 0 7px; border: 1px solid; border-radius: 4px; white-space: nowrap; }
+    .tag.main { color: var(--bg); background: var(--link); border-color: var(--link); }
+    summary { cursor: pointer; color: var(--link); font-size: 14px; margin-top: 12px; }
+    summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    details { font-size: 15px; }
+    /* Дерево sitemap */
+    .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+    .tree ul { margin-left: 14px; padding-left: 18px; border-left: 1px solid var(--line); }
+    .tree li { margin: 6px 0; position: relative; max-width: none; }
+    .tree ul > li::before { content: ""; position: absolute; left: -18px; top: 15px; width: 14px; border-top: 1px solid var(--line); }
+    .node { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+    .node.root { font-weight: 700; font-size: 17px; }
+    .node.cab { font-weight: 700; border-color: var(--link); }
+    .node.grp { color: var(--muted); font-weight: 600; background: transparent; }
+    .node.is-main { border: 2px solid var(--link); }
+    .scr { font-weight: 600; }
+    .type { color: var(--muted); font-size: 13px; }
+    .job-tag { font-size: 12px; font-weight: 700; padding: 0 6px; border-radius: 4px; background: #24303c; color: var(--link); cursor: help; }
+    /* Flows */
+    .flow { margin-top: 40px; }
+    .diagram { overflow-x: auto; margin: 16px 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    .diagram pre.mermaid { margin: 0; text-align: center; color: var(--muted); font-size: 12px; white-space: pre; }
+    .diagram svg { display: block; margin: 0 auto; height: auto; }
+    .diagram.fit svg { width: 100% !important; max-width: 100% !important; }
+    .diagram:not(.fit) svg { max-width: none !important; }
+    .zoom { font: inherit; font-size: 14px; color: var(--link); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    .zoom:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    /* Матриця */
+    table.matrix { min-width: 760px; }
+    table.matrix thead th { vertical-align: bottom; }
+    table.matrix thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    table.matrix td { position: relative; text-align: center; padding: 8px 6px; }
+    table.matrix tbody th { min-width: 220px; }
+    table.matrix td, table.matrix thead th + th { padding-left: 4px; padding-right: 4px; }
+    .x { color: var(--ok); font-weight: 700; font-size: 16px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .orphan { background: var(--orphan); color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+    .orphan.was { text-decoration: line-through; text-decoration-color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+    .legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--line); }
+    .ok-line { color: var(--ok); }
+    @media (max-width: 720px) { .tree ul { margin-left: 6px; padding-left: 12px; } .tree ul > li::before { left: -12px; width: 9px; } }
+  </style>
+</head>
+<body data-root="./">
+<main>
+<h1>Інформаційна архітектура Krona</h1>
+<p class="lead">Знімок IA для перегляду, зібрано з <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/sitemap.md">sitemap.md</a> (карта екранів, навігація, трасування) і <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/flows.md">flows.md</a> (маршрути). Якщо тексти розійдуться, діють ці файли.</p>
+<p class="lead">🟡 Чернетка. Позначки ✅, 🟡, ❓ N і <span class="unk">[?]</span> мають те саме значення, що в <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/CLAUDE.md">брифі</a>.</p>
+<nav aria-label="Секції сторінки"><ul class="toc"><li><a href="#sitemap">Sitemap</a></li><li><a href="#navigatsiia">Навігація</a></li><li><a href="#flows">User flows</a></li><li><a href="#trasuvannia">Трасування</a></li></ul></nav>
+
+<section id="sitemap">
+<h2>Sitemap</h2>
+<p>13 екранів реєстру, згруповані за кабінетами й групами. Біля кожного екрана — файл, тип і jobs. Назви jobs — у списку під деревом. Порожньо, завантаження й помилка — стани екрана, а не окремі екрани. Режими для іншої ролі (рев'юера, колеги) живуть на тих самих екранах.</p>
+<ul class="tree"><li><span class="node root">Krona — 13 екранів</span><ul><li><span class="node cab">Кабінет учасника</span><ul><li><span class="node grp">Мій розвиток</span><ul><li><span class="node is-main"><span class="scr">Мій розвиток</span> <span class="tag main">головний</span> <code>home.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Дійти до того, що для мене цінне">R5</span><span class="job-tag" title="Відчути, що зусилля недаремні">E1</span></span></li></ul></li><li><span class="node grp">Вибір</span><ul><li><span class="node"><span class="scr">Трофеї й бонусні завдання</span> <code>catalog.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Свідомо обрати, за що взятися">R1</span></span></li><li><span class="node"><span class="scr">Трофей</span> <code>trophy.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Свідомо обрати, за що взятися">R1</span><span class="job-tag" title="Дійти до того, що для мене цінне">R5</span></span></li></ul></li><li><span class="node grp">Завдання</span><ul><li><span class="node"><span class="scr">Завдання</span> <code>task.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Свідомо обрати, за що взятися">R1</span></span></li><li><span class="node"><span class="scr">Подання результату</span> <code>submit.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Зробити свою роботу зрозумілою іншому">R2</span><span class="job-tag" title="Довести роботу до сильнішого результату">R3</span></span></li></ul></li><li><span class="node grp">Винагороди</span><ul><li><span class="node"><span class="scr">Винагороди</span> <code>rewards.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Дійти до того, що для мене цінне">R5</span></span></li><li><span class="node"><span class="scr">Запит на винагороду</span> <code>request.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Дійти до того, що для мене цінне">R5</span></span></li></ul></li><li><span class="node grp">Визнання</span><ul><li><span class="node"><span class="scr">Профіль</span> <code>profile.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Дійти до того, що для мене цінне">R5</span><span class="job-tag" title="Мати переконливе свідчення вміння">S2</span></span></li><li><span class="node"><span class="scr">Відзнака</span> <code>achievement.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Відчути, що зусилля недаремні">E1</span><span class="job-tag" title="Бути поміченим за внесок">S1</span><span class="job-tag" title="Мати переконливе свідчення вміння">S2</span></span></li><li><span class="node"><span class="scr">Стрічка команди</span> <code>feed.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Відчути, що зусилля недаремні">E1</span><span class="job-tag" title="Бути поміченим за внесок">S1</span></span></li></ul></li></ul></li><li><span class="node cab">Кабінет рев'юера</span><ul><li><span class="node grp">Рев'ю</span><ul><li><span class="node"><span class="scr">Черга рев'ю</span> <code>review-queue.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Допомогти людині зробити наступний крок">R4</span></span></li><li><span class="node"><span class="scr">Рев'ю подання</span> <code>review.html</code> <span class="type">контекстний</span> <span class="job-tag" title="Здобути навичку, корисну для роботи">M</span><span class="job-tag" title="Зробити свою роботу зрозумілою іншому">R2</span><span class="job-tag" title="Довести роботу до сильнішого результату">R3</span><span class="job-tag" title="Допомогти людині зробити наступний крок">R4</span></span></li></ul></li><li><span class="node grp">Видача винагород</span><ul><li><span class="node"><span class="scr">Запити на винагороди</span> <code>requests-admin.html</code> <span class="type">глобальний</span> <span class="job-tag" title="Дійти до того, що для мене цінне">R5</span></span></li></ul></li></ul></li></ul></li></ul>
+<details><summary>Jobs: коди й назви</summary><ul><li><strong>M.</strong> Здобути навичку, корисну для роботи</li><li><strong>R1.</strong> Свідомо обрати, за що взятися</li><li><strong>R2.</strong> Зробити свою роботу зрозумілою іншому</li><li><strong>R3.</strong> Довести роботу до сильнішого результату</li><li><strong>R4.</strong> Допомогти людині зробити наступний крок</li><li><strong>R5.</strong> Дійти до того, що для мене цінне</li><li><strong>E1.</strong> Відчути, що зусилля недаремні</li><li><strong>S1.</strong> Бути поміченим за внесок</li><li><strong>S2.</strong> Мати переконливе свідчення вміння</li></ul></details>
+</section>
+
+<section id="navigatsiia">
+<h2>Навігація</h2>
+<p><strong>2 кліки</strong> від головного екрана до main job M для Практика (primary). Ціль — <strong>не більше 3</strong>.</p>
+<p>Десктоп — бічна панель, телефон — таб-бар. Пункти однакові, змінюється лише форма. Сповіщення й перемикач кабінетів видно завжди.</p>
+<div class="table" tabindex="0" role="region" aria-label="Кабінет учасника — 5 пунктів"><table class=""><caption>Кабінет учасника — 5 пунктів</caption><thead><tr><th scope="col">#</th><th scope="col">Пункт</th><th scope="col">Веде в групу</th><th scope="col">Перший екран</th><th scope="col">Job</th></tr></thead><tbody><tr><th scope="row">1</th><td>Мій розвиток</td><td>Мій розвиток (а через картки — Завдання)</td><td><code>home.html</code></td><td><strong>M</strong>, R5, E1: де я зараз і що далі</td></tr><tr><th scope="row">2</th><td>Трофеї</td><td>Вибір</td><td><code>catalog.html</code></td><td><strong>R1</strong>: свідомо обрати, за що взятися</td></tr><tr><th scope="row">3</th><td>Винагороди</td><td>Винагороди</td><td><code>rewards.html</code></td><td><strong>R5</strong>: скільки ще до того, що для мене цінне</td></tr><tr><th scope="row">4</th><td>Стрічка</td><td>Визнання (колеги)</td><td><code>feed.html</code></td><td><strong>S1</strong>, E1: внесок помітили</td></tr><tr><th scope="row">5</th><td>Профіль</td><td>Визнання (я)</td><td><code>profile.html</code></td><td><strong>S2</strong>, R5: свідчення вміння</td></tr></tbody></table></div><div class="table" tabindex="0" role="region" aria-label="Кабінет рев'юера — 3 пункти"><table class=""><caption>Кабінет рев'юера — 3 пункти</caption><thead><tr><th scope="col">#</th><th scope="col">Пункт</th><th scope="col">Веде в групу</th><th scope="col">Перший екран</th><th scope="col">Job</th></tr></thead><tbody><tr><th scope="row">1</th><td>Рев'ю</td><td>Рев'ю</td><td><code>review-queue.html</code></td><td><strong>R4</strong>: допомогти людині зробити наступний крок. Тут же розділи «Пропозиції» і «Команда»</td></tr><tr><th scope="row">2</th><td>Контент гри</td><td>Вибір (режим рев'юера)</td><td><code>catalog.html</code></td><td><strong>R1</strong> учасника: рев'юер бачить і наповнює каталог таким, яким його обирають</td></tr><tr><th scope="row">3</th><td>Видача винагород</td><td>Видача винагород</td><td><code>requests-admin.html</code></td><td><strong>R5</strong> учасника, ризик G: зароблене має дійти до людини</td></tr></tbody></table></div>
+</section>
+
+<section id="flows">
+<h2>User flows</h2>
+<nav aria-label="Flows"><ul class="toc"><li><a href="#flow-m">M. Здобути навичку, корисну для роботи</a></li><li><a href="#flow-r1">R1. Свідомо обрати, за що взятися</a></li><li><a href="#flow-r3">R3. Довести роботу до сильнішого результату</a></li><li><a href="#flow-r5">R5. Дійти до того, що для мене цінне</a></li><li><a href="#flow-r4">R4. Допомогти людині зробити наступний крок</a></li></ul></nav>
+<details><summary>Як читати діаграми</summary><div class="table" tabindex="0" role="region" aria-label="Форма"><table class=""><thead><tr><th scope="col">Форма</th><th scope="col">Що означає</th></tr></thead><tbody><tr><th scope="row"><code>["Екран"]</code> прямокутник, жовтий</th><td>Екран із реєстру sitemap.md. Назва — точно як у реєстрі</td></tr><tr><th scope="row"><code>("стан")</code> заокруглений, синій</th><td>Стан екрана або подання: <strong>empty</strong> (даних ще немає), <strong>loading</strong> (очікування відповіді), статуси з розділу «Сутності», переходи в сусідній flow</td></tr><tr><th scope="row"><code>("error: …")</code> заокруглений, рожевий</th><td><strong>error</strong>: хибне введення, збій дії чи зовнішнього сервісу. Завжди має вихід: «Спробувати ще» або повернення</td></tr><tr><th scope="row"><code>{"питання?"}</code> ромб</th><td>Розвилка: дані можуть не прийти, введення може бути хибним, дія може не пройти</td></tr><tr><th scope="row"><code>(["…"])</code> овал, зелений</th><td><strong>Успіх</strong>: job закрито</td></tr><tr><th scope="row"><code>(["Вихід: …"])</code> овал, сірий</th><td><strong>Вихід без втрат</strong>: людина йде, але нічого не губить і повертається тим самим шляхом</td></tr><tr><th scope="row"><code>(["Тупик брифу: …"])</code> овал, червоний</th><td><strong>Тупик</strong>: людина застрягає, і продукт за чинними правилами брифу вихід не дає. Кожен має ✅ або ❓ N</td></tr></tbody></table></div>
+<ul><li>Позначки ✅, 🟡, ❓ N, <span class="unk">[?]</span> мають те саме значення, що в брифі й sitemap.md. Поведінка системи, якої бриф не описує, — наше припущення <span class="unk">[?]</span>.</li><li><strong>Кожен empty-стан пропонує, з чого почати, дає посилання і другий вихід</strong> — «Повернутися на Мій розвиток». Empty-стан самого головного другого виходу не потребує: людина вже там. Правило — у sitemap.md, «Empty-стани: з чого почати». Тексти — у <a href="https://github.com/liollidi-crypto/team-growth-platform/blob/main/microcopy.md">microcopy.md</a>.</li><li><strong>Кожен error, крім помилки введення, має «Спробувати ще», а після другого збою — вихід без втрат.</strong> Помилку введення людина виправляє на тому самому кроці.</li><li>Робота над завданням відбувається поза Krona, у Figma чи іншому інструменті ✅. На діаграмах це стан, а не екран.</li><li>«Сповіщення» — компонент, а не екран (sitemap.md, «Прив'язані функції»). Сповіщення веде одразу на екран події.</li></ul></details>
+<details><summary>Чому ці jobs</summary><p><strong>Main job — M</strong>, повністю, для Практика (primary).</p>
+<p><strong>Related jobs.</strong> Обирав за частотою й ризиком, з урахуванням висновку jtbd.md «3 jobs для ядра MVP»:</p>
+<div class="table" tabindex="0" role="region" aria-label="Job"><table class=""><thead><tr><th scope="col">Job</th><th scope="col">Чому обрано</th></tr></thead><tbody><tr><th scope="row"><strong>R1.</strong> Свідомо обрати, за що взятися</th><td><strong>Найчастіший.</strong> Повторюється перед кожним новим завданням. Входить у ядро MVP (jtbd.md). Ризик — критерії, незрозумілі до старту (Г3), і порожній каталог</td></tr><tr><th scope="row"><strong>R3.</strong> Довести роботу до сильнішого результату</th><td><strong>Найризикованіший для M.</strong> 🗣 П11: повернуте доробляють не завжди. А оскільки наступні етапи вже відкриті ✅, недороблений етап тихо блокує трофей. Входить у ядро MVP</td></tr><tr><th scope="row"><strong>R5.</strong> Дійти до того, що для мене цінне</th><td><strong>Найризикованіший для довіри.</strong> Ризик G: зароблене не вдається отримати (7 скарг на Bonusly). jtbd.md: «видачу не можна лишати напівзробленою»</td></tr><tr><th scope="row"><strong>R4.</strong> Допомогти людині зробити наступний крок</th><td><strong>Додано після критики.</strong> Кожен flow учасника чекає на рішення рев'юера, але станів самого рев'ю (власне подання, рішення вже ухвалено, обов'язковий коментар) ніде не було. R4 — єдиний власний job Оцінювача</td></tr></tbody></table></div>
+<p><strong>Не обрано:</strong> R2 вбудовано в M (крок подання). E1, S1 і S2 — наслідки M, а не окремі шляхи з ризиком.</p></details>
+<article class="flow" id="flow-m"><h3>M. Здобути навичку, корисну для роботи</h3><p><strong>Персона:</strong> Практик (primary). <strong>Обставини:</strong> працює над реальним проєктом, часу мало й навантаження велике (🗣 Д3). Заходить у Krona ненадовго, між робочими задачами. Відповіді рев'ю чекає довго й тим часом робить інше (🗣 Д5).</p>
+<p><strong>Початок:</strong> <code>home.html</code>. <strong>Кінець:</strong> результат підтверджено, людина побачила відзнаку й зірочки, тобто навичку застосовано в роботі й визнано. Якщо це був останній етап, отримано ще й трофей. Остання дія самого Практика — надіслане подання, 2 кліки від головного (sitemap.md, «Кліки до main job»).</p><button type="button" class="zoom" aria-pressed="false">Повний розмір</button><div class="diagram fit" tabindex="0" role="region" aria-label="Діаграма M"><pre class="mermaid">flowchart TD
+    START(["Практик відкриває Krona між робочими задачами"])
+    H_LOAD("loading: завантаження прогресу")
+    Q_H{"Прогрес завантажився?"}
+    H_ERR("error: прогрес не завантажився + «Спробувати ще»")
+    Q_H_RETRY{"Повтор вдався?"}
+    H_STALE("error: Krona недоступна, показано останній відомий стан")
+    X_H(["Вихід: повернеться пізніше, нічого не втрачено"])
+    H["Мій розвиток"]
+    Q_NEW{"Є щойно підтверджене?"}
+    H_WIN("Щойно підтверджено: відзнака й зірочки")
+    ACH["Відзнака"]
+    ACH_LOAD("loading: відзнака")
+    Q_ACH{"Відзнака завантажилась?"}
+    ACH_ERR("error: відзнака не завантажилась, вона вже в профілі + «Спробувати ще»")
+    Q_LAST{"Це був останній етап трофея?"}
+    TROPHY("Трофей отримано, ще 2 зірочки")
+    OK(["Успіх: навичку застосовано в роботі й визнано"])
+    Q_ACTIVE{"Є завдання у процесі?"}
+    Q_WAITING{"Є подання на перевірці чи доопрацюванні?"}
+    Q_REWORK{"Щось повернуто на доопрацювання?"}
+    H_WAIT("Чекаєш рев'ю: видно, скільки днів і що рев'юерам нагадано + наступний відкритий етап")
+    H_EMPTY("empty: ще нічого не почато + пропозиція почати перший трофей")
+    TO_R1("Flow R1: обрав і почав завдання")
+    INPROG("У процесі")
+    WORK("Робота в реальному проєкті поза Krona")
+    Q_TIME{"Знайшов час завершити?"}
+    Q_DROP{"Хоче відмовитися від завдання?"}
+    DROP_LOAD("loading: відмова від завдання")
+    Q_DROP_OK{"Відмову збережено?"}
+    DROP_ERR("error: відмову не збережено, завдання лишилось як було")
+    DROP("Відмовився: знову Доступне, історія збережена ✅")
+    PARK("Завдання лишається «У процесі» на Мій розвиток")
+    X_PARK(["Вихід: повернеться до завдання пізніше, дедлайнів немає ✅"])
+    SUB["Подання результату"]
+    SUB_LOAD("loading: критерії завдання")
+    Q_SUB_LOAD{"Критерії завантажились?"}
+    SUB_ERR("error: критерії не завантажились + «Спробувати ще»")
+    Q_SUB_RETRY{"Повтор вдався?"}
+    HINT("Критерії приймання + підказка: перевір, що посилання відкривається без твого доступу")
+    Q_LINK{"Посилання коректне?"}
+    LINK_ERR("error: хибне або порожнє посилання")
+    SEND("loading: надсилання")
+    Q_SEND{"Подання надіслано?"}
+    SEND_ERR("error: збій надсилання + «Спробувати ще»")
+    Q_SEND_RETRY{"Повтор вдався?"}
+    X_DRAFT(["Вихід: посилання збережено як чернетку [?], подасть пізніше"])
+    SENT("Подано: наступний етап відкрито")
+    Q_PEER{"Завдання типу «Допоміг колезі»?"}
+    PEER_WAIT("Очікує підтвердження колеги")
+    Q_PEER_ANS{"Колега відповів за 2 робочі дні?"}
+    Q_PEER_OK{"Колега підтвердив?"}
+    PEER_NO("Колега відмовив із причиною: рішення за рев'юером ✅")
+    PEER_NOTE("Рев'юер отримав сповіщення: колега мовчить ✅")
+    REVIEW("loading: На перевірці, чекає рев'юера")
+    Q_REV{"Рішення прийшло?"}
+    REMIND("Нагадування рев'юерам раз на 3 робочі дні")
+    Q_REMIND{"Рев'юер відреагував?"}
+    Q_NEXT{"Є наступний відкритий етап?"}
+    NEXT("Працює над наступним етапом, поки чекає")
+    D_REV(["Тупик брифу: рев'ю бонусного чи останнього етапу не приходить, ескалації немає ✅"])
+    Q_OK{"Підтверджено?"}
+    TO_R3("Flow R3: доробив і подав повторно")
+    CONF("Підтверджено: відзнака й зірочки нараховано")
+
+    START --&gt; H_LOAD --&gt; Q_H
+    Q_H --&gt;|так| H
+    Q_H --&gt;|ні| H_ERR --&gt; Q_H_RETRY
+    Q_H_RETRY --&gt;|так| H
+    Q_H_RETRY --&gt;|ні| H_STALE --&gt; X_H
+    H --&gt; Q_NEW
+    Q_NEW --&gt;|так| H_WIN --&gt;|"посилання «Подивитися відзнаку»"| ACH --&gt; ACH_LOAD --&gt; Q_ACH
+    Q_ACH --&gt;|ні| ACH_ERR --&gt; H
+    Q_ACH --&gt;|так| Q_LAST
+    Q_LAST --&gt;|так| TROPHY --&gt; OK
+    Q_LAST --&gt;|ні| OK
+    Q_NEW --&gt;|ні| Q_ACTIVE
+    Q_ACTIVE --&gt;|так| INPROG
+    Q_ACTIVE --&gt;|ні| Q_WAITING
+    Q_WAITING --&gt;|так| Q_REWORK
+    Q_REWORK --&gt;|так| TO_R3
+    Q_REWORK --&gt;|ні| H_WAIT --&gt; TO_R1
+    Q_WAITING --&gt;|ні| H_EMPTY --&gt;|"посилання «До трофеїв і завдань»"| TO_R1
+    TO_R1 --&gt; INPROG
+    INPROG --&gt; WORK --&gt; Q_TIME
+    Q_TIME --&gt;|ні| Q_DROP
+    Q_DROP --&gt;|так| DROP_LOAD --&gt; Q_DROP_OK
+    Q_DROP_OK --&gt;|так| DROP --&gt; H
+    Q_DROP_OK --&gt;|ні| DROP_ERR --&gt; Q_DROP
+    Q_DROP --&gt;|ні| PARK --&gt; X_PARK
+    Q_TIME --&gt;|так| SUB --&gt; SUB_LOAD --&gt; Q_SUB_LOAD
+    Q_SUB_LOAD --&gt;|ні| SUB_ERR --&gt; Q_SUB_RETRY
+    Q_SUB_RETRY --&gt;|так| HINT
+    Q_SUB_RETRY --&gt;|ні| H
+    Q_SUB_LOAD --&gt;|так| HINT --&gt; Q_LINK
+    Q_LINK --&gt;|ні| LINK_ERR --&gt; HINT
+    Q_LINK --&gt;|так| SEND --&gt; Q_SEND
+    Q_SEND --&gt;|ні| SEND_ERR --&gt; Q_SEND_RETRY
+    Q_SEND_RETRY --&gt;|так| SENT
+    Q_SEND_RETRY --&gt;|ні| X_DRAFT
+    Q_SEND --&gt;|так| SENT --&gt; Q_PEER
+    Q_PEER --&gt;|так| PEER_WAIT --&gt; Q_PEER_ANS
+    Q_PEER_ANS --&gt;|так| Q_PEER_OK
+    Q_PEER_OK --&gt;|так| REVIEW
+    Q_PEER_OK --&gt;|ні| PEER_NO --&gt; REVIEW
+    Q_PEER_ANS --&gt;|ні| PEER_NOTE --&gt; REVIEW
+    Q_PEER --&gt;|ні| REVIEW
+    REVIEW --&gt; Q_REV
+    Q_REV --&gt;|так| Q_OK
+    Q_REV --&gt;|ні| REMIND --&gt; Q_REMIND
+    Q_REMIND --&gt;|так| Q_OK
+    Q_REMIND --&gt;|ні| Q_NEXT
+    Q_NEXT --&gt;|так| NEXT --&gt; INPROG
+    Q_NEXT --&gt;|ні| D_REV
+    Q_OK --&gt;|ні| TO_R3 --&gt; REVIEW
+    Q_OK --&gt;|так| CONF --&gt; H
+
+    classDef screen fill:#fff7e6,stroke:#b7791f,color:#1a1a1a
+    classDef state fill:#eef2ff,stroke:#5a67d8,color:#1a1a1a
+    classDef err fill:#fde8e8,stroke:#c53030,color:#1a1a1a
+    classDef good fill:#e6f6ea,stroke:#2f855a,color:#1a1a1a
+    classDef exit fill:#edf2f7,stroke:#718096,color:#1a1a1a
+    classDef dead fill:#c53030,stroke:#742a2a,color:#ffffff
+    class H,ACH,SUB screen
+    class H_LOAD,H_WIN,ACH_LOAD,TROPHY,H_WAIT,H_EMPTY,TO_R1,INPROG,WORK,DROP_LOAD,DROP,PARK,SUB_LOAD,HINT,SEND,SENT,PEER_WAIT,PEER_NO,PEER_NOTE,REVIEW,REMIND,NEXT,TO_R3,CONF state
+    class H_ERR,H_STALE,ACH_ERR,DROP_ERR,SUB_ERR,LINK_ERR,SEND_ERR err
+    class OK good
+    class START,X_H,X_PARK,X_DRAFT exit
+    class D_REV dead</pre></div><details><summary>Розвилки і стани словами</summary><p><strong>Розвилки</strong></p>
+<ol><li><strong>Прогрес завантажився?</strong> Ні — error з «Спробувати ще».</li><li><strong>Повтор вдався?</strong> Ні — показано останній відомий стан і вихід без втрат: Krona недоступна, але нічого не загублено.</li><li><strong>Є щойно підтверджене?</strong> Так — момент E1 на головному і посилання на «Відзнаку».</li><li><strong>Відзнака завантажилась?</strong> Ні — error. Відзнака вже в профілі, тож людина повертається на головний без втрат.</li><li><strong>Це був останній етап трофея?</strong> Так — трофей і ще 2 зірочки ✅.</li><li><strong>Є завдання у процесі?</strong> Так — до роботи.</li><li><strong>Є подання на перевірці чи доопрацюванні?</strong> Відрізняє людину, яка чекає рев'ю, від тієї, що ще нічого не почала. Раніше обидві потрапляли в хибний empty.</li><li><strong>Щось повернуто на доопрацювання?</strong> Так — flow R3. Ні — стан очікування з наступним відкритим етапом і перехід у R1.</li><li><strong>Знайшов час завершити?</strong> Ні — розвилка про відмову.</li><li><strong>Хоче відмовитися від завдання?</strong> Так — «Відмовитися» ✅: завдання знову «Доступне», історія збережена. З 2026-12-09 відмовитися можна й після подання, до підтвердження (див. R3). Відмову може не вдатися зберегти: тоді error, завдання лишається як було, і людина вирішує знову. Ні — завдання лишається видимим на головному: це вихід без втрат, дедлайнів немає ✅ (🗣 Д3).</li><li><strong>Критерії завантажились?</strong> Ні — error. Після невдалого повтору — повернення на головний.</li><li><strong>Посилання коректне?</strong> Ні — помилка введення, виправляє на тому самому кроці. Перевіряється лише формат <span class="unk">[?]</span>. Чи відкривається посилання рев'юеру, система не знає, тож підказка про доступ стоїть заздалегідь.</li><li><strong>Подання надіслано?</strong> Ні — error з «Спробувати ще».</li><li><strong>Повтор вдався?</strong> Ні — посилання зберігається як чернетка <span class="unk">[?]</span>, вихід без втрат.</li><li><strong>Завдання типу «Допоміг колезі»?</strong> Так — чекає колегу ✅.</li><li><strong>Колега відповів за 2 робочі дні?</strong> Ні — сповіщення рев'юеру ✅.</li><li><strong>Колега підтвердив?</strong> Ні — відмова з причиною теж іде рев'юеру ✅. Колега не блокує прогрес. Чи бачить учасник коментар колеги: ❓ 36.</li><li><strong>Рішення прийшло?</strong> Ні — нагадування рев'юерам раз на 3 робочі дні 🟡.</li><li><strong>Рев'юер відреагував?</strong> Ні — розвилка про наступний етап.</li><li><strong>Є наступний відкритий етап?</strong> Так — людина працює далі, поки чекає (Г5). Ні — для бонусного завдання чи останнього етапу це <strong>тупик брифу</strong>: автопідтвердження й ескалації немає ✅. Очікування видно на головному.</li><li><strong>Підтверджено?</strong> Ні — flow R3 і нове коло перевірки. Так — нарахування, і людина бачить його на головному.</li></ol>
+<p><strong>Стани</strong></p>
+<ul><li><strong>loading:</strong> завантаження прогресу; відзнака; відмова від завдання; критерії завдання; надсилання; «На перевірці» — найдовше очікування у flow (🗣 Д5).</li><li><strong>empty:</strong> нічого ще не почато — пропозиція почати перший трофей і посилання «До трофеїв і завдань».</li><li><strong>error:</strong> прогрес не завантажився; Krona недоступна (показано останній стан); відзнака не завантажилась; відмову не збережено; критерії не завантажились; хибне або порожнє посилання; збій надсилання.</li><li><strong>Статуси й моменти:</strong> щойно підтверджено; трофей отримано; чекаєш рев'ю; «У процесі»; робота поза Krona; відмова — знову «Доступне»; підказка про доступ; «Подано: наступний етап відкрито» (Г5); «Очікує підтвердження колеги»; колега відмовив; колега мовчить; нагадування; наступний етап, поки чекає; підтверджено. Переходи у flow R1 і R3.</li><li><strong>Успіх:</strong> навичку застосовано й визнано. <strong>Виходи без втрат:</strong> Krona недоступна; завдання відкладено; чернетка подання. <strong>Тупик брифу:</strong> рев'ю бонусного чи останнього етапу не приходить (✅ без ескалації).</li></ul></details></article>
+<article class="flow" id="flow-r1"><h3>R1. Свідомо обрати, за що взятися</h3><p><strong>Персона:</strong> Практик. <strong>Початок:</strong> пункт «Трофеї» в навігації або empty-стан головного. <strong>Кінець:</strong> свідомо обране завдання перейшло в «У процесі».</p><button type="button" class="zoom" aria-pressed="false">Повний розмір</button><div class="diagram fit" tabindex="0" role="region" aria-label="Діаграма R1"><pre class="mermaid">flowchart TD
+    H["Мій розвиток"]
+    CAT["Трофеї й бонусні завдання"]
+    CAT_LOAD("loading: завантаження каталогу")
+    Q_CAT_LOAD{"Каталог завантажився?"}
+    CAT_ERR("error: каталог не завантажився + «Спробувати ще»")
+    Q_CAT_RETRY{"Повтор вдався?"}
+    X_BACK(["Вихід: повертається на Мій розвиток, нічого не втрачено"])
+    Q_ANY{"Є доступні трофеї чи бонусні завдання?"}
+    CAT_EMPTY("empty: доступного ще немає + пропозиція запропонувати своє завдання + «Повернутися на Мій розвиток»")
+    Q_PROPOSE{"Пропонує своє завдання?"}
+    PROP_FORM("Форма пропозиції на цьому ж екрані")
+    Q_PROP_VALID{"Назва, опис і користь заповнені?"}
+    PROP_ERR("error: не всі поля заповнено")
+    PROP_SEND("loading: надсилання пропозиції")
+    Q_PROP_SEND{"Пропозицію надіслано?"}
+    PROP_SERR("error: збій надсилання, текст збережено + «Спробувати ще»")
+    Q_PROP_RETRY{"Повтор вдався?"}
+    PROP_SENT("Пропозицію подано: видно в «Мої пропозиції»")
+    X_PROP(["Вихід: чекає рішення ліда, назви статусів — ❓ 33"])
+    Q_TYPE{"Обирає трофей?"}
+    TR["Трофей"]
+    TR_LOAD("loading: трофей")
+    Q_TR_LOAD{"Трофей завантажився?"}
+    TR_ERR("error: трофей не завантажився + «Спробувати ще»")
+    Q_TR_DONE{"Трофей уже отримано?"}
+    TR_DONE("Трофей отримано: етапи лише для перегляду")
+    TR_STAGE("Умови, критерії, зірочки й автор відкритого етапу")
+    Q_LOCKED{"Обраний етап відкритий?"}
+    LOCKED("Заблоковано + посилання «До попереднього етапу»")
+    TASK["Завдання"]
+    TASK_LOAD("loading: завдання")
+    Q_TASK_LOAD{"Завдання завантажилось?"}
+    TASK_ERR("error: завдання не завантажилось + «Спробувати ще»")
+    TASK_INFO("Умови, критерії, зірочки й автор завдання")
+    Q_CLEAR{"Зрозуміло, чого вимагає і що дасть?"}
+    ASK("Питає в стрічці коментарів завдання")
+    CM_SEND("loading: надсилання коментаря")
+    Q_CM{"Коментар надіслано?"}
+    CM_ERR("error: коментар не надіслано, текст збережено + «Спробувати ще»")
+    Q_ANSWER{"Рев'юер відповів?"}
+    Q_OTHER{"Подивиться інший варіант?"}
+    START_LOAD("loading: старт завдання")
+    Q_START{"Завдання почалося?"}
+    START_ERR("error: не вдалося почати + «Спробувати ще»")
+    Q_START_RETRY{"Повтор вдався?"}
+    INPROG("У процесі")
+    Q_FIT{"Після старту видно, що завдання підходить?"}
+    REFUSE("Відмовився: знову Доступне")
+    OK(["Успіх: свідомо обране завдання у процесі"])
+
+    H --&gt;|"пункт «Трофеї»"| CAT
+    CAT --&gt; CAT_LOAD --&gt; Q_CAT_LOAD
+    Q_CAT_LOAD --&gt;|ні| CAT_ERR --&gt; Q_CAT_RETRY
+    Q_CAT_RETRY --&gt;|так| Q_ANY
+    Q_CAT_RETRY --&gt;|ні| X_BACK
+    Q_CAT_LOAD --&gt;|так| Q_ANY
+    Q_ANY --&gt;|ні| CAT_EMPTY --&gt; Q_PROPOSE
+    Q_PROPOSE --&gt;|ні| X_BACK
+    Q_PROPOSE --&gt;|так| PROP_FORM --&gt; Q_PROP_VALID
+    Q_PROP_VALID --&gt;|ні| PROP_ERR --&gt; PROP_FORM
+    Q_PROP_VALID --&gt;|так| PROP_SEND --&gt; Q_PROP_SEND
+    Q_PROP_SEND --&gt;|ні| PROP_SERR --&gt; Q_PROP_RETRY
+    Q_PROP_RETRY --&gt;|так| PROP_SENT
+    Q_PROP_RETRY --&gt;|ні| X_BACK
+    Q_PROP_SEND --&gt;|так| PROP_SENT --&gt; X_PROP
+    Q_ANY --&gt;|так| Q_TYPE
+    Q_TYPE --&gt;|так| TR --&gt; TR_LOAD --&gt; Q_TR_LOAD
+    Q_TR_LOAD --&gt;|ні| TR_ERR --&gt; CAT
+    Q_TR_LOAD --&gt;|так| Q_TR_DONE
+    Q_TR_DONE --&gt;|так| TR_DONE --&gt; CAT
+    Q_TR_DONE --&gt;|ні| TR_STAGE --&gt; Q_LOCKED
+    Q_LOCKED --&gt;|ні| LOCKED --&gt;|"посилання «До попереднього етапу»"| TASK
+    Q_LOCKED --&gt;|так| Q_CLEAR
+    Q_TYPE --&gt;|ні| TASK
+    TASK --&gt; TASK_LOAD --&gt; Q_TASK_LOAD
+    Q_TASK_LOAD --&gt;|ні| TASK_ERR --&gt; CAT
+    Q_TASK_LOAD --&gt;|так| TASK_INFO --&gt; Q_CLEAR
+    Q_CLEAR --&gt;|ні| ASK --&gt; CM_SEND --&gt; Q_CM
+    Q_CM --&gt;|ні| CM_ERR --&gt; Q_OTHER
+    Q_CM --&gt;|так| Q_ANSWER
+    Q_ANSWER --&gt;|так| Q_CLEAR
+    Q_ANSWER --&gt;|ні| Q_OTHER
+    Q_OTHER --&gt;|так| CAT
+    Q_OTHER --&gt;|ні| X_BACK
+    Q_CLEAR --&gt;|так| START_LOAD --&gt; Q_START
+    Q_START --&gt;|ні| START_ERR --&gt; Q_START_RETRY
+    Q_START_RETRY --&gt;|так| INPROG
+    Q_START_RETRY --&gt;|ні| X_BACK
+    Q_START --&gt;|так| INPROG --&gt; Q_FIT
+    Q_FIT --&gt;|так| OK
+    Q_FIT --&gt;|ні| REFUSE --&gt; CAT
+
+    classDef screen fill:#fff7e6,stroke:#b7791f,color:#1a1a1a
+    classDef state fill:#eef2ff,stroke:#5a67d8,color:#1a1a1a
+    classDef err fill:#fde8e8,stroke:#c53030,color:#1a1a1a
+    classDef good fill:#e6f6ea,stroke:#2f855a,color:#1a1a1a
+    classDef exit fill:#edf2f7,stroke:#718096,color:#1a1a1a
+    classDef dead fill:#c53030,stroke:#742a2a,color:#ffffff
+    class H,CAT,TR,TASK screen
+    class CAT_LOAD,CAT_EMPTY,PROP_FORM,PROP_SEND,PROP_SENT,TR_LOAD,TR_DONE,TR_STAGE,LOCKED,TASK_LOAD,TASK_INFO,ASK,CM_SEND,START_LOAD,INPROG,REFUSE state
+    class CAT_ERR,PROP_ERR,PROP_SERR,TR_ERR,TASK_ERR,CM_ERR,START_ERR err
+    class OK good
+    class X_BACK,X_PROP exit</pre></div><details><summary>Розвилки і стани словами</summary><p><strong>Розвилки</strong></p>
+<ol><li><strong>Каталог завантажився?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — повернення на головний.</li><li><strong>Є доступні трофеї чи бонусні завдання?</strong> Ні — empty-стан. Бриф вимагає, щоб кожному був доступний хоча б один трофей ✅, тож цей стан означає порушення умови стартового контенту. Чи бачить людина недоступні їй трофеї: ❓ 45.</li><li><strong>Пропонує своє завдання?</strong> Так — форма на тому ж екрані. Ні — другий вихід empty-стану, «Повернутися на Мій розвиток».</li><li><strong>Назва, опис і користь заповнені?</strong> Ні — помилка введення. Обов'язковість полів — наше припущення <span class="unk">[?]</span>, у брифі лише їхній склад ✅.</li><li><strong>Пропозицію надіслано?</strong> Ні — error з «Спробувати ще», текст збережено <span class="unk">[?]</span>. Якщо повтор не вдався — повернення на головний без втрат. Так — статус видно в «Мої пропозиції». Далі людина чекає рішення ліда: вихід без втрат, але назви статусів не визначені (❓ 33).</li><li><strong>Обирає трофей?</strong> Так — «Трофей». Ні — бонусне «Завдання».</li><li><strong>Трофей завантажився?</strong> і <strong>Завдання завантажилось?</strong> Ні — error і повернення в каталог.</li><li><strong>Трофей уже отримано?</strong> Так — етапи лише для перегляду ✅ (трофей не згорає), повернення в каталог.</li><li><strong>Обраний етап відкритий?</strong> Ні — «Заблоковано» з посиланням на попередній етап, який треба подати першим ✅. Раніше людина ходила по колу на тому самому трофеї.</li><li><strong>Зрозуміло, чого вимагає і що дасть?</strong> Це ядро R1 і Г3. Ні — питання в стрічці коментарів завдання ✅ (2026-12-09). Стрічка видна лише людині й рев'юерам ✅.<ul><li><strong>Коментар надіслано?</strong> Ні — error, текст збережено <span class="unk">[?]</span>, далі людина вирішує, чи дивитися інший варіант.</li><li><strong>Рев'юер відповів?</strong> Так — людина знову вирішує, чи зрозуміло. Ні — дивиться інший варіант або повертається на головний. Рев'юер отримує сповіщення про коментар, а учасник — про відповідь; сповіщення відкриває завдання ✅ (2026-12-09).</li></ul></li><li><strong>Подивиться інший варіант?</strong> Ні — повернення на головний.</li><li><strong>Завдання почалося?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — повернення на головний.</li><li><strong>Після старту видно, що завдання підходить?</strong> Ні — «Відмовитися» повертає завдання в «Доступне» ✅. Відмовитися можна в будь-який момент до підтвердження (2026-12-09). Що тоді зі статусом трофея: ❓ 41.</li></ol>
+<p><strong>Стани</strong></p>
+<ul><li><strong>loading:</strong> каталог; надсилання пропозиції; трофей; завдання; надсилання коментаря; старт завдання.</li><li><strong>empty:</strong> доступного ще немає — пропозиція запропонувати своє завдання, форма на тому ж екрані, другий вихід на головний.</li><li><strong>error:</strong> каталог не завантажився; не всі поля пропозиції заповнено; збій надсилання пропозиції; трофей не завантажився; завдання не завантажилось; коментар не надіслано; не вдалося почати.</li><li><strong>Статуси й моменти:</strong> форма пропозиції; «Пропозицію подано»; трофей уже отримано; умови відкритого етапу; «Заблоковано» з посиланням; умови бонусного завдання; питання в стрічці коментарів; «У процесі»; відмова — знову «Доступне».</li><li><strong>Успіх:</strong> свідомо обране завдання у процесі. <strong>Виходи без втрат:</strong> повернення на головний; пропозиція чекає рішення. <strong>Тупиків немає.</strong></li></ul></details></article>
+<article class="flow" id="flow-r3"><h3>R3. Довести роботу до сильнішого результату</h3><p><strong>Персона:</strong> Практик. <strong>Початок:</strong> рев'юер повернув подання на доопрацювання. <strong>Кінець:</strong> доопрацьований результат підтверджено.</p><button type="button" class="zoom" aria-pressed="false">Повний розмір</button><div class="diagram fit" tabindex="0" role="region" aria-label="Діаграма R3"><pre class="mermaid">flowchart TD
+    BACK("На доопрацюванні: рев'юер повернув із коментарем")
+    Q_ENTRY{"Побачив сповіщення?"}
+    H["Мій розвиток"]
+    SUB["Подання результату"]
+    C_LOAD("loading: стрічка коментарів, критерії й попередня спроба")
+    Q_C_LOAD{"Завантажилось?"}
+    C_ERR("error: не завантажилось + «Спробувати ще»")
+    Q_C_RETRY{"Повтор вдався?"}
+    X_C(["Вихід: повертається на Мій розвиток, коментарі не втрачено"])
+    Q_CLEAR{"Зрозуміло, що змінити?"}
+    ASK("Питає рев'юера в стрічці коментарів")
+    CM_SEND("loading: надсилання коментаря")
+    Q_CM{"Коментар надіслано?"}
+    CM_ERR("error: коментар не надіслано, текст збережено + «Спробувати ще»")
+    Q_CM_RETRY{"Повтор вдався?"}
+    Q_ANSWER{"Рев'юер відповів?"}
+    NOTIFY_R("Рев'юер отримує сповіщення про коментар ✅")
+    NOTIFY_P("Сповіщення про відповідь відкриває завдання ✅")
+    Q_AGREE{"Згоден із правками?"}
+    DISCUSS("Обговорює правки в стрічці коментарів")
+    Q_DEAL{"Дійшли згоди?"}
+    Q_ARGUE{"Подасть як є з поясненням?"}
+    FIX("Доробка в реальному проєкті поза Krona")
+    Q_TIME{"Знайшов час доробити?"}
+    Q_DROP{"Відмовляється від завдання?"}
+    DROP_LOAD("loading: відмова від завдання")
+    Q_DROP_OK{"Відмову збережено?"}
+    DROP_ERR("error: відмову не збережено, завдання лишилось як було")
+    DROP("Відмовився: знову Доступне, історія подань і коментарів збережена ✅")
+    X_DROP(["Вихід: може почати знову пізніше; трофей — лише коли підтверджено всі етапи ✅"])
+    STUCK("На Мій розвиток видно: трофей стоїть через цей етап")
+    X_LATER(["Вихід: повернеться до доробки пізніше, дедлайнів немає ✅"])
+    Q_LINK{"Посилання коректне?"}
+    LINK_ERR("error: хибне або порожнє посилання")
+    SEND("loading: надсилання повторного подання")
+    Q_SEND{"Подання надіслано?"}
+    SEND_ERR("error: збій надсилання + «Спробувати ще»")
+    Q_SEND_RETRY{"Повтор вдався?"}
+    X_DRAFT(["Вихід: посилання збережено як чернетку [?], подасть пізніше"])
+    REVIEW("loading: На перевірці, нова спроба")
+    Q_REV{"Рішення прийшло?"}
+    REMIND("Нагадування рев'юерам раз на 3 робочі дні")
+    Q_REMIND{"Рев'юер відреагував?"}
+    X_WAIT(["Вихід: очікування видно на Мій розвиток, працює над іншими етапами"])
+    Q_OK{"Підтверджено?"}
+    OK(["Успіх: сильніший результат підтверджено"])
+
+    BACK --&gt; Q_ENTRY
+    Q_ENTRY --&gt;|так| SUB
+    Q_ENTRY --&gt;|ні| H --&gt;|"картка «На доопрацюванні»"| SUB
+    SUB --&gt; C_LOAD --&gt; Q_C_LOAD
+    Q_C_LOAD --&gt;|ні| C_ERR --&gt; Q_C_RETRY
+    Q_C_RETRY --&gt;|так| Q_CLEAR
+    Q_C_RETRY --&gt;|ні| X_C
+    Q_C_LOAD --&gt;|так| Q_CLEAR
+    Q_CLEAR --&gt;|ні| ASK --&gt; CM_SEND --&gt; Q_CM
+    Q_CM --&gt;|ні| CM_ERR --&gt; Q_CM_RETRY
+    Q_CM_RETRY --&gt;|так| NOTIFY_R
+    Q_CM_RETRY --&gt;|ні| X_C
+    Q_CM --&gt;|так| NOTIFY_R --&gt; Q_ANSWER
+    Q_ANSWER --&gt;|так| NOTIFY_P --&gt; Q_CLEAR
+    Q_ANSWER --&gt;|ні| Q_ARGUE
+    Q_CLEAR --&gt;|так| Q_AGREE
+    Q_AGREE --&gt;|так| FIX --&gt; Q_TIME
+    Q_AGREE --&gt;|ні| DISCUSS --&gt; Q_DEAL
+    Q_DEAL --&gt;|так| FIX
+    Q_DEAL --&gt;|ні| Q_ARGUE
+    Q_ARGUE --&gt;|так| Q_LINK
+    Q_ARGUE --&gt;|ні| Q_DROP
+    Q_TIME --&gt;|так| Q_LINK
+    Q_TIME --&gt;|ні| Q_DROP
+    Q_DROP --&gt;|так| DROP_LOAD --&gt; Q_DROP_OK
+    Q_DROP_OK --&gt;|так| DROP --&gt; X_DROP
+    Q_DROP_OK --&gt;|ні| DROP_ERR --&gt; Q_DROP
+    Q_DROP --&gt;|ні| STUCK --&gt; X_LATER
+    Q_LINK --&gt;|ні| LINK_ERR --&gt; Q_LINK
+    Q_LINK --&gt;|так| SEND --&gt; Q_SEND
+    Q_SEND --&gt;|ні| SEND_ERR --&gt; Q_SEND_RETRY
+    Q_SEND_RETRY --&gt;|так| REVIEW
+    Q_SEND_RETRY --&gt;|ні| X_DRAFT
+    Q_SEND --&gt;|так| REVIEW --&gt; Q_REV
+    Q_REV --&gt;|так| Q_OK
+    Q_REV --&gt;|ні| REMIND --&gt; Q_REMIND
+    Q_REMIND --&gt;|так| Q_OK
+    Q_REMIND --&gt;|ні| X_WAIT
+    Q_OK --&gt;|так| OK
+    Q_OK --&gt;|ні| BACK
+
+    classDef screen fill:#fff7e6,stroke:#b7791f,color:#1a1a1a
+    classDef state fill:#eef2ff,stroke:#5a67d8,color:#1a1a1a
+    classDef err fill:#fde8e8,stroke:#c53030,color:#1a1a1a
+    classDef good fill:#e6f6ea,stroke:#2f855a,color:#1a1a1a
+    classDef exit fill:#edf2f7,stroke:#718096,color:#1a1a1a
+    classDef dead fill:#c53030,stroke:#742a2a,color:#ffffff
+    class H,SUB screen
+    class BACK,C_LOAD,ASK,CM_SEND,NOTIFY_R,NOTIFY_P,DISCUSS,FIX,DROP_LOAD,DROP,STUCK,SEND,REVIEW,REMIND state
+    class C_ERR,CM_ERR,DROP_ERR,LINK_ERR,SEND_ERR err
+    class OK good
+    class X_C,X_DROP,X_LATER,X_DRAFT,X_WAIT exit</pre></div><details><summary>Розвилки і стани словами</summary><p><strong>Розвилки</strong></p>
+<ol><li><strong>Побачив сповіщення?</strong> Так — сповіщення веде одразу на «Подання результату» зі стрічкою коментарів: 2 кліки до повторного подання. Ні — туди ж веде картка «На доопрацюванні» на головному.</li><li><strong>Завантажилось?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — вихід без втрат: коментарі нікуди не діваються.</li><li><strong>Зрозуміло, що змінити?</strong> Ні — питання рев'юеру в стрічці коментарів завдання ✅ (2026-12-09). 🗣 Оцінювач і сам дзвонить, якщо зауважень багато (П9): тепер є й місце в продукті.</li><li><strong>Коментар надіслано?</strong> Ні — error, текст збережено <span class="unk">[?]</span>, «Спробувати ще».</li><li><strong>Повтор вдався?</strong> Ні — вихід без втрат.</li><li><strong>Рев'юер відповів?</strong> Про коментар рев'юер дізнається зі сповіщення, а відповідь приходить учаснику сповіщенням, яке відкриває завдання ✅ (2026-12-09). Так — людина знову вирішує, чи зрозуміло. Ні — розвилка «Подасть як є з поясненням?»: людина не застрягає, бо може подати з поясненням або відмовитися. Окремих нагадувань про коментарі рішення не передбачає.</li><li><strong>Згоден із правками?</strong> 🗣 Вносить ті правки, з якими згодна (Д4). Ні — обговорення в стрічці коментарів ✅. Надсилання коментарів у ньому працює так само, як у розвилках 4–5.</li><li><strong>Дійшли згоди?</strong> Так — доробка. Ні — розвилка про подання як є.</li><li><strong>Подасть як є з поясненням?</strong> Коментар до подання передбачено ✅. Сюди ж веде розвилка 6, якщо відповіді немає. Ні — розвилка про відмову.</li><li><strong>Знайшов час доробити?</strong> Ні — розвилка про відмову. Це був <strong>головний тупик R3</strong> (🗣 П11), тепер у нього є вихід.</li><li><strong>Відмовляється від завдання?</strong> Так — відмова ✅ (2026-12-09): завдання знову «Доступне», історія подань і коментарів збережена, уже відкриті етапи не блокуються, почати знову можна пізніше. Трофей нараховується лише тоді, коли підтверджено всі етапи ✅. Ні — завдання лишається «На доопрацюванні», а на головному видно, що трофей стоїть через цей етап. Це вихід без втрат: дедлайнів немає ✅.</li><li><strong>Відмову збережено?</strong> Ні — error, завдання лишилося як було, людина вирішує знову.</li><li><strong>Посилання коректне?</strong> Ні — помилка введення, виправляє на тому самому кроці.</li><li><strong>Подання надіслано?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — чернетка <span class="unk">[?]</span>.</li><li><strong>Рішення прийшло?</strong> Ні — нагадування рев'юерам 🟡.</li><li><strong>Рев'юер відреагував?</strong> Ні — вихід без втрат: наступні етапи вже відкриті ✅, очікування видно на головному.</li><li><strong>Підтверджено?</strong> Ні — нове коло: повторних подань необмежено, остаточного відхилення немає ✅.</li></ol>
+<p><strong>Стани</strong></p>
+<ul><li><strong>loading:</strong> стрічка коментарів, критерії й попередня спроба; надсилання коментаря; відмова від завдання; надсилання повторного подання; «На перевірці», нова спроба.</li><li><strong>empty:</strong> у цьому flow немає. Коментар при поверненні обов'язковий ✅, тож стрічка не порожня. Якщо коментаря не видно, це error завантаження.</li><li><strong>error:</strong> не завантажилось; коментар не надіслано; відмову не збережено; хибне посилання; збій надсилання.</li><li><strong>Статуси й моменти:</strong> «На доопрацюванні» з коментарем; питання й обговорення в стрічці; сповіщення про коментар рев'юеру й про відповідь учаснику; доробка поза Krona; відмова — знову «Доступне»; трофей стоїть через етап; нагадування.</li><li><strong>Успіх:</strong> сильніший результат підтверджено. <strong>Виходи без втрат:</strong> коментарі не завантажились чи не надіслались; відмова від завдання; доробка відкладена; чернетка; рев'ю затримується. <strong>Тупиків брифу немає</strong> (2026-12-09): про коментар рев'юер дізнається зі сповіщення ✅, а без відповіді людина подає як є чи відмовляється.</li></ul></details></article>
+<article class="flow" id="flow-r5"><h3>R5. Дійти до того, що для мене цінне</h3><p><strong>Персона:</strong> Збирач (за jtbd.md), але цим шляхом іде й Практик. <strong>Початок:</strong> пункт «Винагороди». <strong>Кінець:</strong> винагороду видано, зарезервовані зірочки перейшли у використані.</p><button type="button" class="zoom" aria-pressed="false">Повний розмір</button><div class="diagram fit" tabindex="0" role="region" aria-label="Діаграма R5"><pre class="mermaid">flowchart TD
+    H["Мій розвиток"]
+    RW["Винагороди"]
+    RW_LOAD("loading: баланс і каталог")
+    Q_RW_LOAD{"Баланс і каталог завантажились?"}
+    RW_ERR("error: не завантажилось + «Спробувати ще»")
+    Q_RW_RETRY{"Повтор вдався?"}
+    X_RW(["Вихід: повертається на Мій розвиток, баланс не втрачено"])
+    Q_BAL{"Є доступні зірочки?"}
+    Q_RESERVED{"Зірочки є, але всі зарезервовано?"}
+    RW_RESERVED("Усе зарезервовано: список запитів на цьому ж екрані")
+    RW_EMPTY("empty: зірочок ще немає + пропозиція почати завдання")
+    CAT["Трофеї й бонусні завдання"]
+    EARN(["Вихід у flow R1 і M: заробляти зірочки"])
+    Q_AVAIL{"Обрана винагорода доступна і ліміт не вичерпано?"}
+    UNAVAIL("Недоступна або ліміт вичерпано: показано інші доступні")
+    Q_ENOUGH{"Вистачає на обрану винагороду?"}
+    SHORT("Бракує N зірочок + пропозиція, яке завдання почати")
+    Q_DAYOFF{"Це оплачений вихідний?"}
+    DATE("Вказує бажану дату")
+    Q_DATE{"Дату вказано коректно?"}
+    DATE_ERR("error: дату не вказано або вона в минулому")
+    RES_LOAD("loading: резервування зірочок")
+    Q_RES{"Зірочки зарезервовано?"}
+    RES_ERR("error: баланс змінився або збій + «Спробувати ще»")
+    REQ["Запит на винагороду"]
+    REQ_LOAD("loading: статус запиту")
+    Q_REQ_LOAD{"Статус завантажився?"}
+    REQ_ERR("error: статус не завантажився, резерв на місці + «Спробувати ще»")
+    REQUESTED("Запитано: зірочки зарезервовано")
+    WAIT("loading: чекає рішення рев'юера")
+    Q_DEC{"Рішення прийшло?"}
+    REQ_REMIND("Нагадування рев'юеру кожні 3 робочі дні ✅")
+    Q_REQ_REMIND{"Рев'юер відреагував?"}
+    D_WAIT(["Тупик брифу: рішення по запиту не приходить попри нагадування, ескалації немає ✅"])
+    Q_AS_IS{"Рев'юер погоджує як є?"}
+    PENDING("Очікує рішення учасника: коментар і альтернативи")
+    Q_ALT{"Погоджується на альтернативу?"}
+    Q_PAY{"Альтернатива дорожча, а балансу бракує?"}
+    PAY_ERR("error: на доплату бракує зірочок + «Інша альтернатива» чи «Дозаробити»")
+    Q_EARN_MORE{"Дозаробить?"}
+    Q_CANCEL{"Скасовує запит?"}
+    CANCELLED("Скасовано: зірочки повернуто в баланс")
+    DEFER("Відкладає отримання: запит активний, зірочки зарезервовано ✅")
+    X_DEFER(["Вихід: повернеться до запиту пізніше; щоб витратити зірочки на інше — скасує запит ✅"])
+    APPROVED("Погоджено: повідомлення про орієнтовні терміни чи умови отримання ✅")
+    Q_GIVEN{"Винагороду видано?"}
+    OUTSIDE("Закупівля, бюджет і логістика поза Krona; нагадувань немає ✅")
+    D_GIVEN(["Тупик брифу: погоджено, але не видано — нагадувань свідомо немає, ризик G ✅"])
+    GIVEN("Видано: зірочки використано")
+    OK(["Успіх: отримав те, що вважає цінним"])
+
+    H --&gt;|"пункт «Винагороди»"| RW
+    RW --&gt; RW_LOAD --&gt; Q_RW_LOAD
+    Q_RW_LOAD --&gt;|ні| RW_ERR --&gt; Q_RW_RETRY
+    Q_RW_RETRY --&gt;|так| Q_BAL
+    Q_RW_RETRY --&gt;|ні| X_RW
+    Q_RW_LOAD --&gt;|так| Q_BAL
+    Q_BAL --&gt;|ні| Q_RESERVED
+    Q_RESERVED --&gt;|так| RW_RESERVED --&gt;|"посилання на запит"| REQ
+    Q_RESERVED --&gt;|ні| RW_EMPTY --&gt;|"посилання «До трофеїв і завдань»"| CAT --&gt; EARN
+    RW_EMPTY --&gt;|"«Повернутися на Мій розвиток»"| X_RW
+    Q_BAL --&gt;|так| Q_AVAIL
+    Q_AVAIL --&gt;|ні| UNAVAIL --&gt; Q_AVAIL
+    Q_AVAIL --&gt;|так| Q_ENOUGH
+    Q_ENOUGH --&gt;|ні| SHORT --&gt;|"посилання «До трофеїв і завдань»"| CAT
+    Q_ENOUGH --&gt;|так| Q_DAYOFF
+    Q_DAYOFF --&gt;|так| DATE --&gt; Q_DATE
+    Q_DATE --&gt;|ні| DATE_ERR --&gt; DATE
+    Q_DATE --&gt;|так| RES_LOAD
+    Q_DAYOFF --&gt;|ні| RES_LOAD
+    RES_LOAD --&gt; Q_RES
+    Q_RES --&gt;|ні| RES_ERR --&gt; RW
+    Q_RES --&gt;|так| REQ
+    REQ --&gt; REQ_LOAD --&gt; Q_REQ_LOAD
+    Q_REQ_LOAD --&gt;|ні| REQ_ERR --&gt; RW
+    Q_REQ_LOAD --&gt;|так| REQUESTED --&gt; WAIT --&gt; Q_DEC
+    Q_DEC --&gt;|ні| REQ_REMIND --&gt; Q_REQ_REMIND
+    Q_REQ_REMIND --&gt;|так| Q_AS_IS
+    Q_REQ_REMIND --&gt;|ні| D_WAIT
+    Q_DEC --&gt;|так| Q_AS_IS
+    Q_AS_IS --&gt;|ні| PENDING --&gt; Q_ALT
+    Q_ALT --&gt;|так| Q_PAY
+    Q_PAY --&gt;|так| PAY_ERR --&gt; Q_EARN_MORE
+    Q_EARN_MORE --&gt;|так| CAT
+    Q_EARN_MORE --&gt;|ні| PENDING
+    Q_PAY --&gt;|ні| REQUESTED
+    Q_ALT --&gt;|ні| Q_CANCEL
+    Q_CANCEL --&gt;|так| CANCELLED --&gt; RW
+    Q_CANCEL --&gt;|ні| DEFER --&gt; X_DEFER
+    Q_AS_IS --&gt;|так| APPROVED --&gt; Q_GIVEN
+    Q_GIVEN --&gt;|так| GIVEN --&gt; OK
+    Q_GIVEN --&gt;|ні| OUTSIDE --&gt; D_GIVEN
+
+    classDef screen fill:#fff7e6,stroke:#b7791f,color:#1a1a1a
+    classDef state fill:#eef2ff,stroke:#5a67d8,color:#1a1a1a
+    classDef err fill:#fde8e8,stroke:#c53030,color:#1a1a1a
+    classDef good fill:#e6f6ea,stroke:#2f855a,color:#1a1a1a
+    classDef exit fill:#edf2f7,stroke:#718096,color:#1a1a1a
+    classDef dead fill:#c53030,stroke:#742a2a,color:#ffffff
+    class H,RW,CAT,REQ screen
+    class RW_LOAD,RW_RESERVED,RW_EMPTY,UNAVAIL,SHORT,DATE,RES_LOAD,REQ_LOAD,REQUESTED,WAIT,REQ_REMIND,PENDING,CANCELLED,DEFER,APPROVED,OUTSIDE,GIVEN state
+    class RW_ERR,DATE_ERR,RES_ERR,REQ_ERR,PAY_ERR err
+    class OK good
+    class X_RW,EARN,X_DEFER exit
+    class D_WAIT,D_GIVEN dead</pre></div><details><summary>Розвилки і стани словами</summary><p><strong>Розвилки</strong></p>
+<ol><li><strong>Баланс і каталог завантажились?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — вихід без втрат.</li><li><strong>Є доступні зірочки?</strong> Ні — розвилка про резерв.</li><li><strong>Зірочки є, але всі зарезервовано?</strong> Так — це не empty: список запитів і посилання на «Запит на винагороду». Ні — справжній empty: пропозиція почати завдання, посилання «До трофеїв і завдань» і другий вихід — «Повернутися на Мій розвиток».</li><li><strong>Обрана винагорода доступна і ліміт не вичерпано?</strong> Ні — стан «Недоступна» ✅ або «ліміт вичерпано» 🟡, поруч — інші доступні.</li><li><strong>Вистачає на обрану винагороду?</strong> Ні — «Бракує N зірочок» ✅ і та сама пропозиція з посиланням.</li><li><strong>Це оплачений вихідний?</strong> Так — бажана дата ✅. Її погоджують індивідуально в межах запиту ✅ (2026-12-09).</li><li><strong>Дату вказано коректно?</strong> Ні — помилка введення. Які дати некоректні: <span class="unk">[?]</span>.</li><li><strong>Зірочки зарезервовано?</strong> Ні — error, повернення на «Винагороди». Наприклад, баланс зменшився через інший запит: кілька запитів не можуть перевищити баланс ✅.</li><li><strong>Статус завантажився?</strong> Ні — error; резерв лишається на місці.</li><li><strong>Рішення прийшло?</strong> Ні — нагадування рев'юеру кожні 3 робочі дні, поки немає рішення ✅ (2026-12-09).</li><li><strong>Рев'юер відреагував?</strong> Ні — <strong>тупик брифу</strong>: нагадування тривають, але ескалації немає ✅ (та сама механіка, що для подань).</li><li><strong>Рев'юер погоджує як є?</strong> Так — погодження в один клік; повідомлення про терміни чи умови отримання підставляється з шаблону винагороди, рев'юер може його відредагувати ✅ (2026-12-09). Ні — «Очікує рішення учасника» з обов'язковим коментарем ✅.</li><li><strong>Погоджується на альтернативу?</strong> Так — перевірка балансу. Ні — розвилка про скасування.</li><li><strong>Альтернатива дорожча, а балансу бракує?</strong> Так — error: доплата можлива, лише коли вистачає доступних зірочок ✅. Ні — запит знову «Запитано» ✅.</li><li><strong>Дозаробить?</strong> Так — у каталог; запит лишається активним, резерв тримається ✅ (2026-12-09). Ні — повернення до альтернатив.</li><li><strong>Скасовує запит?</strong> Так — зірочки повертаються в баланс ✅, людина знову на «Винагородах» і може обрати інше. Учасник скасовує сам, бо запит ще не погоджено ✅ (2026-12-09). Ні — відкладає отримання ✅: запит активний, зірочки зарезервовано. Щоб витратити їх на іншу винагороду, людина скасовує запит. Це вихід без втрат.</li><li><strong>Винагороду видано?</strong> Учасник уже бачить у запиті орієнтовні терміни чи умови отримання ✅. Після погодження учасник може скасувати запит лише за згодою рев'юера, після видачі — не може; рев'юер скасовує до видачі з обов'язковою причиною, і зірочки повністю повертаються в баланс ✅ (2026-12-09). Як учасник просить згоди на скасування, не описано <span class="unk">[?]</span>. Ні — <strong>тупик брифу: ризик G</strong>, свідомий: для «Погоджено» нагадувань немає ✅ (2026-12-09, корекція ❓ 54), бо закупівля, виробництво мерчу, бухгалтерія, бюджет і логістика — поза Krona й поза зоною відповідальності рев'юера.</li></ol>
+<p><strong>Стани</strong></p>
+<ul><li><strong>loading:</strong> баланс і каталог; резервування зірочок; статус запиту; чекає рішення рев'юера; чекає видачі.</li><li><strong>empty:</strong> зірочок ще немає — пропозиція почати завдання і посилання. Окремо — «усе зарезервовано», це не empty.</li><li><strong>error:</strong> не завантажилось; дату не вказано або вона в минулому; баланс змінився або збій резервування; статус запиту не завантажився; на доплату бракує зірочок.</li><li><strong>Статуси запиту</strong> ✅: «Запитано» (зірочки зарезервовано) · «Очікує рішення учасника» · «Погоджено» · «Видано» (зірочки використано) · «Скасовано» (зірочки повернуто). Окремо: «Бракує N зірочок», «Недоступна», «ліміт вичерпано», нагадування про «Запитано», повідомлення про терміни отримання в «Погоджено».</li><li><strong>Успіх:</strong> винагороду отримано. <strong>Виходи без втрат:</strong> баланс не завантажився; зірочок немає чи бракує, тож людина йде заробляти. Відкладене отримання — запит активний, резерв на місці. <strong>Тупики брифу:</strong> рішення по запиту не приходить попри нагадування (✅ без ескалації); погоджено, але не видано (✅ нагадувань свідомо немає, ризик G).</li></ul></details></article>
+<article class="flow" id="flow-r4"><h3>R4. Допомогти людині зробити наступний крок</h3><p><strong>Персона:</strong> Оцінювач (secondary). <strong>Обставини:</strong> перевіряє файл до 10 хвилин і готовий до 5–10 перевірок на тиждень (🗣 П9, П13). <strong>Початок:</strong> пункт «Рев'ю». <strong>Кінець:</strong> рішення ухвалено, і учасник знає свій наступний крок: відзнаку або що змінити.</p><button type="button" class="zoom" aria-pressed="false">Повний розмір</button><div class="diagram fit" tabindex="0" role="region" aria-label="Діаграма R4"><pre class="mermaid">flowchart TD
+    START(["Оцінювач відкриває Krona"])
+    RQ["Черга рев'ю"]
+    RQ_LOAD("loading: черга")
+    Q_RQ_LOAD{"Черга завантажилась?"}
+    RQ_ERR("error: черга не завантажилась + «Спробувати ще»")
+    Q_RQ_RETRY{"Повтор вдався?"}
+    X_RQ(["Вихід: повернеться пізніше, подання нікуди не дінуться"])
+    Q_ANY{"Є подання на перевірці?"}
+    RQ_EMPTY("empty: подань немає + розділ «Команда»: хто над чим працює і де зависло доопрацювання")
+    X_TEAM(["Вихід: підтримує команду поза Krona"])
+    RV["Рев'ю подання"]
+    RV_LOAD("loading: подання, критерії й історія спроб")
+    Q_RV_LOAD{"Подання завантажилось?"}
+    RV_ERR("error: подання не завантажилось + «Спробувати ще»")
+    Q_OWN{"Це власне подання?"}
+    OWN("Власне: перевіряє інший рев'юер ✅")
+    Q_TAKEN{"Інший рев'юер уже вирішив?"}
+    TAKEN("Рішення вже ухвалено: показано яке ✅")
+    Q_OPEN{"Посилання відкривається?"}
+    Q_MEETS{"Результат відповідає критеріям?"}
+    COMMENT("Пише, що змінити: коментар обов'язковий ✅")
+    Q_COMMENT{"Коментар заповнено?"}
+    COMMENT_ERR("error: без коментаря повернути не можна")
+    DEC_LOAD("loading: збереження рішення")
+    Q_DEC{"Рішення збережено?"}
+    DEC_ERR("error: рішення не збережено + «Спробувати ще»")
+    Q_DEC_RETRY{"Повтор вдався?"}
+    X_DEC(["Вихід: подання лишилось у черзі, текст коментаря збережено [?]"])
+    OK(["Успіх: учасник знає наступний крок — відзнака або що змінити"])
+
+    START --&gt;|"пункт «Рев'ю»"| RQ
+    RQ --&gt; RQ_LOAD --&gt; Q_RQ_LOAD
+    Q_RQ_LOAD --&gt;|ні| RQ_ERR --&gt; Q_RQ_RETRY
+    Q_RQ_RETRY --&gt;|так| Q_ANY
+    Q_RQ_RETRY --&gt;|ні| X_RQ
+    Q_RQ_LOAD --&gt;|так| Q_ANY
+    Q_ANY --&gt;|ні| RQ_EMPTY --&gt; X_TEAM
+    Q_ANY --&gt;|так| RV --&gt; RV_LOAD --&gt; Q_RV_LOAD
+    Q_RV_LOAD --&gt;|ні| RV_ERR --&gt; RQ
+    Q_RV_LOAD --&gt;|так| Q_OWN
+    Q_OWN --&gt;|так| OWN --&gt; RQ
+    Q_OWN --&gt;|ні| Q_TAKEN
+    Q_TAKEN --&gt;|так| TAKEN --&gt; RQ
+    Q_TAKEN --&gt;|ні| Q_OPEN
+    Q_OPEN --&gt;|ні| COMMENT
+    Q_OPEN --&gt;|так| Q_MEETS
+    Q_MEETS --&gt;|ні| COMMENT --&gt; Q_COMMENT
+    Q_COMMENT --&gt;|ні| COMMENT_ERR --&gt; COMMENT
+    Q_COMMENT --&gt;|так| DEC_LOAD
+    Q_MEETS --&gt;|так| DEC_LOAD
+    DEC_LOAD --&gt; Q_DEC
+    Q_DEC --&gt;|так| OK
+    Q_DEC --&gt;|ні| DEC_ERR --&gt; Q_DEC_RETRY
+    Q_DEC_RETRY --&gt;|так| OK
+    Q_DEC_RETRY --&gt;|ні| X_DEC
+
+    classDef screen fill:#fff7e6,stroke:#b7791f,color:#1a1a1a
+    classDef state fill:#eef2ff,stroke:#5a67d8,color:#1a1a1a
+    classDef err fill:#fde8e8,stroke:#c53030,color:#1a1a1a
+    classDef good fill:#e6f6ea,stroke:#2f855a,color:#1a1a1a
+    classDef exit fill:#edf2f7,stroke:#718096,color:#1a1a1a
+    class RQ,RV screen
+    class RQ_LOAD,RQ_EMPTY,RV_LOAD,OWN,TAKEN,COMMENT,DEC_LOAD state
+    class RQ_ERR,RV_ERR,COMMENT_ERR,DEC_ERR err
+    class OK good
+    class START,X_RQ,X_TEAM,X_DEC exit</pre></div><details><summary>Розвилки і стани словами</summary><p><strong>Розвилки</strong></p>
+<ol><li><strong>Черга завантажилась?</strong> Ні — error з «Спробувати ще». Після невдалого повтору — вихід без втрат.</li><li><strong>Є подання на перевірці?</strong> Ні — empty з розділом «Команда» на тому ж екрані: де зависло доопрацювання (тупик R3) і кого підтримати.</li><li><strong>Подання завантажилось?</strong> Ні — error і повернення в чергу.</li><li><strong>Це власне подання?</strong> Так — перевіряє інший рев'юер ✅. Якщо рев'юер у компанії один, потрібно запросити другого ✅.</li><li><strong>Інший рев'юер уже вирішив?</strong> Так — рішення вже ухвалено, двох рішень не буває ✅.</li><li><strong>Посилання відкривається?</strong> Ні — повернення з причиною «немає доступу» через той самий обов'язковий коментар.</li><li><strong>Результат відповідає критеріям?</strong> Так — «Підтвердити». Ні — «Повернути на доопрацювання».</li><li><strong>Коментар заповнено?</strong> Ні — помилка введення: без коментаря повернути не можна ✅.</li><li><strong>Рішення збережено?</strong> Ні — error з «Спробувати ще».</li><li><strong>Повтор вдався?</strong> Ні — подання лишається в черзі, вихід без втрат.</li></ol>
+<p><strong>Стани</strong></p>
+<ul><li><strong>loading:</strong> черга; подання, критерії й історія спроб; збереження рішення.</li><li><strong>empty:</strong> подань немає — розділ «Команда» на тому ж екрані.</li><li><strong>error:</strong> черга не завантажилась; подання не завантажилось; без коментаря повернути не можна; рішення не збережено.</li><li><strong>Статуси й моменти:</strong> власне подання; рішення вже ухвалено; коментар; стрічка коментарів завдання — тут рев'юер відповідає на питання учасника ✅ (2026-12-09). Окремої гілки немає: відповідь у стрічці не є рішенням щодо подання. Про новий коментар учасника рев'юер дізнається зі сповіщення, яке відкриває завдання ✅ (2026-12-09).</li><li><strong>Успіх:</strong> учасник знає наступний крок. <strong>Виходи без втрат:</strong> черга недоступна; подань немає; рішення не збережено. <strong>Тупиків немає.</strong></li></ul></details></article>
+<h3>Що flows показали</h3>
+<ul><li><strong>Тупиків без виходу в продукті не лишилося.</strong> Кожен error має «Спробувати ще» і вихід без втрат, кожен empty — пропозицію і другий вихід.</li><li><strong>Лишилося 3 тупики брифу, усі свідомі ✅</strong> (2026-12-09: рішення ❓ 37 і 52–56 закрили три тупики повністю, а два зробили свідомими). Дизайном їх не виправити:</li></ul>
+<div class="table" tabindex="0" role="region" aria-label="Тупик"><table class=""><thead><tr><th scope="col">Тупик</th><th scope="col">Flow</th><th scope="col">Питання</th></tr></thead><tbody><tr><th scope="row">Рев'ю бонусного чи останнього етапу не приходить</th><td>M</td><td>✅ без ескалації — тупик свідомий</td></tr><tr><th scope="row">Рішення по запиту не приходить попри нагадування</th><td>R5</td><td>✅ нагадування є, ескалації немає — тупик свідомий</td></tr><tr><th scope="row">Погоджено, але не видано — ризик G</th><td>R5</td><td>✅ нагадувань для «Погоджено» свідомо немає, видача поза Krona — тупик свідомий</td></tr></tbody></table></div>
+<p>Закрито 2026-12-09: «після подання від завдання не відмовитися» (❓ 52 — тепер вихід без втрат), «спитати рев'юера в Krona не можна» (❓ 53 — тепер стрічка коментарів), «рев'юер не дізнається про коментар» (❓ 55 — тепер сповіщення), «запит висить, „відкласти“ не визначено» (❓ 37 — тепер вихід без втрат).</p>
+<ul><li><strong>Найтихіший тупик R3 закрито.</strong> Недороблений етап і далі не заважає йти далі, бо наступні етапи вже відкриті ✅, а головний екран показує, що трофей стоїть через нього. З 2026-12-09 людина може обговорити правки в коментарях або відмовитися від завдання й повернутися до нього пізніше ✅. Трофей — лише коли підтверджено всі етапи ✅.</li><li><strong>Нових екранів flows не вимагали.</strong> Вузли-екрани: «Мій розвиток», «Відзнака», «Подання результату», «Трофеї й бонусні завдання», «Трофей», «Завдання», «Винагороди», «Запит на винагороду», «Черга рев'ю», «Рев'ю подання». Усі вони є в реєстрі sitemap.md.</li></ul>
+</section>
+
+<section id="trasuvannia">
+<h2>Трасування</h2>
+<p>Рядки — jobs із jtbd.md, колонки — екрани реєстру. «×» — екран потрібен для job. Екран-сирота — колонка без «×», job-сирота — рядок без «×».</p>
+<p class="legend"><span><span class="sw" style="background:var(--orphan)"></span>сирота</span><span><span class="x">×</span> екран потрібен для job</span></p>
+<p class="ok-line">Екранів-сиріт: <strong>0</strong>. Jobs-сиріт: <strong>0</strong>. Якщо сирота з'явиться, її колонка чи рядок підсвітиться, як у легенді.</p><div class="table" tabindex="0" role="region" aria-label="Матриця трасування"><table class="matrix"><caption>Матриця трасування: jobs × екрани</caption><thead><tr><th scope="col">Job</th><th scope="col"><span>home</span></th><th scope="col"><span>catalog</span></th><th scope="col"><span>trophy</span></th><th scope="col"><span>task</span></th><th scope="col"><span>submit</span></th><th scope="col"><span>rewards</span></th><th scope="col"><span>request</span></th><th scope="col"><span>profile</span></th><th scope="col"><span>achievement</span></th><th scope="col"><span>feed</span></th><th scope="col"><span>review-queue</span></th><th scope="col"><span>review</span></th><th scope="col"><span>requests-admin</span></th></tr></thead><tbody><tr><th scope="row"><strong>M.</strong> Здобути навичку, корисну для роботи</th><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>R1.</strong> Свідомо обрати, за що взятися</th><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>R2.</strong> Зробити свою роботу зрозумілою іншому</th><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>R3.</strong> Довести роботу до сильнішого результату</th><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>R4.</strong> Допомогти людині зробити наступний крок</th><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>R5.</strong> Дійти до того, що для мене цінне</th><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td></tr><tr><th scope="row"><strong>E1.</strong> Відчути, що зусилля недаремні</th><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>S1.</strong> Бути поміченим за внесок</th><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td></tr><tr><th scope="row"><strong>S2.</strong> Мати переконливе свідчення вміння</th><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="x" aria-label="так">×</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td><td><span class="sr">—</span></td></tr></tbody></table></div><p><strong>Чому саме так у неочевидних клітинках:</strong></p>
+<ul><li>Стрічка коментарів (2026-12-09) є на <code>task.html</code>, <code>submit.html</code> і <code>review.html</code>. Нових колонок і позначок вона не додає: R1, R3 і R4 уже закриваються на цих екранах. Сповіщення про коментар відкриває <code>task.html</code>: рев'юер відповідає там, але R4 і так закривається на <code>review.html</code>.</li><li><code>review</code> × M, R2, R3: job учасника закривається рішенням рев'юера. Без «Підтвердити» навичку не визнано, а без повернення з коментарем немає доробки.</li><li><code>submit</code> × R3: повторне подання показує коментар рев'юера, тож доробка закривається тут. <code>task</code> × R3 знято: історія подань корисна, але без неї R3 закривається.</li><li><code>requests-admin</code> × R5: винагороду видає рев'юер, тож без цього кроку цінне не отримати (ризик G).</li><li><code>achievement</code> × S1: на відзнаці видно реакції колег, тож про внесок дізнаються не лише зі стрічки.</li><li><code>home</code> × E1: тут людина бачить щойно підтверджене.</li><li><code>review-queue</code> × M: не позначено. Рев'юер може відкрити подання й зі сповіщення, тож для закриття M черга не обов'язкова. Для R4 вона робоче місце.</li></ul>
+<h3>Дефекти</h3>
+<p><strong>Екранів-сиріт немає.</strong> Кожна з 13 колонок має щонайменше одну позначку.</p>
+<p><strong>Jobs-сиріт немає.</strong> Кожен із 9 рядків має щонайменше одну позначку. Найменше екранів у S1 — 2.</p>
+<p><strong>Залишкова прогалина — в jobs, а не в екранах.</strong> Функції колишніх сиріт (пропозиції, редагування контенту, підтвердження колегою, аналітика команди, онбординг, каталог винагород) прив'язано до екранів із job, але власного job вони не отримали. У jtbd.md немає jobs того, хто готує гру, — Оцінювача як автора контенту й видавця винагород. Інтерв'ю стосувалося лише перевірки (personas.md, Г-25). Закривати її — у jtbd.md, а не в sitemap.</p>
+<h3>Що зроблено із сиротами</h3>
+<p>Попередня матриця мала 11 екранів-сиріт. Вони підсвічені й закреслені: окремих екранів більше немає, функції прив'язано до наявних.</p>
+<div class="table" tabindex="0" role="region" aria-label="Колишні сироти"><table><caption>Колишні сироти: попередня матриця, 24 екрани</caption><thead><tr><th scope="col">Екран</th><th scope="col">Дія</th><th scope="col">Куди</th></tr></thead><tbody><tr><th scope="row" class="orphan was"><code>propose.html</code></th><td>прив'язати до наявного екрана</td><td><code>catalog.html</code></td></tr><tr><th scope="row" class="orphan was"><code>peer-confirm.html</code></th><td>прив'язати до наявного екрана</td><td><code>task.html</code> (режим колеги)</td></tr><tr><th scope="row" class="orphan was"><code>team.html</code></th><td>прив'язати до наявного екрана</td><td><code>review-queue.html</code> (розділ «Команда»)</td></tr><tr><th scope="row" class="orphan was"><code>content.html</code></th><td>прив'язати до наявного екрана</td><td><code>catalog.html</code> (режим рев'юера)</td></tr><tr><th scope="row" class="orphan was"><code>trophy-edit.html</code></th><td>прив'язати до наявного екрана</td><td><code>trophy.html</code> (режим редагування)</td></tr><tr><th scope="row" class="orphan was"><code>task-edit.html</code></th><td>прив'язати до наявного екрана</td><td><code>task.html</code> (режим редагування)</td></tr><tr><th scope="row" class="orphan was"><code>proposals.html</code></th><td>прив'язати до наявного екрана</td><td><code>review-queue.html</code> (розділ «Пропозиції»)</td></tr><tr><th scope="row" class="orphan was"><code>rewards-admin.html</code></th><td>прив'язати до наявного екрана</td><td><code>rewards.html</code> (режим рев'юера)</td></tr><tr><th scope="row" class="orphan was"><code>notifications.html</code></th><td>видалити екран</td><td>компонент «Сповіщення»</td></tr><tr><th scope="row" class="orphan was"><code>setup.html</code></th><td>прив'язати до наявного екрана</td><td><code>home.html</code> (перший запуск) і <code>review-queue.html</code> (запрошення)</td></tr><tr><th scope="row" class="orphan was"><code>signin.html</code></th><td>прив'язати до наявного екрана</td><td><code>home.html</code> (стан до входу)</td></tr></tbody></table></div><p>«Відкласти в backlog» не обрано жодного разу: кожна з цих функцій — ✅ рішення власниці щодо v1.</p>
+<p><strong>Ризик прив'язок.</strong> <code>catalog.html</code>, <code>trophy.html</code>, <code>task.html</code> і <code>rewards.html</code> мають режими для іншої ролі, <code>home.html</code> — стан до входу й перший запуск, а <code>review-queue.html</code> — три розділи. Якщо екран перевантажиться, окремий екран можна повернути, але вже свідомо, з позначкою «сирота» і поясненням.</p>
+</section>
+</main>
+
+<script src="./_nav/tree.js"></script>
+<script src="./_nav/nav.js"></script>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict", flowchart: { htmlLabels: true, useMaxWidth: false } });
+  await mermaid.run({ querySelector: "pre.mermaid" });
+  // Діаграма за замовчуванням вміщується в ширину; кнопка вмикає повний розмір із горизонтальним прокручуванням.
+  document.querySelectorAll(".zoom").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const box = btn.nextElementSibling;
+      const full = box.classList.toggle("fit") === false;
+      btn.setAttribute("aria-pressed", String(full));
+      btn.textContent = full ? "Вмістити в ширину" : "Повний розмір";
+    });
+  });
+</script>
+</body>
+</html>
