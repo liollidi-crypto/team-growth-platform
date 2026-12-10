@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  Екран: Мій розвиток — головний (sitemap.md, реєстр: група «Мій розвиток», файл home.html, jobs M, R5, E1).
+  У нижній панелі — пункт «Пригоди» (nav.participant.home). З 2026-12-10 — мапа пригод, модель Adventure Hub
+  (game-experience-concept.md, розділи 4–5; sitemap.md, «Головний екран»). h1 — заклик home.heading, назва з реєстру — у <title>
+  (виняток з _conventions.md, розділ 3).
+  Базова сторінка: робочий вигляд. Стани (-empty, -loading, -error) — окремими сторінками пізніше; успіху немає: «—» у sitemap.md.
+
+  Крок main flow (flows.md, flow M): вузол H — перший екран після входу. Звідси «Продовжити» на пригоді → trophy.html,
+  де етап «У процесі» відкривається панеллю → «Здати квест» → «Надіслати»: 3 кліки (sitemap.md, «Кліки до main job»).
+
+  Свобода вибору: жодну пригоду не виділено як рекомендовану, дієслова входу однакової ваги.
+  На головному немає описів завдань, критеріїв, форм подання й лічильників: вони — на маршруті трофея й у панелі завдання.
+
+  Дані — демо-набір із wireframes/_conventions.md. Написи — ключі microcopy.md (у data-key).
+  Перемикача кабінетів немає: Олена має лише роль учасника (sitemap.md, «Перемикач»).
+  Мітки нових подій: Team Player — етап 1 повернуто на доопрацювання; побічні квести — «Шаблон опису handoff» щойно підтверджено.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мій розвиток — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css">
+<link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../">
+
+<div class="device">
+
+  <!-- Верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <ul>
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a> <span class="wf-muted wf-small">[?] половинки — питання 32 брифу</span></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Зона 1: заклик. Екран питає «куди вирушиш?», а не «який стан?» -->
+    <header class="wf-hero">
+      <p class="wf-zone">Зона 1 · Заклик · без дії</p>
+      <p class="wf-muted" data-key="home.world">Світ Krona</p>
+      <h1 data-key="home.heading">Обери свою пригоду</h1>
+    </header>
+
+    <!-- Зона 2: мапа пригод — сам інтерфейс. Кожна пригода — область із об'єктом, прогресом і дієсловом входу -->
+    <section class="wf-map" aria-labelledby="map-title">
+      <h2 id="map-title" class="wf-sr" data-key="section.home.map">Мапа пригод</h2>
+
+      <!-- Стежки між пригодами: свобода руху, а не порядок. Без стрілок, декоративні -->
+      <svg class="wf-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M18 26 Q46 42 74 29" vector-effect="non-scaling-stroke"/>
+        <path d="M18 26 Q24 62 48 74" vector-effect="non-scaling-stroke"/>
+        <path d="M74 29 Q70 58 48 74" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <ol>
+        <!-- Пригода «У процесі»: суцільний об'єкт, «Продовжити» -->
+        <li class="wf-region" style="--x: 6%; --y: 40px;" aria-labelledby="adv-dsm">
+          <p class="wf-zone">Зона 2 · Пригода · дія: «Продовжити» → Трофей</p>
+          <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
+          <h2 id="adv-dsm"><a href="trophy.html">Design System Master</a></h2>
+          <ul class="wf-dots" aria-hidden="true">
+            <li class="wf-dot is-done"></li><li class="wf-dot is-done"></li><li class="wf-dot is-open"></li><li class="wf-dot is-open"></li><li class="wf-dot"></li>
+          </ul>
+          <p class="wf-small"><span data-key="label.adventure_progress">2 з 5 етапів підтверджено</span> · У процесі</p>
+          <a class="wf-action" href="trophy.html" data-key="action.adventure_continue" aria-describedby="adv-dsm">Продовжити ↗</a>
+        </li>
+
+        <!-- Пригода «У процесі» з міткою нової події: етап 1 повернуто -->
+        <li class="wf-region" style="--x: 62%; --y: 60px;" aria-labelledby="adv-tp">
+          <p class="wf-zone">Зона 2 · Пригода · дія: «Продовжити» → Трофей</p>
+          <span class="wf-event" data-key="badge.new_event">Нова подія</span>
+          <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
+          <h2 id="adv-tp"><a href="trophy.html">Team Player</a></h2>
+          <ul class="wf-dots" aria-hidden="true">
+            <li class="wf-dot is-open"></li><li class="wf-dot is-open"></li><li class="wf-dot"></li>
+          </ul>
+          <p class="wf-small"><span data-key="label.adventure_progress">0 з 3 етапів підтверджено</span> · У процесі</p>
+          <a class="wf-action" href="trophy.html" data-key="action.adventure_continue" aria-describedby="adv-tp">Продовжити ↗</a>
+        </li>
+
+        <!-- Пригода «Доступний»: контурний об'єкт, «Нова пригода» -->
+        <li class="wf-region" style="--x: 36%; --y: 340px;" aria-labelledby="adv-a11y">
+          <p class="wf-zone">Зона 2 · Пригода · дія: «Нова пригода» → Трофей</p>
+          <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
+          <h2 id="adv-a11y"><a href="trophy.html">Доступність</a></h2>
+          <ul class="wf-dots" aria-hidden="true">
+            <li class="wf-dot is-open"></li><li class="wf-dot"></li><li class="wf-dot"></li>
+          </ul>
+          <p class="wf-small"><span data-key="label.adventure_progress">0 з 3 етапів підтверджено</span> · Доступний</p>
+          <a class="wf-action" href="trophy.html" data-key="action.adventure_new" aria-describedby="adv-a11y">Нова пригода ↗</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Зона 3: вхід у побічні квести — поза мапою, бо бонусні завдання не належать трофеям -->
+    <section class="wf-strip" aria-labelledby="side-title">
+      <div>
+        <p class="wf-zone">Зона 3 · Побічні квести · дія: → Журнал, вкладка побічних</p>
+        <h2 id="side-title"><a href="catalog.html" data-key="section.home.side_quests">Побічні квести</a></h2>
+        <p class="wf-muted wf-small"><span data-key="label.side_quests_available">2 доступні виклики</span> · <span data-key="badge.new_event">Нова подія</span></p>
+      </div>
+      <a class="wf-action" href="catalog.html" aria-label="До побічних квестів">↗</a>
+    </section>
+
+  </main>
+
+  <!-- Нижня панель вкладок: кабінет учасника, 5 пунктів (sitemap.md, «Глобальна навігація») -->
+  <nav class="app-nav" aria-label="Кабінет учасника">
+    <ul>
+      <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+      <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+      <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+      <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+      <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script src="../_nav/tree.js"></script>
+<script src="../_nav/nav.js"></script>
+</body>
+</html>

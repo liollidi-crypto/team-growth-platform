@@ -1,0 +1,230 @@
+/*
+ * Рамка й каркас вайрфреймів Krona.
+ * Правила — wireframes/_conventions.md. Лише сірий, без кольору, шрифтів, тіней та іконок.
+ * Усе діє тільки всередині .device, щоб не зачепити навігатор репо.
+ * Головна ширина — desktop-first, max-width 1280px (бриф, розділ 1). Друга ширина — урок 10.
+ * Каркас Adventure Hub (2026-12-10): верхня панель, ігровий простір, нижня панель вкладок.
+ */
+
+.device {
+  --wf-ink: #222;
+  --wf-muted: #666;
+  --wf-line: #bbb;
+  --wf-fill: #eee;
+  --wf-bg: #fff;
+
+  box-sizing: border-box;
+  max-width: 1280px;
+  min-height: 800px;
+  margin: 24px auto;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-bg);
+  color: var(--wf-ink);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "nav";
+}
+
+.device *,
+.device *::before,
+.device *::after { box-sizing: inherit; }
+
+/* Верхня панель: назва ліворуч, глобальні елементи праворуч */
+.device .app-header {
+  grid-area: header;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--wf-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.device .app-header ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+.device .app-header a,
+.device .app-header button { color: inherit; text-decoration: none; border: 1px solid transparent; background: none; padding: 4px 8px; }
+
+/* Нижня панель вкладок: глобальна навігація учасника */
+.device .app-nav {
+  grid-area: nav;
+  padding: 8px 32px;
+  border-top: 1px solid var(--wf-line);
+}
+.device .app-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.device .app-nav a { display: block; padding: 12px 8px; text-align: center; color: inherit; text-decoration: none; border: 1px solid transparent; }
+.device .app-nav a[aria-current="page"] { border-color: var(--wf-ink); background: var(--wf-fill); font-weight: bold; }
+
+/* Вміст екрана */
+.device .app-main {
+  grid-area: main;
+  padding: 24px 32px;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+/* Зони: section, article, aside, form */
+.device section,
+.device article,
+.device aside,
+.device form {
+  border: 1px solid var(--wf-line);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.device h1, .device h2, .device h3, .device p { margin: 0; }
+
+/* Сіра зона-заповнювач: зображення, яке ще не обрано, або дані, що вантажаться */
+.device .wf-box {
+  background: var(--wf-fill);
+  border: 1px dashed var(--wf-line);
+  color: var(--wf-muted);
+  min-height: 48px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.device .wf-bar { background: var(--wf-fill); height: 12px; }
+
+/* Другорядний текст: дати, лічильники, підказки */
+.device .wf-muted { color: var(--wf-muted); }
+
+/* Елементи керування */
+.device button,
+.device input,
+.device textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--wf-bg);
+  border: 1px solid var(--wf-ink);
+  padding: 8px 12px;
+}
+.device button[type="submit"],
+.device .wf-primary { background: var(--wf-ink); color: var(--wf-bg); }
+.device label { display: grid; gap: 4px; }
+
+.device table { border-collapse: collapse; width: 100%; }
+.device th, .device td { border: 1px solid var(--wf-line); padding: 8px; text-align: left; }
+
+.device :focus-visible { outline: 2px solid var(--wf-ink); outline-offset: 2px; }
+
+/* Підпис зони вайрфрейма: номер, назва й головна дія. Не частина продукту */
+.device .wf-zone {
+  margin: 0;
+  padding: 2px 6px;
+  justify-self: start;
+  border: 1px dashed var(--wf-muted);
+  color: var(--wf-muted);
+  font-size: 12px;
+}
+
+/* Сітка вмісту: основна колонка й бічна */
+.device .wf-cols {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  align-items: start;
+}
+.device .wf-stack { display: grid; gap: 16px; align-content: start; }
+
+/* Рядок: заголовок ліворуч, підсумок праворуч */
+.device .wf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Дії в підвалі картки */
+.device footer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.device a.wf-primary,
+.device a.wf-action {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--wf-ink);
+  color: inherit;
+  text-decoration: none;
+}
+.device a.wf-primary { color: var(--wf-bg); }
+
+/* Компактні списки й пари «підпис — значення» */
+.device ul, .device ol { margin: 0; padding-left: 20px; }
+.device dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+.device dd { margin: 0; }
+.device blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--wf-line); }
+.device .wf-small { font-size: 13px; }
+
+/* Ієрархія заголовків: розмір задає рівень, без вибору шрифту */
+.device h1 { font-size: 28px; }
+.device h2 { font-size: 18px; }
+.device h3 { font-size: 16px; }
+.device h4 { font-size: 13px; margin: 0; }
+
+/* Колонка-контейнер без власної рамки: рамки мають лише зони в ній */
+.device aside.wf-stack,
+.device div.wf-stack { border: 0; padding: 0; }
+
+/* ---------- Мапа пригод (home.html, Adventure Hub) ---------- */
+
+/* Заклик над мапою */
+.device .wf-hero { border: 0; padding: 0; text-align: center; justify-items: center; gap: 4px; }
+
+/* Мапа: простір із просторово розташованими областями, не сітка */
+.device .wf-map {
+  position: relative;
+  min-height: 680px;
+  padding: 0;
+  background: var(--wf-fill);
+  border: 1px solid var(--wf-line);
+  overflow: hidden;
+  display: block;
+}
+.device .wf-map > ol { list-style: none; margin: 0; padding: 0; }
+/* Стежки між пригодами: декоративні, без напрямку */
+.device .wf-paths { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.device .wf-paths path { fill: none; stroke: var(--wf-muted); stroke-width: 2; stroke-dasharray: 8 8; }
+
+/* Область пригоди: органічна форма, позиція задається inline через --x, --y */
+.device .wf-region {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 300px;
+  padding: 28px 24px;
+  border: 1px solid var(--wf-line);
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: var(--wf-bg);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+}
+/* Об'єкт пригоди = візуальне представлення трофея. Стан — рамкою й текстом */
+.device .wf-object { width: 112px; min-height: 80px; font-size: 11px; text-align: center; }
+.device .wf-object.is-available { border-style: dashed; }
+.device .wf-object.is-progress { border: 1px solid var(--wf-ink); }
+.device .wf-object.is-obtained { border: 3px double var(--wf-ink); }
+.device .wf-region h2 { font-size: 16px; }
+.device .wf-region h2 a { color: inherit; text-decoration: none; }
+
+/* Точки прогресу: одна точка — один етап */
+.device .wf-dots { display: flex; gap: 6px; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.device .wf-dot { width: 12px; height: 12px; border: 1px solid var(--wf-ink); border-radius: 50%; }
+.device .wf-dot.is-done { background: var(--wf-ink); }
+.device .wf-dot.is-open { background: var(--wf-line); }
+
+/* Мітка нової події на об'єкті */
+.device .wf-event { font-size: 12px; padding: 1px 6px; border: 1px solid var(--wf-ink); background: var(--wf-bg); }
+
+/* Смуга входу в побічні квести під мапою */
+.device .wf-strip { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.device .wf-strip a { color: inherit; }
+
+/* Текст лише для допоміжних технологій */
+.device .wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

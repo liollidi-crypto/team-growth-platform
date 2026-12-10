@@ -20,9 +20,13 @@ window.NAV_TREE = [
     { title: "Персони та jobs", href: "personas.html" }
   ] },
   { branch: "Механіка", pages: [
-    { title: "Ігрова механіка", href: "game-mechanics.html" }
+    { title: "Ігрова механіка", href: "game-mechanics.html" },
+    { title: "Game Experience Concept", href: "game-experience-concept.html" }
   ] },
   { branch: "Структура", pages: [
     { title: "IA: sitemap, flows, трасування", href: "ia.html" }
+  ] },
+  { branch: "Вайрфрейми", pages: [
+    { title: "Мій розвиток", href: "wireframes/home.html" }
   ] }
 ];

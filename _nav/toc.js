@@ -436,6 +436,68 @@ window.NAV_TOC = {
    "title": "15. Що для гри ще не визначено"
   }
  ],
+ "game-experience-concept.html": [
+  {
+   "id": "1-sut-napriamu",
+   "title": "1. Суть напряму"
+  },
+  {
+   "id": "2-pryntsypy-game-ux",
+   "title": "2. Принципи Game UX"
+  },
+  {
+   "id": "3-mezhi-napriamu",
+   "title": "3. Межі напряму"
+  },
+  {
+   "id": "4-karkas-interfeisu",
+   "title": "4. Каркас інтерфейсу"
+  },
+  {
+   "id": "5-holovnyi-ekran-mapa-pryhod",
+   "title": "5. Головний екран: мапа пригод"
+  },
+  {
+   "id": "6-useredyni-pryhody-marshrut",
+   "title": "6. Усередині пригоди: маршрут"
+  },
+  {
+   "id": "7-ihrovi-podii",
+   "title": "7. Ігрові події"
+  },
+  {
+   "id": "8-zhurnal-osnovni-i-pobichni-kvesty",
+   "title": "8. Журнал: основні й побічні квести"
+  },
+  {
+   "id": "9-kolektsiia-artefakty-i-dosiahnennia",
+   "title": "9. Колекція: артефакти й досягнення"
+  },
+  {
+   "id": "10-mahazyn-realni-vynahorody",
+   "title": "10. Магазин: реальні винагороди"
+  },
+  {
+   "id": "11-komanda-sotsialna-chastyna",
+   "title": "11. Команда: соціальна частина"
+  },
+  {
+   "id": "12-rev-iuer",
+   "title": "12. Рев'юер"
+  },
+  {
+   "id": "13-anty-paterny",
+   "title": "13. Анти-патерни"
+  },
+  {
+   "id": "14-ryzyky-i-vidkryti-pytannia-dlia-dyzainu",
+   "title": "14. Ризики й відкриті питання для дизайну"
+  },
+  {
+   "id": "15-nastupni-kroky",
+   "title": "15. Наступні кроки"
+  }
+ ],
  "ia.html": [
   {
    "id": "sitemap",
@@ -488,6 +550,28 @@ window.NAV_TOC = {
      "title": "Що зроблено із сиротами"
     }
    ]
+  }
+ ],
+ "wireframes/home.html": [
+  {
+   "id": "map-title",
+   "title": "Мапа пригод"
+  },
+  {
+   "id": "adv-dsm",
+   "title": "Design System Master"
+  },
+  {
+   "id": "adv-tp",
+   "title": "Team Player"
+  },
+  {
+   "id": "adv-a11y",
+   "title": "Доступність"
+  },
+  {
+   "id": "side-title",
+   "title": "Побічні квести"
   }
  ]
 };
