@@ -454,8 +454,22 @@ window.NAV_TOC = {
    "title": "4. Каркас інтерфейсу"
   },
   {
-   "id": "5-holovnyi-ekran-mapa-pryhod",
-   "title": "5. Головний екран: мапа пригод"
+   "id": "5-holovnyi-ekran-mapa-pryhod-i-quest-tracker",
+   "title": "5. Головний екран: мапа пригод і Quest Tracker",
+   "children": [
+    {
+     "id": "mapa-pryhod-infinite-world-map",
+     "title": "Мапа пригод: Infinite World Map"
+    },
+    {
+     "id": "quest-tracker-moi-kvesty",
+     "title": "Quest Tracker: «Мої квести»"
+    },
+    {
+     "id": "stany-holovnoho-ekrana",
+     "title": "Стани головного екрана"
+    }
+   ]
   },
   {
    "id": "6-useredyni-pryhody-marshrut",
@@ -554,10 +568,6 @@ window.NAV_TOC = {
  ],
  "wireframes/home.html": [
   {
-   "id": "map-title",
-   "title": "Мапа пригод"
-  },
-  {
    "id": "adv-dsm",
    "title": "Design System Master"
   },
@@ -572,6 +582,24 @@ window.NAV_TOC = {
   {
    "id": "side-title",
    "title": "Побічні квести"
+  },
+  {
+   "id": "tracker-title",
+   "title": "Мої квести",
+   "children": [
+    {
+     "id": "tr-need",
+     "title": "Потребують твоєї дії"
+    },
+    {
+     "id": "tr-wait",
+     "title": "Чекають перевірки"
+    }
+   ]
+  },
+  {
+   "id": "quest-title",
+   "title": ""
   }
  ]
 };

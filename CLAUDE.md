@@ -18,7 +18,7 @@
 - ✅ **Не переходити до флоу, вайрфреймів, UI або коду без окремої вказівки власника продукту.**
 - (2026-12-08) За вказівкою власниці зроблено sitemap, навігацію й user flows (`sitemap.md`, `flows.md`). Вайрфрейми, UI й код — і далі лише за окремою вказівкою.
 - (2026-12-09) За вказівкою власниці записано правила вайрфреймів (`wireframes/_conventions.md`) і каркас `wireframes/_frame.css`. Самі екрани — за окремою вказівкою.
-- ✅ (2026-12-10) Затверджено Game Experience Concept — напрям Adventure Hub (`game-experience-concept.md`). Вона — **джерело істини для UX-рішень**; `sitemap.md`, `flows.md`, `microcopy.md` і `ia.html` синхронізовано з нею. Вайрфрейми й прототип за новою моделлю — наступний окремий етап.
+- ✅ (2026-12-10) Затверджено Game Experience Concept — напрям Adventure Hub (`game-experience-concept.md`). Вона — **джерело істини для UX-рішень**; `sitemap.md`, `flows.md`, `microcopy.md` і `ia.html` синхронізовано з нею. Того ж дня уточнено: Infinite World Map + Quest Tracker, єдина верхня панель з головним меню на всіх екранах; вайрфрейм головного оновлено. Решта вайрфреймів і прототип — наступний окремий етап.
 - ✅ Стек оберемо на етапі планування реалізації.
 - ✅ Дедлайн першої версії — **20 січня 2027 року**. Необов'язкові функції можна переносити на наступні версії.
 
@@ -27,7 +27,7 @@
 Репо: https://github.com/liollidi-crypto/team-growth-platform · Сайт (GitHub Pages): https://liollidi-crypto.github.io/team-growth-platform/
 
 - Структура закладається лише під поточні потреби. Кожна нова тека з'являється на тому уроці, на якому вона знадобиться, а не наперед.
-- Зараз у репо: `index.html` (стартова сторінка), `_nav/` (навігатор), `research/notes/` і `research/screens/` (дослідження), `personas.md`, `jtbd.md`, `sitemap.md` (реєстр сутностей, екранів і навігація), `flows.md` (user flows), `ia.html` (знімок IA), `microcopy.md` (реєстр ключів тексту), `game-mechanics.md` (ігрова механіка, чернетка на рев'ю), `game-experience-concept.md` і `game-experience-concept.html` (затверджений напрям ігрового досвіду — Adventure Hub, опис на погодженні), `game-experience-archive.md` (архів концептів і історія рішень), `wireframes/` (правила вайрфреймів, каркас і `home.html` — мапа пригод), `CLAUDE.md`, `README.md`.
+- Зараз у репо: `index.html` (стартова сторінка), `_nav/` (навігатор), `research/notes/` і `research/screens/` (дослідження), `personas.md`, `jtbd.md`, `sitemap.md` (реєстр сутностей, екранів і навігація), `flows.md` (user flows), `ia.html` (знімок IA), `microcopy.md` (реєстр ключів тексту), `game-mechanics.md` (ігрова механіка, чернетка на рев'ю), `game-experience-concept.md` і `game-experience-concept.html` (затверджений напрям ігрового досвіду — Adventure Hub, опис на погодженні), `game-experience-archive.md` (архів концептів і історія рішень), `wireframes/` (правила вайрфреймів, каркас `_frame.css`, інтерактивність `_hub.js` і `home.html` — мапа пригод із Quest Tracker), `CLAUDE.md`, `README.md`.
 - Карта екранів — `sitemap.md`, маршрути — `flows.md`.
 - `ia.html` — знімок `sitemap.md` і `flows.md` для перегляду: змінив їх — оновлюй `ia.html` у тому самому кроці.
 - Висновки ресерчу — у `research/research.md`, там само єдиний реєстр гіпотез. Аудит актуальності Discovery — `research/research-review.md`.

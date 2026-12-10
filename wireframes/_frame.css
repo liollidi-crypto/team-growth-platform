@@ -3,7 +3,8 @@
  * Правила — wireframes/_conventions.md. Лише сірий, без кольору, шрифтів, тіней та іконок.
  * Усе діє тільки всередині .device, щоб не зачепити навігатор репо.
  * Головна ширина — desktop-first, max-width 1280px (бриф, розділ 1). Друга ширина — урок 10.
- * Каркас Adventure Hub (2026-12-10): верхня панель, ігровий простір, нижня панель вкладок.
+ * Каркас Adventure Hub (уточнено 2026-12-10): єдина верхня панель з головним меню, під нею — ігровий простір.
+ * Нижньої панелі немає.
  */
 
 .device {
@@ -12,6 +13,7 @@
   --wf-line: #bbb;
   --wf-fill: #eee;
   --wf-bg: #fff;
+  --wf-dot: #ccc;
 
   box-sizing: border-box;
   max-width: 1280px;
@@ -22,40 +24,40 @@
   color: var(--wf-ink);
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
     "header"
-    "main"
-    "nav";
+    "main";
 }
 
 .device *,
 .device *::before,
 .device *::after { box-sizing: inherit; }
 
-/* Верхня панель: назва ліворуч, глобальні елементи праворуч */
+/* Єдина верхня панель: логотип і головне меню ліворуч, глобальні елементи праворуч. Фіксована */
 .device .app-header {
   grid-area: header;
-  padding: 16px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--wf-bg);
+  padding: 10px 24px;
   border-bottom: 1px solid var(--wf-line);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
 }
-.device .app-header ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+.device .app-header > p { margin: 0; }
 .device .app-header a,
-.device .app-header button { color: inherit; text-decoration: none; border: 1px solid transparent; background: none; padding: 4px 8px; }
+.device .app-header button { color: inherit; text-decoration: none; border: 1px solid transparent; background: none; padding: 6px 10px; }
 
-/* Нижня панель вкладок: глобальна навігація учасника */
-.device .app-nav {
-  grid-area: nav;
-  padding: 8px 32px;
-  border-top: 1px solid var(--wf-line);
-}
-.device .app-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.device .app-nav a { display: block; padding: 12px 8px; text-align: center; color: inherit; text-decoration: none; border: 1px solid transparent; }
+/* Головне меню: 5 вкладок у верхній панелі */
+.device .app-nav { flex: 1; }
+.device .app-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
 .device .app-nav a[aria-current="page"] { border-color: var(--wf-ink); background: var(--wf-fill); font-weight: bold; }
+
+/* Глобальні елементи праворуч: сповіщення, баланс, профіль */
+.device .wf-globals { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
 
 /* Вміст екрана */
 .device .app-main {
@@ -76,7 +78,7 @@
   display: grid;
   gap: 12px;
 }
-.device h1, .device h2, .device h3, .device p { margin: 0; }
+.device h1, .device h2, .device h3, .device h4, .device p { margin: 0; }
 
 /* Сіра зона-заповнювач: зображення, яке ще не обрано, або дані, що вантажаться */
 .device .wf-box {
@@ -104,6 +106,7 @@
   border: 1px solid var(--wf-ink);
   padding: 8px 12px;
 }
+.device button { cursor: pointer; }
 .device button[type="submit"],
 .device .wf-primary { background: var(--wf-ink); color: var(--wf-bg); }
 .device label { display: grid; gap: 4px; }
@@ -121,6 +124,7 @@
   border: 1px dashed var(--wf-muted);
   color: var(--wf-muted);
   font-size: 12px;
+  background: var(--wf-bg);
 }
 
 /* Сітка вмісту: основна колонка й бічна */
@@ -164,33 +168,51 @@
 .device h1 { font-size: 28px; }
 .device h2 { font-size: 18px; }
 .device h3 { font-size: 16px; }
-.device h4 { font-size: 13px; margin: 0; }
+.device h4 { font-size: 15px; }
 
 /* Колонка-контейнер без власної рамки: рамки мають лише зони в ній */
 .device aside.wf-stack,
 .device div.wf-stack { border: 0; padding: 0; }
 
-/* ---------- Мапа пригод (home.html, Adventure Hub) ---------- */
+/* Текст лише для допоміжних технологій */
+.device .wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Заклик над мапою */
-.device .wf-hero { border: 0; padding: 0; text-align: center; justify-items: center; gap: 4px; }
+/* ---------- Adventure Hub: мапа пригод, Quest Tracker, панель квесту (home.html) ---------- */
 
-/* Мапа: простір із просторово розташованими областями, не сітка */
+/* Ігровий простір головного: три незалежні шари на всю площу під верхньою панеллю */
+.device .app-main.wf-hub { position: relative; padding: 0; display: block; height: 760px; overflow: hidden; }
+
+/* Шар 1 — мапа: вікно нескінченної канви. Фон-сітка точок зсувається разом зі світом */
 .device .wf-map {
-  position: relative;
-  min-height: 680px;
+  position: absolute;
+  inset: 0;
   padding: 0;
-  background: var(--wf-fill);
-  border: 1px solid var(--wf-line);
-  overflow: hidden;
+  border: 0;
   display: block;
+  overflow: hidden;
+  background-color: var(--wf-bg);
+  background-image: radial-gradient(circle, var(--wf-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  cursor: grab;
+  touch-action: none;
 }
-.device .wf-map > ol { list-style: none; margin: 0; padding: 0; }
-/* Стежки між пригодами: декоративні, без напрямку */
-.device .wf-paths { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.device .wf-map.is-dragging { cursor: grabbing; }
+.device .wf-map:focus-visible { outline-offset: -4px; }
+
+/* Світ: усе, що рухається й масштабується як ціле. Координати — у пікселях світу */
+.device .wf-world { position: absolute; left: 0; top: 0; width: 1400px; height: 1000px; transform-origin: 0 0; }
+.device .wf-world > ol { list-style: none; margin: 0; padding: 0; }
+.device .wf-paths { position: absolute; left: 0; top: 0; width: 1400px; height: 1000px; pointer-events: none; }
 .device .wf-paths path { fill: none; stroke: var(--wf-muted); stroke-width: 2; stroke-dasharray: 8 8; }
 
-/* Область пригоди: органічна форма, позиція задається inline через --x, --y */
+/* Заголовок мапи й керування масштабом — над світом, не рухаються з ним */
+.device .wf-map-title { position: absolute; left: 24px; top: 20px; z-index: 2; display: grid; gap: 2px; pointer-events: none; }
+.device .wf-map-title > * { pointer-events: auto; justify-self: start; }
+.device .wf-map-controls { position: absolute; left: 24px; bottom: 20px; z-index: 2; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; cursor: default; }
+.device .wf-map-controls output { min-width: 56px; text-align: center; padding: 8px 4px; border: 1px solid var(--wf-line); background: var(--wf-bg); }
+.device .wf-map-controls p { flex-basis: 100%; font-size: 12px; color: var(--wf-muted); }
+
+/* Область пригоди: органічна форма, позиція задається inline через --x, --y у пікселях світу */
 .device .wf-region {
   position: absolute;
   left: var(--x);
@@ -199,32 +221,80 @@
   padding: 28px 24px;
   border: 1px solid var(--wf-line);
   border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
-  background: var(--wf-bg);
+  background: var(--wf-fill);
   display: grid;
   justify-items: center;
   text-align: center;
   gap: 6px;
 }
 /* Об'єкт пригоди = візуальне представлення трофея. Стан — рамкою й текстом */
-.device .wf-object { width: 112px; min-height: 80px; font-size: 11px; text-align: center; }
+.device .wf-object { width: 112px; min-height: 80px; font-size: 11px; text-align: center; background: var(--wf-bg); }
 .device .wf-object.is-available { border-style: dashed; }
 .device .wf-object.is-progress { border: 1px solid var(--wf-ink); }
 .device .wf-object.is-obtained { border: 3px double var(--wf-ink); }
 .device .wf-region h2 { font-size: 16px; }
 .device .wf-region h2 a { color: inherit; text-decoration: none; }
 
+/* Об'єкт «Побічні квести»: окремо від областей пригод, без стежок */
+.device .wf-sidequests { position: absolute; left: var(--x); top: var(--y); width: 180px; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.device .wf-sidequests a { color: inherit; }
+
 /* Точки прогресу: одна точка — один етап */
 .device .wf-dots { display: flex; gap: 6px; justify-content: center; margin: 0; padding: 0; list-style: none; }
-.device .wf-dot { width: 12px; height: 12px; border: 1px solid var(--wf-ink); border-radius: 50%; }
+.device .wf-dot { width: 12px; height: 12px; border: 1px solid var(--wf-ink); border-radius: 50%; background: var(--wf-bg); }
 .device .wf-dot.is-done { background: var(--wf-ink); }
 .device .wf-dot.is-open { background: var(--wf-line); }
 
 /* Мітка нової події на об'єкті */
 .device .wf-event { font-size: 12px; padding: 1px 6px; border: 1px solid var(--wf-ink); background: var(--wf-bg); }
 
-/* Смуга входу в побічні квести під мапою */
-.device .wf-strip { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.device .wf-strip a { color: inherit; }
+/* Шар 2 — Quest Tracker: плаває праворуч над мапою, власний скрол, згортається */
+.device .wf-tracker {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 3;
+  width: 330px;
+  max-height: calc(100% - 40px);
+  padding: 0;
+  gap: 0;
+  background: var(--wf-bg);
+  grid-template-rows: auto 1fr auto;
+  cursor: default;
+}
+.device .wf-tracker > header { padding: 14px 16px 10px; border-bottom: 1px solid var(--wf-line); display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: start; }
+.device .wf-tracker > header p { grid-column: 1; }
+.device .wf-tracker > header button { grid-row: 1 / span 2; grid-column: 2; padding: 4px 10px; }
+.device .wf-tracker-body { overflow-y: auto; padding: 4px 16px; display: grid; gap: 4px; align-content: start; }
+.device .wf-tracker-body h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--wf-muted); padding-top: 10px; }
+.device .wf-tracker-body ol { list-style: none; padding: 0; display: grid; }
+.device .wf-tracker-body li + li { border-top: 1px solid var(--wf-line); }
+.device .wf-quest-row { border: 0; padding: 10px 0; gap: 4px; }
+.device .wf-quest-row .wf-owner { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--wf-muted); }
+.device .wf-quest-row footer { margin-top: 4px; }
+.device .wf-quest-row footer button { padding: 6px 10px; }
+.device .wf-tracker > footer { padding: 10px 16px 14px; border-top: 1px solid var(--wf-line); }
+.device .wf-tracker > footer a { color: inherit; }
+.device .wf-tracker-expand { position: absolute; right: 20px; top: 20px; z-index: 3; }
 
-/* Текст лише для допоміжних технологій */
-.device .wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Шар 3 — панель квесту: відкривається швидкими діями трекера на його місці */
+.device .wf-quest {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 4;
+  width: 420px;
+  max-height: calc(100% - 40px);
+  overflow-y: auto;
+  background: var(--wf-bg);
+  cursor: default;
+}
+.device .wf-quest > header { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: start; }
+.device .wf-quest > header button { grid-row: 1 / span 2; grid-column: 2; padding: 4px 10px; }
+.device .wf-quest input,
+.device .wf-quest textarea { width: 100%; }
+.device .wf-quest .wf-error { font-size: 13px; }
+.device .wf-quest form { padding: 0; border: 0; }
+
+/* Атрибут hidden сильніший за display з правил вище */
+.device [hidden] { display: none !important; }

@@ -33,7 +33,7 @@
 | [microcopy.md](microcopy.md) | Реєстр ключів тексту інтерфейсу |
 | [game-experience-concept.md](game-experience-concept.md) | Game Experience Concept: Adventure Hub — затверджена модель ігрового досвіду, джерело істини для UX ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/game-experience-concept.html)) |
 | [game-experience-archive.md](game-experience-archive.md) | Архів концептів: альтернативні напрями й історія дизайн-рішень |
-| [wireframes/](wireframes/) | Правила вайрфреймів, каркас і мапа пригод ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/wireframes/home.html)) |
+| [wireframes/](wireframes/) | Правила вайрфреймів, каркас і мапа пригод із Quest Tracker — перетягування, масштаб, швидкі дії ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/wireframes/home.html)) |
 | [game-mechanics.md](game-mechanics.md) | Ігрова механіка: цикл, прогрес, зірочки, трофеї, сценарій, суперечності (чернетка на рев'ю) |
 | [personas.html](personas.html) | Персони, jobs і матриця на одній сторінці ([на Pages](https://liollidi-crypto.github.io/team-growth-platform/personas.html)) |
 | [research/notes/03-competitors.md](research/notes/03-competitors.md) | Список конкурентів і референсів |
