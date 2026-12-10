@@ -27,6 +27,6 @@ window.NAV_TREE = [
     { title: "IA: sitemap, flows, трасування", href: "ia.html" }
   ] },
   { branch: "Вайрфрейми", pages: [
-    { title: "Мій розвиток", href: "wireframes/home.html" }
+    { title: "Мапа пригод", href: "wireframes/home.html" }
   ] }
 ];
