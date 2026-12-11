@@ -2,6 +2,7 @@
  * Навігатор репо: бокове меню з трьох рівнів.
  *   1 — сторінки з window.NAV_TREE (_nav/tree.js);
  *   2 — розділи сторінки (h2), 3 — підрозділи (h3) з window.NAV_TOC (_nav/toc.js, генерує _nav/build-toc.py).
+ * Виняток — гілка «Екрани» (screens: true у tree.js): 1 — гілка, 2 — групи, 3 — екрани, без розділів сторінок.
  * Пункти з вкладеними розгортаються й згортаються; гілка поточної сторінки розгорнута;
  * клік по розділу поточної сторінки — плавний скрол; під час скролу активний пункт підсвічується (scrollspy).
  *
@@ -139,8 +140,40 @@
     top.className = "rn-list rn-list-1";
     top.id = "rn-top";
     menuBtn.setAttribute("aria-controls", top.id);
+    // Гілка «Екрани»: 1 — гілка, 2 — групи екранів із sitemap.md, 3 — екрани.
+    // Розділів сторінок (toc.js) тут немає: внутрішнє наповнення екрана — не пункт навігатора.
+    function screenItem(page, level) {
+      var url = resolve(page.href);
+      url.hash = "";
+      var it = makeItem(page.title, url, level, null);
+      if (isHere(url)) {
+        it.a.setAttribute("aria-current", "page");
+        it.li.classList.add("is-current");
+      }
+      return it;
+    }
+    function screensBranch(node) {
+      var groups = (node.groups || []).filter(function (g) { return g.screens && g.screens.length; });
+      if (!groups.length) return null;                 // гілка без екранів не показується
+      var here = false;
+      var gItems = groups.map(function (g) {
+        var kids = g.screens.map(function (p) { return screenItem(p, 3).li; });
+        var it = makeItem(g.group, resolve(g.screens[0].href), 2, kids);
+        it.li.classList.add("rn-group");
+        if (kids.some(function (k) { return k.classList.contains("is-current"); })) { setOpen(it.li, true); here = true; }
+        return it.li;
+      });
+      var br = makeItem(node.branch, resolve(groups[0].screens[0].href), 1, gItems);
+      br.li.classList.add("rn-screens");
+      if (here) setOpen(br.li, true);
+      return br.li;
+    }
+
     tree.forEach(function (node) {
-      if (node.branch) {
+      if (node.screens) {
+        var sb = screensBranch(node);
+        if (sb) top.appendChild(sb);
+      } else if (node.branch) {
         if (!node.pages || !node.pages.length) return; // гілка без сторінок не показується
         if (node.pages.length === 1) {
           top.appendChild(pageItem(node.pages[0], 1).li);

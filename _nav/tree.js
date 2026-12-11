@@ -9,7 +9,15 @@
  * Формат:
  *   { title: "Сторінка", href: "path/page.html" }                 — сторінка в корені меню
  *   { branch: "Гілка", pages: [ ...сторінки ] }                    — гілка зі сторінками
- *   { title: "Екран", href: "...", children: [ ...сторінки ] }     — сторінка з вкладеними (наприклад, стани)
+ *   { title: "Сторінка", href: "...", children: [ ...сторінки ] }  — сторінка з вкладеними сторінками
+ *
+ * Виняток — гілка «Екрани» (спроєктовані екрани продукту):
+ *   { branch: "Екрани", screens: true, groups: [
+ *     { group: "Група з sitemap.md", screens: [ { title: "Екран з реєстру sitemap.md", href: "wireframes/x.html" } ] }
+ *   ] }
+ * - 1-й рівень — гілка, 2-й — групи екранів (колонка «Група» реєстру sitemap.md), 3-й — екрани.
+ * - Розділи й якорі сторінок (toc.js) тут не показуються: блоки екрана, пригоди, квести, панелі — не пункти дерева.
+ * - Групу додаємо разом з її першим спроєктованим екраном; порядок груп — як у реєстрі sitemap.md.
  */
 window.NAV_TREE = [
   { title: "Старт", href: "index.html" },
@@ -26,7 +34,9 @@ window.NAV_TREE = [
   { branch: "Структура", pages: [
     { title: "IA: sitemap, flows, трасування", href: "ia.html" }
   ] },
-  { branch: "Вайрфрейми", pages: [
-    { title: "Мапа пригод", href: "wireframes/home.html" }
+  { branch: "Екрани", screens: true, groups: [
+    { group: "Пригоди", screens: [
+      { title: "Мапа пригод", href: "wireframes/home.html" }
+    ] }
   ] }
 ];

@@ -172,6 +172,20 @@
   font-weight: 600;
 }
 
+/* Гілка «Екрани»: 2 — групи екранів, 3 — екрани (без розділів сторінок) */
+.repo-nav .rn-screens .rn-group > .rn-row > a {
+  font-weight: 600;
+}
+
+.repo-nav .rn-screens .rn-l3 > .rn-row > a {
+  color: var(--rn-text);
+}
+
+.repo-nav .rn-screens a[aria-current="page"] {
+  background: var(--rn-current-bg);
+  box-shadow: inset 2px 0 0 var(--rn-focus);
+}
+
 .repo-nav .rn-menu {
   display: none;
 }

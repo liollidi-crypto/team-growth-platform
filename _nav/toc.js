@@ -565,41 +565,5 @@ window.NAV_TOC = {
     }
    ]
   }
- ],
- "wireframes/home.html": [
-  {
-   "id": "adv-dsm",
-   "title": "Design System Master"
-  },
-  {
-   "id": "adv-tp",
-   "title": "Team Player"
-  },
-  {
-   "id": "adv-a11y",
-   "title": "Доступність"
-  },
-  {
-   "id": "side-title",
-   "title": "Побічні квести"
-  },
-  {
-   "id": "tracker-title",
-   "title": "Мої квести",
-   "children": [
-    {
-     "id": "tr-need",
-     "title": "Потребують твоєї дії"
-    },
-    {
-     "id": "tr-wait",
-     "title": "Чекають перевірки"
-    }
-   ]
-  },
-  {
-   "id": "quest-title",
-   "title": ""
-  }
  ]
 };

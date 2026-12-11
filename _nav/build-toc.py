@@ -7,7 +7,7 @@
 Запускати після кожної зміни HTML-сторінки з _nav/tree.js.
 
 Що робить:
-- для кожної сторінки з tree.js збирає заголовки h2 (2-й рівень меню) і h3 (3-й рівень);
+- для кожної сторінки з tree.js, крім гілки «Екрани», збирає заголовки h2 (2-й рівень меню) і h3 (3-й рівень);
 - якір заголовка: його id; якщо заголовок — перший у <section>/<article> з id, то id контейнера;
   якщо id немає — ставить заголовку стабільний латинський id (транслітерація) прямо в HTML;
 - пише _nav/toc.js. Текст пунктів — текст заголовка без позначок статусу й дат у дужках.
@@ -35,10 +35,27 @@ def label(text):
     return re.sub(r'\s+', ' ', t).strip(' :·—')
 
 
+def cut_screens(src):
+    """Прибирає гілку «Екрани» (screens: true): її сторінки в навігаторі без розділів, зміст не потрібен."""
+    m = re.search(r'\{\s*branch:\s*"[^"]*",\s*screens:\s*true', src)
+    if not m:
+        return src
+    depth, i = 0, m.start()
+    while i < len(src):
+        if src[i] == '{':
+            depth += 1
+        elif src[i] == '}':
+            depth -= 1
+            if depth == 0:
+                return src[:m.start()] + src[i + 1:]
+        i += 1
+    return src
+
+
 def pages():
     src = open(os.path.join(ROOT, '_nav', 'tree.js'), encoding='utf-8').read()
     src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
-    return re.findall(r'href:\s*"([^"#]+\.html)"', src)
+    return re.findall(r'href:\s*"([^"#]+\.html)"', cut_screens(src))
 
 
 class Scan(HTMLParser):
