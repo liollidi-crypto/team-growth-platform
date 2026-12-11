@@ -204,7 +204,7 @@
     return '<h3 class="wf-small">Критерії приймання</h3><ul class="wf-small">' +
       q.criteria.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
   }
-  function routeLink() { return '<a class="wf-action" href="trophy.html">До маршруту</a>'; }
+  function routeLink() { return '<a class="wf-action" href="trophy-loading.html">До маршруту</a>'; }
   function brief(id) {
     var q = quests[id], h = '<p class="wf-small">' + ICON[q.status] + ' ' + esc(q.status) + ' · +' + q.stars + ' ★</p>' +
       '<dl class="wf-small"><dt>Мета</dt><dd>' + esc(q.goal) + '</dd>' +

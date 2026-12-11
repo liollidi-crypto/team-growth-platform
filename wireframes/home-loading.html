@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — завантаження — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
-<link rel="stylesheet" href="_frame.css?v=90b629e5">
+<link rel="stylesheet" href="_frame.css?v=b5dd258d">
 </head>
 <body data-root="../">
 
@@ -28,6 +28,20 @@
   </ul>
 </nav>
 
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Розвилка 1 «Мапа завантажилась?»</p>
+  <ul>
+    <li><a href="home.html">так → Мапа пригод</a></li>
+    <li><a href="home-error.html">ні → помилка</a></li>
+  </ul>
+  <p>Розвилка 6 «Є доступні пригоди?»</p>
+  <ul>
+    <li><a href="home.html">так → Мапа пригод</a></li>
+    <li><a href="home-empty.html">ні → порожній стан</a></li>
+  </ul>
+</nav>
+
 <div class="device">
 
   <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
@@ -36,15 +50,15 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
-        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
-        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+        <li><a data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
       <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
-      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><a data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
       <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
     </ul>
   </header>
@@ -112,7 +126,7 @@
         <div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div><div class="wf-bar is-short"></div></div>
       </div>
       <footer>
-        <a href="catalog.html" data-key="action.to_journal">Усі квести в Журналі</a>
+        <a data-key="action.to_journal">Усі квести в Журналі</a>
       </footer>
     </aside>
 

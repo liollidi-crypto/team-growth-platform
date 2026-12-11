@@ -95,6 +95,10 @@
 
 /* Посилання без кольору: перехід видно підкресленням */
 .device a { color: inherit; }
+/* Посилання на екран, якого ще немає у wireframes/: без href, пунктиром (_conventions.md, розділ 4) */
+.device a:not([href]) { color: var(--wf-muted); text-decoration: underline dotted; cursor: default; }
+.device a.wf-action:not([href]),
+.device a.wf-primary:not([href]) { border-style: dashed; border-color: var(--wf-muted); background: var(--wf-bg); color: var(--wf-muted); text-decoration: none; }
 
 /* Другорядний текст: дати, лічильники, підказки */
 .device .wf-muted { color: var(--wf-muted); }
@@ -353,3 +357,9 @@
 .wf-states ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
 .wf-states a { display: inline-block; padding: 4px 10px; border: 1px solid #bbb; color: inherit; text-decoration: none; }
 .wf-states a[aria-current="page"] { border-color: #222; background: #eee; font-weight: bold; }
+
+/* Переходи за flow: розвилки, які вирішує система, з гілками «так» і «ні». Над рамкою, поза продуктом */
+.wf-flow { max-width: 1280px; margin: 8px auto -8px; display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #444; border: 1px dashed #999; padding: 6px 10px; }
+.wf-flow p { margin: 0; font-weight: bold; }
+.wf-flow ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 12px; flex-wrap: wrap; }
+.wf-flow a { color: inherit; }

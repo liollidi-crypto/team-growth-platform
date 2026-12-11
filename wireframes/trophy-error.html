@@ -7,7 +7,7 @@
   success — «—» (дії відбуваються в панелі «Квест»), тому цих сторінок немає.
   Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
   Стан: error — маршрут не завантажився (sitemap.md, реєстр; flows.md, flow M, розвилка 7 «Маршрут завантажився?», TR_ERR → мапа).
-  «Спробувати ще» — повтор (веде на базову сторінку: повтор вдався). Після другого збою — «До мапи» (home.html), прогрес цілий.
+  «Спробувати ще» — повтор: знову trophy-loading.html, звідти — маршрут чи ця помилка. Після другого збою — «До мапи» (home.html), прогрес цілий.
   Куди звернутися по допомогу — лід, поза Krona (state.error.help, канал підтримки не визначено [?]).
 -->
 <html lang="uk">
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пригода — помилка — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
-<link rel="stylesheet" href="_frame.css?v=90b629e5">
+<link rel="stylesheet" href="_frame.css?v=b5dd258d">
 </head>
 <body data-root="../">
 
@@ -30,6 +30,15 @@
   </ul>
 </nav>
 
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Повтор — «Спробувати ще»</p>
+  <ul>
+    <li><a href="trophy-loading.html">так → завантаження маршруту</a></li>
+    <li><a href="home.html">ні → до мапи</a></li>
+  </ul>
+</nav>
+
 <div class="device">
 
   <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
@@ -38,15 +47,15 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
-        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
-        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+        <li><a data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
       <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
-      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><a data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
       <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
     </ul>
   </header>
@@ -67,7 +76,7 @@
             <h3 id="err-title" data-key="state.trophy.error.title">Маршрут не завантажився</h3>
             <p data-key="state.trophy.error.text">Прогрес у пригоді збережено, нічого не загубилось. Спробуй ще раз або повернись до мапи.</p>
             <footer>
-              <form class="wf-bare" action="trophy.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+              <form class="wf-bare" action="trophy-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
               <a class="wf-action" href="home.html" data-key="nav.back_to_map">До мапи</a>
             </footer>
             <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>

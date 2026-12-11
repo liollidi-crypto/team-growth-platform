@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Квест — успіх — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
-<link rel="stylesheet" href="_frame.css?v=90b629e5">
+<link rel="stylesheet" href="_frame.css?v=b5dd258d">
 </head>
 <body data-root="../">
 
@@ -33,6 +33,14 @@
   </ul>
 </nav>
 
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Розвилки 21–24: рішення рев'ю</p>
+  <ul>
+    <li><a href="trophy.html">рішення прийде подією на маршруті → маршрут</a></li>
+  </ul>
+</nav>
+
 <div class="device">
 
   <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
@@ -41,15 +49,15 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
-        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
-        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+        <li><a data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
       <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
-      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><a data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
       <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
     </ul>
   </header>
@@ -72,7 +80,7 @@
           <li class="wf-point is-done">
             <article aria-labelledby="pt1">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span> · +1 ★</p>
-              <h3 id="pt1"><a href="task.html">Аудит дизайн-системи</a></h3>
+              <h3 id="pt1"><a>Аудит дизайн-системи</a></h3>
               <p class="wf-small">✓ Підтверджено</p>
               
             </article>
@@ -80,7 +88,7 @@
           <li class="wf-point is-done">
             <article aria-labelledby="pt2">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 2</span> · +2 ★</p>
-              <h3 id="pt2"><a href="task.html">Variables і стилі</a></h3>
+              <h3 id="pt2"><a>Variables і стилі</a></h3>
               <p class="wf-small">✓ Підтверджено</p>
               
             </article>
@@ -88,7 +96,7 @@
           <li class="wf-point is-open">
             <article aria-labelledby="pt3">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 3</span> · +2 ★</p>
-              <h3 id="pt3"><a href="task.html">Бібліотека компонентів</a></h3>
+              <h3 id="pt3"><a>Бібліотека компонентів</a></h3>
               <p class="wf-small">◷ На перевірці</p>
               <p class="wf-small wf-muted"><span data-key="label.review_days">На перевірці 4 робочі дні</span> · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
             </article>
@@ -104,7 +112,7 @@
           <li class="wf-point is-open">
             <article aria-labelledby="pt5">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 5</span> · +2 ★</p>
-              <h3 id="pt5"><a href="task.html">Демонстрація результатів і користі</a></h3>
+              <h3 id="pt5"><a>Демонстрація результатів і користі</a></h3>
               <p class="wf-small">○ Доступне</p>
               <p class="wf-event wf-small" data-key="event.path_opened">Шлях відкрито</p><p class="wf-small wf-muted" data-key="label.opened_on_submit">Відкрито після здачі попереднього етапу</p>
             </article>
@@ -161,7 +169,7 @@
             <li>Що змінилося для команди чи проєкту.</li>
           </ul>
           <footer>
-            <a class="wf-primary" href="task.html" data-key="action.start_task">Прийняти виклик</a>
+            <a class="wf-primary" data-key="action.start_task">Прийняти виклик</a>
             <a class="wf-action" href="trophy.html" data-key="action.close_panel">Закрити</a>
           </footer>
           <p class="wf-muted wf-small" data-key="label.keep_going">Наступні етапи вже відкриті: можна рухатися далі, поки чекаєш</p>

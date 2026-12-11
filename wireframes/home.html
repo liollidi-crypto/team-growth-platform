@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
-<link rel="stylesheet" href="_frame.css?v=90b629e5">
+<link rel="stylesheet" href="_frame.css?v=b5dd258d">
 </head>
 <body data-root="../">
 
@@ -36,6 +36,15 @@
   </ul>
 </nav>
 
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Розвилка 6 «Є доступні пригоди?»</p>
+  <ul>
+    <li>так — ця сторінка</li>
+    <li><a href="home-empty.html">ні → порожній стан</a></li>
+  </ul>
+</nav>
+
 <div class="device">
 
   <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
@@ -44,15 +53,15 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
-        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
-        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+        <li><a data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
       <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
-      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><a data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
       <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
     </ul>
   </header>
@@ -81,42 +90,42 @@
           <!-- Пригода «У процесі»: суцільний об'єкт, «Продовжити» -->
           <li class="wf-region" style="--x: 80px; --y: 120px;" aria-labelledby="adv-dsm">
             <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
-            <h2 id="adv-dsm"><a href="trophy.html">Design System Master</a></h2>
+            <h2 id="adv-dsm"><a href="trophy-loading.html">Design System Master</a></h2>
             <ul class="wf-dots" aria-hidden="true">
               <li class="wf-dot is-done"></li><li class="wf-dot is-done"></li><li class="wf-dot is-open"></li><li class="wf-dot is-open"></li><li class="wf-dot"></li>
             </ul>
             <p class="wf-small"><span aria-hidden="true" data-key="label.adventure_progress">2/5 підтверджено</span><span class="wf-sr" data-key="label.adventure_progress_full">2 з 5 етапів підтверджено, у процесі</span></p>
-            <a class="wf-action" href="trophy.html" data-key="action.adventure_continue" aria-describedby="adv-dsm">Продовжити ↗</a>
+            <a class="wf-action" href="trophy-loading.html" data-key="action.adventure_continue" aria-describedby="adv-dsm">Продовжити ↗</a>
           </li>
 
           <!-- Пригода «У процесі» з міткою нової події: етап 1 повернуто -->
           <li class="wf-region" style="--x: 470px; --y: 150px;" aria-labelledby="adv-tp">
             <span class="wf-event" data-key="badge.new_event">Нова подія</span>
             <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
-            <h2 id="adv-tp"><a href="trophy.html">Team Player</a></h2>
+            <h2 id="adv-tp"><a href="trophy-loading.html">Team Player</a></h2>
             <ul class="wf-dots" aria-hidden="true">
               <li class="wf-dot is-open"></li><li class="wf-dot is-open"></li><li class="wf-dot"></li>
             </ul>
             <p class="wf-small"><span aria-hidden="true" data-key="label.adventure_progress">0/3 підтверджено</span><span class="wf-sr" data-key="label.adventure_progress_full">0 з 3 етапів підтверджено, у процесі</span></p>
-            <a class="wf-action" href="trophy.html" data-key="action.adventure_continue" aria-describedby="adv-tp">Продовжити ↗</a>
+            <a class="wf-action" href="trophy-loading.html" data-key="action.adventure_continue" aria-describedby="adv-tp">Продовжити ↗</a>
           </li>
 
           <!-- Пригода «Доступний»: контурний об'єкт, «Нова пригода» -->
           <li class="wf-region" style="--x: 300px; --y: 400px;" aria-labelledby="adv-a11y">
             <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
-            <h2 id="adv-a11y"><a href="trophy.html">Доступність</a></h2>
+            <h2 id="adv-a11y"><a href="trophy-loading.html">Доступність</a></h2>
             <ul class="wf-dots" aria-hidden="true">
               <li class="wf-dot is-open"></li><li class="wf-dot"></li><li class="wf-dot"></li>
             </ul>
             <p class="wf-small"><span aria-hidden="true" data-key="label.adventure_progress">0/3 підтверджено</span><span class="wf-sr" data-key="label.adventure_progress_full">0 з 3 етапів підтверджено, доступна</span></p>
-            <a class="wf-action" href="trophy.html" data-key="action.adventure_new" aria-describedby="adv-a11y">Нова пригода ↗</a>
+            <a class="wf-action" href="trophy-loading.html" data-key="action.adventure_new" aria-describedby="adv-a11y">Нова пригода ↗</a>
           </li>
 
           <!-- Побічні квести: окремий об'єкт поза областями пригод і без стежок — не належать жодній пригоді -->
           <li class="wf-sidequests" style="--x: 700px; --y: 500px;" aria-labelledby="side-title">
             <span class="wf-event" data-key="badge.new_event">Нова подія</span>
             <div class="wf-box wf-object" aria-hidden="true">Дошка оголошень</div>
-            <h2 id="side-title"><a href="catalog.html" data-key="section.home.side_quests">Побічні квести</a></h2>
+            <h2 id="side-title"><a data-key="section.home.side_quests">Побічні квести</a></h2>
             <p class="wf-muted wf-small" data-key="label.side_quests_available">2 доступні</p>
           </li>
         </ol>
@@ -166,7 +175,7 @@
         </ol>
       </div>
       <footer>
-        <a href="catalog.html" data-key="action.to_journal">Усі квести в Журналі</a>
+        <a data-key="action.to_journal">Усі квести в Журналі</a>
       </footer>
     </aside>
     <button type="button" class="wf-tracker-expand" id="tracker-expand" aria-controls="tracker" aria-expanded="false" data-key="action.tracker_expand" hidden>Мої квести · 2</button>
@@ -184,7 +193,7 @@
   </main>
 </div>
 
-<script src="_hub.js?v=2e76d2ae"></script>
+<script src="_hub.js?v=5576dade"></script>
 <script src="../_nav/tree.js?v=72873a02"></script>
 <script src="../_nav/nav.js?v=72873a02"></script>
 </body>

@@ -3,7 +3,7 @@
   Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html). Сторінка стану; базова — home.html.
   Стан: error — мапа не завантажилась (sitemap.md, реєстр; flows.md, flow M, H_ERR → «Повтор вдався?»).
   Що сталося, що прогрес цілий, «Спробувати ще» і куди звернутися по допомогу: до ліда, поза Krona
-  (канал підтримки в брифі не визначено [?], microcopy.md, state.error.help). «Спробувати ще» веде на базову сторінку — повтор вдався.
+  (канал підтримки в брифі не визначено [?], microcopy.md, state.error.help). «Спробувати ще» — повтор: знову home-loading.html, звідти — мапа чи ця помилка.
   Інші варіанти цього стану (показуємо головний, решту — тут, _conventions.md, розділ 7):
   — повтор не вдався: «Krona зараз недоступна. Показуємо мапу такою, якою вона була {коли}. Нічого не загубилось.»
     (state.home.stale) — мапа з останнім відомим станом, без дій здачі; вихід без втрат — повернутися пізніше (flows.md, X_H);
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — помилка — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
-<link rel="stylesheet" href="_frame.css?v=90b629e5">
+<link rel="stylesheet" href="_frame.css?v=b5dd258d">
 </head>
 <body data-root="../">
 
@@ -31,6 +31,15 @@
   </ul>
 </nav>
 
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Розвилка 2 «Повтор вдався?» — «Спробувати ще»</p>
+  <ul>
+    <li><a href="home-loading.html">так → завантаження мапи</a></li>
+    <li>ні — Krona недоступна, показано останній відомий стан; вихід — повернутися пізніше (варіант у коментарі)</li>
+  </ul>
+</nav>
+
 <div class="device">
 
   <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
@@ -39,15 +48,15 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
-        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
-        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+        <li><a data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
       <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
-      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><a data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
       <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
     </ul>
   </header>
@@ -74,7 +83,7 @@
         <h2 id="error-title" data-key="state.home.error.title">Мапа не завантажилась</h2>
         <p data-key="state.home.error.text">Твій прогрес і здані квести збережено, нічого не загубилось. Спробуй ще раз за хвилину.</p>
         <footer>
-          <form class="wf-bare" action="home.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+          <form class="wf-bare" action="home-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
         </footer>
         <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
       </article>
@@ -100,7 +109,7 @@
         <p class="wf-small" data-key="state.tracker.error">Квести не завантажились. Вони з'являться разом із мапою.</p>
       </div>
       <footer>
-        <a href="catalog.html" data-key="action.to_journal">Усі квести в Журналі</a>
+        <a data-key="action.to_journal">Усі квести в Журналі</a>
       </footer>
     </aside>
 
