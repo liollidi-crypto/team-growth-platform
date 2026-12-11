@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Екран: Пригода (sitemap.md, реєстр: група «Пригоди», файл trophy.html).
+  Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися; R5 — Дійти до того, що для мене цінне; E1 — Відчути, що зусилля недаремні.
+  Модель — Adventure Hub: маршрут пригоди, точки-етапи, артефакт наприкінці (game-experience-concept.md, розділ 6).
+  Набір сторінок як у зразка home.html: базова, -loading, -error. Empty — «—» у реєстрі (для учасника етапів 3–5 ✅),
+  success — «—» (дії відбуваються в панелі «Квест»), тому цих сторінок немає.
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Стан: loading — маршрут пригоди (sitemap.md, реєстр; flows.md, flow M, TR_LOAD).
+  Продукт чекає на маршрут: точки, їхні стани й колег у пригоді. Назва пригоди вже відома — людина прийшла з її об'єкта на мапі.
+  Вихід «До мапи» працює й під час завантаження.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пригода — завантаження — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
+<link rel="stylesheet" href="_frame.css?v=90b629e5">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Пригода»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="trophy.html">Базова сторінка</a></li>
+    <li><a href="trophy-loading.html" aria-current="page">Завантаження</a></li>
+    <li><a href="trophy-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Пригода · завантаження</p>
+        <p><a href="home.html" data-key="nav.back_to_map">← До мапи</a></p>
+        <h1 id="adv-title"><span class="wf-muted">Пригода</span> Design System Master</h1>
+        <div class="wf-bar"></div>
+      </header>
+
+      <div class="wf-cols">
+        <section class="wf-route" aria-labelledby="route-title" aria-busy="true">
+          <p class="wf-zone">Зона 2 · Маршрут · завантаження</p>
+          <h2 id="route-title" data-key="section.trophy.route">Маршрут</h2>
+          <p class="wf-muted wf-small" role="status" data-key="state.trophy.loading">Завантажуємо маршрут пригоди</p>
+          <ol>
+          <li class="wf-point is-fog" aria-hidden="true">
+            <article><div class="wf-bar is-short"></div><div class="wf-bar"></div></article>
+          </li>
+          <li class="wf-point is-fog" aria-hidden="true">
+            <article><div class="wf-bar is-short"></div><div class="wf-bar"></div></article>
+          </li>
+          <li class="wf-point is-fog" aria-hidden="true">
+            <article><div class="wf-bar is-short"></div><div class="wf-bar"></div></article>
+          </li>
+          <li class="wf-point is-fog" aria-hidden="true">
+            <article><div class="wf-bar is-short"></div><div class="wf-bar"></div></article>
+          </li>
+          </ol>
+        </section>
+        <aside class="wf-stack" aria-labelledby="col-title">
+          <section aria-labelledby="col-title" aria-busy="true">
+            <p class="wf-zone">Зона 3 · Колеги в пригоді · завантаження</p>
+            <h2 id="col-title" data-key="section.trophy.colleagues">Колеги в пригоді</h2>
+            <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar"></div><div class="wf-bar is-short"></div></div>
+          </section>
+        </aside>
+      </div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=72873a02"></script>
+<script src="../_nav/nav.js?v=72873a02"></script>
+</body>
+</html>

@@ -93,6 +93,9 @@
 }
 .device .wf-bar { background: var(--wf-fill); height: 12px; }
 
+/* Посилання без кольору: перехід видно підкресленням */
+.device a { color: inherit; }
+
 /* Другорядний текст: дати, лічильники, підказки */
 .device .wf-muted { color: var(--wf-muted); }
 
@@ -295,6 +298,37 @@
 .device .wf-quest textarea { width: 100%; }
 .device .wf-quest .wf-error { font-size: 13px; }
 .device .wf-quest form { padding: 0; border: 0; }
+
+/* ---------- Пригода: маршрут (trophy.html; під панеллю «Квест» на task.html) ---------- */
+
+.device .app-main.wf-adventure { position: relative; min-height: 760px; }
+.device .wf-adv-head { border: 0; padding: 0; gap: 6px; }
+.device .wf-adv-head h1 .wf-muted { font-size: 16px; font-weight: normal; display: block; }
+
+/* Маршрут: точки-етапи одна за одною, пунктирна стежка між ними, артефакт наприкінці */
+.device .wf-route > ol { list-style: none; padding: 0 0 0 28px; display: grid; gap: 12px; border-left: 0; position: relative; }
+.device .wf-route > ol::before { content: ""; position: absolute; left: 9px; top: 12px; bottom: 12px; border-left: 2px dashed var(--wf-line); }
+.device .wf-point { position: relative; }
+.device .wf-point::before { content: ""; position: absolute; left: -27px; top: 16px; width: 16px; height: 16px; border: 1px solid var(--wf-ink); border-radius: 50%; background: var(--wf-bg); }
+.device .wf-point.is-done::before { background: var(--wf-ink); }
+.device .wf-point.is-open::before { background: var(--wf-line); }
+.device .wf-point.is-fog::before { border-style: dashed; border-color: var(--wf-muted); }
+.device .wf-point.is-fog > article { border-style: dashed; color: var(--wf-muted); }
+.device .wf-point[aria-current] > article { border: 2px solid var(--wf-ink); }
+.device .wf-point > article { gap: 4px; padding: 10px 14px; }
+.device .wf-point h3 a { color: inherit; }
+.device .wf-point.is-artifact::before { border-radius: 0; width: 18px; height: 18px; left: -28px; }
+
+/* Панель «Квест» на task.html ширша: критерії й поля здачі поруч */
+.device .wf-quest.is-page { width: 480px; }
+.device .wf-quest > header > * { grid-column: 1; }
+.device .wf-quest > header > a.wf-action { grid-column: 2; grid-row: 1 / span 3; align-self: start; padding: 4px 10px; }
+.device .wf-quest h1 { font-size: 22px; }
+.device .wf-quest h1 .wf-muted { display: block; font-weight: normal; }
+.device .wf-point .wf-event { justify-self: start; }
+.device .wf-quest fieldset { border: 1px solid var(--wf-line); padding: 12px; margin: 0; display: grid; gap: 10px; }
+.device .wf-quest legend { padding: 0 4px; }
+.device .wf-quest details { border-top: 1px solid var(--wf-line); padding-top: 8px; }
 
 /* ---------- Стани екрана (сторінки <ім'я>-loading, -empty, -error) ---------- */
 

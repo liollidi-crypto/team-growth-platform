@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  Екран: Пригода (sitemap.md, реєстр: група «Пригоди», файл trophy.html).
+  Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися; R5 — Дійти до того, що для мене цінне; E1 — Відчути, що зусилля недаремні.
+  Модель — Adventure Hub: маршрут пригоди, точки-етапи, артефакт наприкінці (game-experience-concept.md, розділ 6).
+  Набір сторінок як у зразка home.html: базова, -loading, -error. Empty — «—» у реєстрі (для учасника етапів 3–5 ✅),
+  success — «—» (дії відбуваються в панелі «Квест»), тому цих сторінок немає.
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Базова сторінка: робочий вигляд — Design System Master у процесі, 2 з 5 підтверджено.
+  Етап 4 відкрився на здачі етапу 3, хоча той ще на перевірці ✅: кілька незакритих точок одночасно — норма.
+  Етап 5 — у тумані. Кожна точка відкриває панель «Квест» (task.html). Ігрові події маршруту («Шлях відкрито», «Зараховано»,
+  «Майже», «Артефакт здобуто») — стани цього екрана, не сторінки: «Шлях відкрито» показано на task-success.html.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пригода — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
+<link rel="stylesheet" href="_frame.css?v=90b629e5">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Пригода»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="trophy.html" aria-current="page">Базова сторінка</a></li>
+    <li><a href="trophy-loading.html">Завантаження</a></li>
+    <li><a href="trophy-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Пригода · job M, R1, R5, E1</p>
+        <p><a href="home.html" data-key="nav.back_to_map">← До мапи</a></p>
+        <h1 id="adv-title"><span class="wf-muted">Пригода</span> Design System Master</h1>
+        <p class="wf-small"><span data-key="label.category">Категорія</span>: hard skills · <span data-key="label.adventure_progress_full">2 з 5 етапів підтверджено</span> · у процесі</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: дизайн-система, якою команда справді користується в реальних проєктах.</p>
+      </header>
+
+      <div class="wf-cols">
+        <section class="wf-route" aria-labelledby="route-title">
+          <p class="wf-zone">Зона 2 · Маршрут · точка відкриває панель «Квест»</p>
+          <h2 id="route-title" data-key="section.trophy.route">Маршрут</h2>
+          <ol>
+          <li class="wf-point is-done">
+            <article aria-labelledby="pt1">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span> · +1 ★</p>
+              <h3 id="pt1"><a href="task.html">Аудит дизайн-системи</a></h3>
+              <p class="wf-small">✓ Підтверджено</p>
+              
+            </article>
+          </li>
+          <li class="wf-point is-done">
+            <article aria-labelledby="pt2">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 2</span> · +2 ★</p>
+              <h3 id="pt2"><a href="task.html">Variables і стилі</a></h3>
+              <p class="wf-small">✓ Підтверджено</p>
+              
+            </article>
+          </li>
+          <li class="wf-point is-open">
+            <article aria-labelledby="pt3">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 3</span> · +2 ★</p>
+              <h3 id="pt3"><a href="task.html">Бібліотека компонентів</a></h3>
+              <p class="wf-small">◷ На перевірці</p>
+              <p class="wf-small wf-muted"><span data-key="label.review_days">На перевірці 4 робочі дні</span> · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
+            </article>
+          </li>
+          <li class="wf-point is-open">
+            <article aria-labelledby="pt4">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 4</span> · +3 ★</p>
+              <h3 id="pt4"><a href="task.html">Впровадження в реальний проєкт</a></h3>
+              <p class="wf-small">◉ У процесі</p>
+              <p class="wf-small wf-muted" data-key="label.real_project">Реальний проєкт</p>
+            </article>
+          </li>
+          <li class="wf-point is-fog">
+            <article aria-labelledby="pt5">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 5</span> · +2 ★</p>
+              <h3 id="pt5"><a href="task.html">Демонстрація результатів і користі</a></h3>
+              <p class="wf-small">◌ Заблоковано</p>
+              <p class="wf-small" data-key="label.locked">Відкриється, коли здаси попередній</p>
+            </article>
+          </li>
+          <li class="wf-point is-artifact is-fog">
+            <article aria-labelledby="pt-art">
+              <h3 id="pt-art" data-key="label.artifact">Артефакт</h3>
+              <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
+              <p class="wf-small" data-key="label.artifact_reward">10 + 2 ★ за пригоду</p>
+              <p class="wf-small" data-key="label.artifact_locked">З'явиться, коли підтвердять усі етапи</p>
+            </article>
+          </li>
+          </ol>
+        </section>
+        <aside class="wf-stack" aria-labelledby="col-title">
+          <section aria-labelledby="col-title">
+            <p class="wf-zone">Зона 3 · Колеги в пригоді · E1</p>
+            <h2 id="col-title" data-key="section.trophy.colleagues">Колеги в пригоді</h2>
+            <ul class="wf-small">
+              <li>Ігор Бондар — 1 з 5 етапів підтверджено</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=72873a02"></script>
+<script src="../_nav/nav.js?v=72873a02"></script>
+</body>
+</html>

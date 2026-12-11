@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Екран: Квест — панель (sitemap.md, реєстр: група «Пригоди», файл task.html).
+  Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися; R2 — Зробити свою роботу зрозумілою іншому; R3 — Довести роботу до сильнішого результату.
+  Панель поверх маршруту пригоди (trophy.html): маршрут під нею — контекст, він не змінюється. Активна вкладка — «Пригоди».
+  Набір сторінок як у зразка: базова, -loading, -error і -success (екран дії: людина вносить посилання й надсилає).
+  Empty — «—» у реєстрі: панель відкривається лише з конкретної точки, критерії має кожне завдання ✅.
+  Дані — демо-набір _conventions.md, розділ 5: етап 4 «Впровадження в реальний проєкт», 3 ★. Написи — ключі microcopy.md.
+  Стан: error — збій надсилання (sitemap.md, реєстр; flows.md, flow M, розвилка 17 «Здачу надіслано?», SEND_ERR).
+  Причина й «Спробувати ще» (повтор → task-success.html). Введене не губиться. Після другого збою — «Закрити»:
+  посилання збережено як чернетку [?] (X_DRAFT), вихід без втрат. Допомога — лід, поза Krona [?].
+  Інші варіанти цього стану (показуємо головний, решту — тут, _conventions.md, розділ 7):
+  — хибне або порожнє посилання (розвилка 16, LINK_ERR): помилка введення біля поля, «Додай посилання на результат,
+    що починається з https://» (label.link_error), без «Спробувати ще»; інтерактивно — home.html, «Здати квест»;
+  — брифінг не завантажився (розвилка 12, Q_ERR): «Спробувати ще», після другого збою панель закривається в маршрут;
+  — відмову не збережено: квест лишився як був, «Спробувати ще».
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квест — помилка — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
+<link rel="stylesheet" href="_frame.css?v=90b629e5">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Квест»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="task.html">Базова сторінка</a></li>
+    <li><a href="task-loading.html">Завантаження</a></li>
+    <li><a href="task-error.html" aria-current="page">Помилка</a></li>
+    <li><a href="task-success.html">Успіх</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Пригода · під панеллю</p>
+        <p><a href="home.html" data-key="nav.back_to_map">← До мапи</a></p>
+        <h2 id="adv-title"><span class="wf-muted">Пригода</span> Design System Master</h2>
+        <p class="wf-small"><span data-key="label.category">Категорія</span>: hard skills · <span data-key="label.adventure_progress_full">2 з 5 етапів підтверджено</span> · у процесі</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: дизайн-система, якою команда справді користується в реальних проєктах.</p>
+      </header>
+
+      <div class="wf-cols">
+        <section class="wf-route" aria-labelledby="route-title">
+          <p class="wf-zone">Зона 2 · Маршрут · під панеллю</p>
+          <h3 id="route-title" data-key="section.trophy.route">Маршрут</h3>
+          <ol>
+          <li class="wf-point is-done">
+            <article aria-labelledby="pt1">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span> · +1 ★</p>
+              <h3 id="pt1"><a href="task.html">Аудит дизайн-системи</a></h3>
+              <p class="wf-small">✓ Підтверджено</p>
+              
+            </article>
+          </li>
+          <li class="wf-point is-done">
+            <article aria-labelledby="pt2">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 2</span> · +2 ★</p>
+              <h3 id="pt2"><a href="task.html">Variables і стилі</a></h3>
+              <p class="wf-small">✓ Підтверджено</p>
+              
+            </article>
+          </li>
+          <li class="wf-point is-open">
+            <article aria-labelledby="pt3">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 3</span> · +2 ★</p>
+              <h3 id="pt3"><a href="task.html">Бібліотека компонентів</a></h3>
+              <p class="wf-small">◷ На перевірці</p>
+              <p class="wf-small wf-muted"><span data-key="label.review_days">На перевірці 4 робочі дні</span> · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
+            </article>
+          </li>
+          <li class="wf-point is-open" aria-current="step">
+            <article aria-labelledby="pt4">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 4</span> · +3 ★</p>
+              <h3 id="pt4"><a href="task.html">Впровадження в реальний проєкт</a></h3>
+              <p class="wf-small">◉ У процесі</p>
+              <p class="wf-small wf-muted" data-key="label.real_project">Реальний проєкт</p>
+            </article>
+          </li>
+          <li class="wf-point is-fog">
+            <article aria-labelledby="pt5">
+              <p class="wf-small wf-muted"><span data-key="label.stage">Етап 5</span> · +2 ★</p>
+              <h3 id="pt5"><a href="task.html">Демонстрація результатів і користі</a></h3>
+              <p class="wf-small">◌ Заблоковано</p>
+              <p class="wf-small" data-key="label.locked">Відкриється, коли здаси попередній</p>
+            </article>
+          </li>
+          <li class="wf-point is-artifact is-fog">
+            <article aria-labelledby="pt-art">
+              <h3 id="pt-art" data-key="label.artifact">Артефакт</h3>
+              <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
+              <p class="wf-small" data-key="label.artifact_reward">10 + 2 ★ за пригоду</p>
+              <p class="wf-small" data-key="label.artifact_locked">З'явиться, коли підтвердять усі етапи</p>
+            </article>
+          </li>
+          </ol>
+        </section>
+        <aside class="wf-stack" aria-labelledby="col-title">
+          <section aria-labelledby="col-title">
+            <p class="wf-zone">Зона 3 · Колеги в пригоді · E1</p>
+            <h2 id="col-title" data-key="section.trophy.colleagues">Колеги в пригоді</h2>
+            <ul class="wf-small">
+              <li>Ігор Бондар — 1 з 5 етапів підтверджено</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Панель «Квест» поверх маршруту: закривається туди, звідки відкрили -->
+      <section class="wf-quest is-page" id="quest" aria-labelledby="quest-title">
+        <header>
+          <p class="wf-zone">Зона 4 · Панель «Квест» · job M, R2, R3</p>
+          <p class="wf-owner wf-muted wf-small">Design System Master · <span data-key="label.stage">Етап 4</span></p>
+          <h1 id="quest-title"><span class="wf-muted wf-small">Квест</span> Впровадження в реальний проєкт</h1>
+          <a class="wf-action" href="trophy.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-small">◉ У процесі · +3 ★ · <span data-key="label.real_project">Реальний проєкт</span>: Кабінет клієнта</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: застосувати бібліотеку компонентів у реальному проєкті команди.</p>
+        <!-- Стан «Здача»: критерії поруч із полем — людина звіряє з ними посилання й коментар (flows.md, розвилка 16) -->
+        <form action="task-success.html" method="get" aria-labelledby="submit-title">
+          <h2 id="submit-title" data-key="section.quest.submit">Здача</h2>
+          <section role="alert" aria-labelledby="send-err">
+            <h3 id="send-err" data-key="state.quest.send_error.title">Здачу не надіслано</h3>
+            <p class="wf-small" data-key="state.quest.send_error.text">Зв'язок обірвався. Посилання й коментар на місці — спробуй ще раз. Якщо знову не вийде, закрий панель: посилання збережемо як чернетку.</p>
+            <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+          </section>
+          <h3 data-key="label.criteria">Критерії приймання</h3>
+          <ul class="wf-small">
+            <li>Компоненти з бібліотеки використано щонайменше на 3 екранах реального проєкту.</li>
+            <li>Посилання на файл Figma з цими екранами відкривається без твого доступу.</li>
+            <li>Коротко: що змінилося для команди чи проєкту.</li>
+          </ul>
+          <p class="wf-small"><span data-key="label.reviewer">Перевіряє</span>: Андрій Мельник, дизайн-лід · <span data-key="label.no_auto">Кожну здачу дивиться рев'юер, автоматичного зарахування немає</span></p>
+          <fieldset>
+            <legend class="wf-sr">Здача</legend>
+            <label><span data-key="label.result_link">Посилання на результат</span>
+              <input type="url" name="link" placeholder="https://" required aria-describedby="f-hint" value="https://www.figma.com/file/client-cabinet-ds"></label>
+            <p class="wf-muted wf-small" id="f-hint" data-key="label.link_hint">Перевір, що посилання відкривається без твого доступу</p>
+            <label><span data-key="label.submit_comment">Коментар для рев'юера (необов'язково)</span>
+              <textarea name="comment" rows="3">Бібліотека на 4 екранах кабінету клієнта: картки, таблиці, фільтри. Розробка забрала компоненти без перемальовування.</textarea></label>
+          </fieldset>
+          <footer>
+            <button type="submit" data-key="action.retry">Спробувати ще</button>
+            <a class="wf-action" href="trophy.html" data-key="action.decline_task">Відмовитися</a>
+          </footer>
+        </form>
+
+      </section>
+
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=72873a02"></script>
+<script src="../_nav/nav.js?v=72873a02"></script>
+</body>
+</html>

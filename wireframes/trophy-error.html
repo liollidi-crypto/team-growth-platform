@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  Екран: Пригода (sitemap.md, реєстр: група «Пригоди», файл trophy.html).
+  Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися; R5 — Дійти до того, що для мене цінне; E1 — Відчути, що зусилля недаремні.
+  Модель — Adventure Hub: маршрут пригоди, точки-етапи, артефакт наприкінці (game-experience-concept.md, розділ 6).
+  Набір сторінок як у зразка home.html: базова, -loading, -error. Empty — «—» у реєстрі (для учасника етапів 3–5 ✅),
+  success — «—» (дії відбуваються в панелі «Квест»), тому цих сторінок немає.
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Стан: error — маршрут не завантажився (sitemap.md, реєстр; flows.md, flow M, розвилка 7 «Маршрут завантажився?», TR_ERR → мапа).
+  «Спробувати ще» — повтор (веде на базову сторінку: повтор вдався). Після другого збою — «До мапи» (home.html), прогрес цілий.
+  Куди звернутися по допомогу — лід, поза Krona (state.error.help, канал підтримки не визначено [?]).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пригода — помилка — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=72873a02">
+<link rel="stylesheet" href="_frame.css?v=90b629e5">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Пригода»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="trophy.html">Базова сторінка</a></li>
+    <li><a href="trophy-loading.html">Завантаження</a></li>
+    <li><a href="trophy-error.html" aria-current="page">Помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Пригода · помилка</p>
+        <p><a href="home.html" data-key="nav.back_to_map">← До мапи</a></p>
+        <h1 id="adv-title"><span class="wf-muted">Пригода</span> Design System Master</h1>
+      </header>
+
+      <div class="wf-cols">
+        <section class="wf-route" aria-labelledby="route-title">
+          <p class="wf-zone">Зона 2 · Маршрут · помилка: маршрут не завантажився</p>
+          <h2 id="route-title" data-key="section.trophy.route">Маршрут</h2>
+          <article role="alert" aria-labelledby="err-title">
+            <h3 id="err-title" data-key="state.trophy.error.title">Маршрут не завантажився</h3>
+            <p data-key="state.trophy.error.text">Прогрес у пригоді збережено, нічого не загубилось. Спробуй ще раз або повернись до мапи.</p>
+            <footer>
+              <form class="wf-bare" action="trophy.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+              <a class="wf-action" href="home.html" data-key="nav.back_to_map">До мапи</a>
+            </footer>
+            <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+          </article>
+        </section>
+        <aside class="wf-stack" aria-labelledby="col-title">
+          <section aria-labelledby="col-title">
+            <p class="wf-zone">Зона 3 · Колеги в пригоді</p>
+            <h2 id="col-title" data-key="section.trophy.colleagues">Колеги в пригоді</h2>
+            <p class="wf-muted wf-small">—</p>
+          </section>
+        </aside>
+      </div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=72873a02"></script>
+<script src="../_nav/nav.js?v=72873a02"></script>
+</body>
+</html>

@@ -42,6 +42,15 @@ window.NAV_TREE = [
         { title: "Завантаження", href: "wireframes/home-loading.html" },
         { title: "Порожньо", href: "wireframes/home-empty.html" },
         { title: "Помилка", href: "wireframes/home-error.html" }
+      ] },
+      { title: "Пригода", href: "wireframes/trophy.html", states: [
+        { title: "Завантаження", href: "wireframes/trophy-loading.html" },
+        { title: "Помилка", href: "wireframes/trophy-error.html" }
+      ] },
+      { title: "Квест", href: "wireframes/task.html", states: [
+        { title: "Завантаження", href: "wireframes/task-loading.html" },
+        { title: "Помилка", href: "wireframes/task-error.html" },
+        { title: "Успіх", href: "wireframes/task-success.html" }
       ] }
     ] }
   ] }

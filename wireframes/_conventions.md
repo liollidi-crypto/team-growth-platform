@@ -119,7 +119,11 @@
 - `<ім'я>` — ім'я файлу з колонки «Файл» реєстру sitemap.md без `.html`: `home`, `trophy`, `task`, `catalog` … Нових імен не вигадуємо.
 - Приклад: `wireframes/task.html`, `wireframes/task-loading.html`, `wireframes/task-error.html`, `wireframes/task-success.html`.
 - Службові файли теки починаються з `_`: `_conventions.md`, `_frame.css`, `_hub.js`.
-- Зроблено (2026-12-11): `home.html` і його стани `home-loading.html`, `home-empty.html`, `home-error.html`; `home-success.html` немає — у реєстрі «—», не екран дії.
+- Зроблено (2026-12-11) — екрани головного flow M із заповненими станами:
+  - `home.html` + `-loading`, `-empty`, `-error` (success — «—», не екран дії);
+  - `trophy.html` + `-loading`, `-error` (empty і success — «—»);
+  - `task.html` (базова — стан «Здача», форма) + `-loading`, `-error`, `-success` (empty — «—»).
+- Посилання на ще не намальовані екрани реєстру (`catalog.html`, `profile.html`, `rewards.html`, `feed.html`) ведуть туди, куди скаже sitemap.md, і запрацюють разом з цими екранами.
 
 ## 7. Стани
 
