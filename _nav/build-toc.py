@@ -11,8 +11,9 @@
 - якір заголовка: його id; якщо заголовок — перший у <section>/<article> з id, то id контейнера;
   якщо id немає — ставить заголовку стабільний латинський id (транслітерація) прямо в HTML;
 - пише _nav/toc.js. Текст пунктів — текст заголовка без позначок статусу й дат у дужках;
-- ставить версію ?v=<хеш файлів _nav> у підключення навігатора на всіх сторінках дерева,
-  щоб після зміни навігатора браузер не показував стару копію з кешу (Pages кешує файли на 10 хв).
+- ставить версію ?v=… у підключення CSS/JS на всіх сторінках дерева й пише _nav/version.txt:
+  відкриті сторінки самі перезавантажуються після оновлення сайту (Pages кешує файли на 10 хв).
+  Запускати перед кожним комітом, що змінює сторінки чи їхні файли.
 """
 import hashlib, json, os, re, sys
 from html.parser import HTMLParser
@@ -139,18 +140,45 @@ def all_pages():
     return re.findall(r'href:\s*"([^"#]+\.html)"', src)
 
 
+ASSET = re.compile(r'((?:src|href)=")([^"?#:]+\.(?:css|js))(?:\?v=[0-9a-z]+)?"')
+
+
 def stamp():
+    """Версії в підключеннях CSS/JS і версія сайту для автооновлення відкритих сторінок.
+
+    - Файли навігатора (_nav/) отримують спільну версію: nav.js підвантажує toc.js з тією самою.
+    - Решта локальних CSS/JS — версію за власним вмістом.
+    - _nav/version.txt — хеш усіх сторінок дерева й їхніх файлів. nav.js раз на 20 с звіряє його
+      й перезавантажує сторінку, коли сайт оновився (Pages не дає вимкнути кеш заголовками).
+    """
+    def sha(path):
+        return hashlib.sha1(open(path, 'rb').read()).hexdigest()[:8]
     h = hashlib.sha1()
     for f in ('nav.css', 'tree.js', 'nav.js', 'toc.js'):
         h.update(open(os.path.join(ROOT, '_nav', f), 'rb').read())
-    ver = h.hexdigest()[:8]
+    nav_ver = h.hexdigest()[:8]
+    site = hashlib.sha1(nav_ver.encode())
     for rel in all_pages():
         path = os.path.join(ROOT, rel)
         text = open(path, encoding='utf-8').read()
-        new = re.sub(r'(_nav/(?:nav\.css|tree\.js|nav\.js))(?:\?v=[0-9a-z]+)?"', r'\1?v=' + ver + '"', text)
+
+        def rep(m):
+            asset = os.path.normpath(os.path.join(os.path.dirname(path), m.group(2)))
+            if not os.path.isfile(asset):
+                return m.group(0)
+            if os.path.relpath(asset, ROOT).startswith('_nav' + os.sep):
+                ver = nav_ver
+            else:
+                ver = sha(asset)
+            return '%s%s?v=%s"' % (m.group(1), m.group(2), ver)
+        new = ASSET.sub(rep, text)
         if new != text:
             open(path, 'w', encoding='utf-8').write(new)
-    print('версія навігатора: ' + ver)
+        site.update(rel.encode())
+        site.update(new.encode('utf-8'))
+    ver = site.hexdigest()[:12]
+    open(os.path.join(ROOT, '_nav', 'version.txt'), 'w', encoding='utf-8').write(ver + '\n')
+    print('версія навігатора: %s · версія сайту: %s' % (nav_ver, ver))
 
 
 def main():

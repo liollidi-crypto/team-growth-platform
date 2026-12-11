@@ -305,7 +305,45 @@
     if (cur && !links[hashId]) revealInNav(cur);
   }
 
+  // ---- Автооновлення ----
+  // GitHub Pages кешує файли на 10 хвилин, і заголовками це не вимкнути. Тому сторінка раз на 20 с
+  // звіряє _nav/version.txt (його пише build-toc.py) повз кеш і перезавантажується, коли сайт оновився.
+  // Підключення CSS/JS мають версію за вмістом, тож після перезавантаження всі файли свіжі.
+  // Не перезавантажує, поки людина вводить текст: чекає, доки фокус покине поле.
+  function autoUpdate() {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;   // локальний file:// — без перевірки
+    var root = document.body.getAttribute("data-root") || "./";
+    if (root !== "" && !root.endsWith("/")) root += "/";
+    var url = new URL(root + "_nav/version.txt", location.href).href;
+    var known = null, pending = false;
+    function typing() {
+      var el = document.activeElement;
+      return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    }
+    function reload() {
+      if (typing()) { pending = true; return; }
+      location.reload();
+    }
+    function check() {
+      if (document.hidden) return;
+      fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (v) {
+          v = v && v.trim();
+          if (!v) return;
+          if (known === null) known = v;
+          else if (v !== known) reload();
+        })
+        .catch(function () {});
+    }
+    check();
+    setInterval(check, 20000);
+    document.addEventListener("visibilitychange", check);
+    document.addEventListener("focusout", function () { if (pending) setTimeout(reload, 0); });
+  }
+
   function boot() {
+    autoUpdate();
     if (window.NAV_TOC) return init();
     var root = document.body.getAttribute("data-root") || "./";
     if (root !== "" && !root.endsWith("/")) root += "/";
