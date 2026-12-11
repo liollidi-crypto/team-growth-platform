@@ -10,9 +10,11 @@
 - для кожної сторінки з tree.js, крім гілки «Екрани», збирає заголовки h2 (2-й рівень меню) і h3 (3-й рівень);
 - якір заголовка: його id; якщо заголовок — перший у <section>/<article> з id, то id контейнера;
   якщо id немає — ставить заголовку стабільний латинський id (транслітерація) прямо в HTML;
-- пише _nav/toc.js. Текст пунктів — текст заголовка без позначок статусу й дат у дужках.
+- пише _nav/toc.js. Текст пунктів — текст заголовка без позначок статусу й дат у дужках;
+- ставить версію ?v=<хеш файлів _nav> у підключення навігатора на всіх сторінках дерева,
+  щоб після зміни навігатора браузер не показував стару копію з кешу (Pages кешує файли на 10 хв).
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,6 +133,26 @@ def process(rel):
     return toc, len(inserts)
 
 
+def all_pages():
+    src = open(os.path.join(ROOT, '_nav', 'tree.js'), encoding='utf-8').read()
+    src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
+    return re.findall(r'href:\s*"([^"#]+\.html)"', src)
+
+
+def stamp():
+    h = hashlib.sha1()
+    for f in ('nav.css', 'tree.js', 'nav.js', 'toc.js'):
+        h.update(open(os.path.join(ROOT, '_nav', f), 'rb').read())
+    ver = h.hexdigest()[:8]
+    for rel in all_pages():
+        path = os.path.join(ROOT, rel)
+        text = open(path, encoding='utf-8').read()
+        new = re.sub(r'(_nav/(?:nav\.css|tree\.js|nav\.js))(?:\?v=[0-9a-z]+)?"', r'\1?v=' + ver + '"', text)
+        if new != text:
+            open(path, 'w', encoding='utf-8').write(new)
+    print('версія навігатора: ' + ver)
+
+
 def main():
     out = {}
     for rel in pages():
@@ -141,6 +163,7 @@ def main():
     js = ('/* Згенеровано _nav/build-toc.py — не редагувати вручну. Зміст сторінок для навігатора. */\n'
           'window.NAV_TOC = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
     open(os.path.join(ROOT, '_nav', 'toc.js'), 'w', encoding='utf-8').write(js)
+    stamp()
 
 
 if __name__ == '__main__':

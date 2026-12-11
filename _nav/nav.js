@@ -310,7 +310,10 @@
     var root = document.body.getAttribute("data-root") || "./";
     if (root !== "" && !root.endsWith("/")) root += "/";
     var s = document.createElement("script");
-    s.src = root + "_nav/toc.js";
+    // Та сама версія, що в адресі nav.js (ставить build-toc.py): браузер не тримає старий зміст у кеші.
+    var me = document.querySelector('script[src*="_nav/nav.js"]');
+    var ver = me && /[?&]v=([^&]+)/.exec(me.getAttribute("src"));
+    s.src = root + "_nav/toc.js" + (ver ? "?v=" + ver[1] : "");
     s.onload = init;
     s.onerror = init;      // без змісту меню лишається дворівневим: сторінки
     document.head.appendChild(s);
