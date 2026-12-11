@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html). Сторінка стану; базова — home.html.
+  Стан: loading (sitemap.md, реєстр: «завантаження мапи й Quest Tracker»; flows.md, flow M, H_LOAD).
+  Зони на місці, як на базовій сторінці; замість даних — сірі заглушки з підписом, що вантажиться.
+  Пригоди стоять там, де стоятимуть, щоб після завантаження мапа не стрибала. Керування мапою неактивне, доки світу немає.
+  Верхня панель не змінюється: вона спільна для всіх екранів.
+  Верхня панель, h1 і порядок зон — як на home.html (_conventions.md, розділ 7). Написи — ключі microcopy.md (data-key).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мапа пригод — завантаження — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=9cb0a541">
+<link rel="stylesheet" href="_frame.css?v=f960f716">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Мапа пригод»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="home.html">Базова сторінка</a></li>
+    <li><a href="home-loading.html" aria-current="page">Завантаження</a></li>
+    <li><a href="home-empty.html">Порожньо</a></li>
+    <li><a href="home-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-hub">
+
+    <!-- Шар 1: мапа. Світ вантажиться: області пригод — сірі заглушки на своїх місцях -->
+    <section class="wf-map" id="map" tabindex="0" aria-labelledby="map-title" aria-describedby="map-loading" aria-busy="true">
+
+      <!-- Над світом, не рухається з ним -->
+      <header class="wf-map-title">
+        <p class="wf-zone">Зона 1 · Мапа пригод · завантаження</p>
+        <p class="wf-muted" data-key="home.world">Світ Krona</p>
+        <h1 id="map-title" data-key="section.home.map">Мапа пригод</h1>
+      </header>
+
+      <div class="wf-world" id="world">
+        <svg class="wf-paths" viewBox="0 0 1400 1000" aria-hidden="true" focusable="false"></svg>
+        <p class="wf-sr" id="map-loading" role="status" data-key="state.home.loading">Завантажуємо мапу пригод</p>
+        <ol aria-hidden="true">
+          <li class="wf-region" style="--x: 80px; --y: 120px;">
+            <div class="wf-box wf-object"></div>
+            <div class="wf-bar"></div>
+            <ul class="wf-dots"><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li></ul>
+            <div class="wf-bar is-short"></div>
+          </li>
+          <li class="wf-region" style="--x: 470px; --y: 150px;">
+            <div class="wf-box wf-object"></div>
+            <div class="wf-bar"></div>
+            <ul class="wf-dots"><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li></ul>
+            <div class="wf-bar is-short"></div>
+          </li>
+          <li class="wf-region" style="--x: 300px; --y: 400px;">
+            <div class="wf-box wf-object"></div>
+            <div class="wf-bar"></div>
+            <ul class="wf-dots"><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li></ul>
+            <div class="wf-bar is-short"></div>
+          </li>
+          <li class="wf-sidequests" style="--x: 700px; --y: 500px;">
+            <div class="wf-box wf-object" data-key="state.home.loading">Завантажуємо мапу пригод</div>
+            <div class="wf-bar"></div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Керування мапою: над світом, не рухається з ним -->
+      <div class="wf-map-controls" role="group" aria-label="Керування мапою">
+        <button type="button" id="zoom-out" data-key="action.map_zoom_out" aria-label="Зменшити" disabled>−</button>
+        <output id="zoom-value" data-key="label.map_zoom" aria-live="polite">100 %</output>
+        <button type="button" id="zoom-in" data-key="action.map_zoom_in" aria-label="Збільшити" disabled>+</button>
+        <button type="button" id="map-reset" data-key="action.map_reset" disabled>До початку</button>
+        <p id="map-hint" data-key="label.map_hint">Перетягуй мапу в будь-якому напрямку. Клавіші: стрілки, +, −, 0</p>
+      </div>
+    </section>
+
+    <!-- Шар 2: Quest Tracker вантажиться разом із мапою: заголовок на місці, рядки — заглушки -->
+    <aside class="wf-tracker" id="tracker" aria-labelledby="tracker-title" aria-busy="true">
+      <header>
+        <h2 id="tracker-title" data-key="section.tracker">Мої квести</h2>
+        <p class="wf-muted wf-small" id="tracker-count"><span data-key="state.tracker.loading">Завантажуємо твої квести</span></p>
+        <button type="button" id="tracker-collapse" aria-expanded="true" aria-controls="tracker" data-key="action.tracker_collapse" aria-label="Згорнути «Мої квести»" disabled>−</button>
+      </header>
+      <div class="wf-tracker-body" id="tracker-body" aria-hidden="true">
+        <div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div><div class="wf-bar is-short"></div></div>
+        <div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div><div class="wf-bar is-short"></div></div>
+      </div>
+      <footer>
+        <a href="catalog.html" data-key="action.to_journal">Усі квести в Журналі</a>
+      </footer>
+    </aside>
+
+    <!-- Шар 3: панель квесту — у цьому стані не відкривається: квестів на екрані немає -->
+    <section class="wf-quest" id="quest" aria-labelledby="quest-title" hidden>
+      <header>
+        <p class="wf-owner wf-muted wf-small" id="quest-owner"></p>
+        <h2 id="quest-title" tabindex="-1"></h2>
+        <button type="button" id="quest-close" data-key="action.close_panel">Закрити</button>
+      </header>
+      <div id="quest-body"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=9cb0a541"></script>
+<script src="../_nav/nav.js?v=9cb0a541"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html). Сторінка стану; базова — home.html.
+  Стан: empty — доступних пригод немає (sitemap.md, реєстр і «Empty-стани: з чого почати»; flows.md, flow M, H_EMPTY).
+  Пояснення, чому порожньо, і пропозиція: об'єкт «Побічні квести» на мапі → catalog.html, вкладка «Побічні» (flow R1),
+  або власна пропозиція квесту там само. Другий вихід «Повернутися до пригод» не потрібен: людина вже на мапі (flows.md).
+  Бриф вимагає, щоб кожному був доступний хоча б один трофей ✅, тож цей стан означає порушення умови стартового контенту.
+  «Ще нічого не почато» — не empty, а звичайна мапа з пригодами «Нова пригода».
+  Quest Tracker без актуальних квестів не показується (sitemap.md) — розмітка зони та сама, з hidden.
+  Верхня панель, h1 і порядок зон — як на home.html (_conventions.md, розділ 7). Написи — ключі microcopy.md (data-key).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мапа пригод — порожньо — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=9cb0a541">
+<link rel="stylesheet" href="_frame.css?v=f960f716">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Мапа пригод»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="home.html">Базова сторінка</a></li>
+    <li><a href="home-loading.html">Завантаження</a></li>
+    <li><a href="home-empty.html" aria-current="page">Порожньо</a></li>
+    <li><a href="home-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-hub">
+
+    <!-- Шар 1: мапа. Пригод на ній немає — лише об'єкт «Побічні квести» -->
+    <section class="wf-map" id="map" tabindex="0" aria-labelledby="map-title" aria-describedby="map-hint">
+
+      <!-- Над світом, не рухається з ним -->
+      <header class="wf-map-title">
+        <p class="wf-zone">Зона 1 · Мапа пригод · порожньо: доступних пригод немає</p>
+        <p class="wf-muted" data-key="home.world">Світ Krona</p>
+        <h1 id="map-title" data-key="section.home.map">Мапа пригод</h1>
+      </header>
+
+      <div class="wf-world" id="world">
+        <svg class="wf-paths" viewBox="0 0 1400 1000" aria-hidden="true" focusable="false"></svg>
+        <ol aria-label="Пригоди й побічні квести">
+          <!-- Побічні квести: окремий об'єкт поза областями пригод і без стежок — вихід зі стану (flow R1) -->
+          <li class="wf-sidequests" style="--x: 620px; --y: 240px;" aria-labelledby="side-title">
+            <div class="wf-box wf-object" aria-hidden="true">Дошка оголошень</div>
+            <h2 id="side-title"><a href="catalog.html" data-key="section.home.side_quests">Побічні квести</a></h2>
+            <p class="wf-muted wf-small" data-key="label.side_quests_available">2 доступні</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Пояснення стану: над світом, не рухається з ним -->
+      <article class="wf-map-state" aria-labelledby="empty-title">
+        <h2 id="empty-title" data-key="state.home.empty.title">Пригоди ще готуються</h2>
+        <p data-key="state.home.empty.text">Лід ще не відкрив для тебе жодної пригоди. Поки чекаєш, візьми побічний квест або запропонуй свій: за нього теж отримаєш зірочки.</p>
+        <footer>
+          <a class="wf-primary" href="catalog.html" data-key="action.to_side_quests">До побічних квестів</a>
+          <a class="wf-action" href="catalog.html" data-key="action.propose">Запропонувати квест</a>
+        </footer>
+      </article>
+
+      <!-- Керування мапою: над світом, не рухається з ним -->
+      <div class="wf-map-controls" role="group" aria-label="Керування мапою">
+        <button type="button" id="zoom-out" data-key="action.map_zoom_out" aria-label="Зменшити">−</button>
+        <output id="zoom-value" data-key="label.map_zoom" aria-live="polite">100 %</output>
+        <button type="button" id="zoom-in" data-key="action.map_zoom_in" aria-label="Збільшити">+</button>
+        <button type="button" id="map-reset" data-key="action.map_reset">До початку</button>
+        <p id="map-hint" data-key="label.map_hint">Перетягуй мапу в будь-якому напрямку. Клавіші: стрілки, +, −, 0</p>
+      </div>
+    </section>
+
+    <!-- Шар 2: Quest Tracker. Актуальних квестів немає — трекер не показується (sitemap.md, «HUD») -->
+    <aside class="wf-tracker" id="tracker" aria-labelledby="tracker-title" hidden>
+      <header>
+        <h2 id="tracker-title" data-key="section.tracker">Мої квести</h2>
+        <p class="wf-muted wf-small" id="tracker-count"></p>
+        <button type="button" id="tracker-collapse" aria-expanded="true" aria-controls="tracker" data-key="action.tracker_collapse" aria-label="Згорнути «Мої квести»">−</button>
+      </header>
+      <div class="wf-tracker-body" id="tracker-body"></div>
+      <footer>
+        <a href="catalog.html" data-key="action.to_journal">Усі квести в Журналі</a>
+      </footer>
+    </aside>
+
+    <!-- Шар 3: панель квесту — у цьому стані не відкривається: квестів на екрані немає -->
+    <section class="wf-quest" id="quest" aria-labelledby="quest-title" hidden>
+      <header>
+        <p class="wf-owner wf-muted wf-small" id="quest-owner"></p>
+        <h2 id="quest-title" tabindex="-1"></h2>
+        <button type="button" id="quest-close" data-key="action.close_panel">Закрити</button>
+      </header>
+      <div id="quest-body"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="_hub.js?v=2e76d2ae"></script>
+<script src="../_nav/tree.js?v=9cb0a541"></script>
+<script src="../_nav/nav.js?v=9cb0a541"></script>
+</body>
+</html>

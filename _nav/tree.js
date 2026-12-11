@@ -18,6 +18,8 @@
  * - 1-й рівень — гілка, 2-й — групи екранів (колонка «Група» реєстру sitemap.md), 3-й — екрани.
  * - Розділи й якорі сторінок (toc.js) тут не показуються: блоки екрана, пригоди, квести, панелі — не пункти дерева.
  * - Групу додаємо разом з її першим спроєктованим екраном; порядок груп — як у реєстрі sitemap.md.
+ * - Сторінки станів екрана (<ім'я>-loading, -empty, -error, -success) — у states екрана. Пунктами дерева вони
+ *   не стають: на сторінці стану навігатор підсвічує сам екран, а між станами веде перемикач над рамкою .device.
  */
 window.NAV_TREE = [
   { title: "Старт", href: "index.html" },
@@ -36,7 +38,11 @@ window.NAV_TREE = [
   ] },
   { branch: "Екрани", screens: true, groups: [
     { group: "Пригоди", screens: [
-      { title: "Мапа пригод", href: "wireframes/home.html" }
+      { title: "Мапа пригод", href: "wireframes/home.html", states: [
+        { title: "Завантаження", href: "wireframes/home-loading.html" },
+        { title: "Порожньо", href: "wireframes/home-empty.html" },
+        { title: "Помилка", href: "wireframes/home-error.html" }
+      ] }
     ] }
   ] }
 ];

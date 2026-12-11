@@ -146,7 +146,8 @@
       var url = resolve(page.href);
       url.hash = "";
       var it = makeItem(page.title, url, level, null);
-      if (isHere(url)) {
+      var onState = (page.states || []).some(function (st) { return isHere(resolve(st.href)); });
+      if (isHere(url) || onState) {
         it.a.setAttribute("aria-current", "page");
         it.li.classList.add("is-current");
       }

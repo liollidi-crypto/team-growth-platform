@@ -1,5 +1,5 @@
 /*
- * Інтерактивність вайрфрейма «Мапа пригод» (wireframes/home.html). Правила — _conventions.md, розділ 3.
+ * Інтерактивність вайрфрейма «Мапа пригод» (wireframes/home.html; на сторінках станів — лише мапа). Правила — _conventions.md, розділ 3.
  * Перевіряємо модель Adventure Hub: Infinite World Map + Quest Tracker (game-experience-concept.md, розділ 5).
  *   1. Мапа: перетягування в будь-якому напрямку, колесо — зсув, Ctrl/⌘ + колесо — масштаб навколо курсора,
  *      кнопки «Зменшити», «Збільшити», «До початку», клавіші (стрілки, +, −, 0). Масштаб 50–200 %.
@@ -114,6 +114,12 @@
   });
 
   apply();
+
+  // Сторінки станів (home-loading, home-empty, home-error) мають лише мапу: трекера з демо-квестами там немає.
+  if (!document.getElementById('tracker-need')) {
+    window.__hub = { get state() { return { x: view.x, y: view.y, k: view.k }; } };
+    return;
+  }
 
   /* ---------- 2. Quest Tracker ---------- */
   var ACTION = ['У процесі', 'На доопрацюванні'];

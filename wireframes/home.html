@@ -3,7 +3,7 @@
   Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html, jobs M, R1, R5).
   Модель — Adventure Hub: Infinite World Map + Quest Tracker (game-experience-concept.md, розділи 4–5; уточнено 2026-12-10).
   Три незалежні шари під єдиною верхньою панеллю: мапа (нескінченна канва), Quest Tracker (HUD праворуч), панель квесту.
-  h1 — «Мапа пригод», як у реєстрі. Базова сторінка: робочий вигляд. Стани (-empty, -loading, -error) — окремими сторінками пізніше.
+  h1 — «Мапа пригод», як у реєстрі. Базова сторінка: робочий вигляд. Стани з sitemap.md — окремі сторінки home-loading, home-empty, home-error; success — «—» (не екран дії).
 
   Main flow (flows.md, flow M): «Здати квест» у трекері (1) → стан «Здача» панелі квесту → «Надіслати» (2).
   Через мапу: «Продовжити» → trophy.html (маршрут, ще не намальовано) → панель точки → «Здати квест» → «Надіслати» (3).
@@ -20,10 +20,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb4b7deb">
-<link rel="stylesheet" href="_frame.css?v=e1605f1b">
+<link rel="stylesheet" href="../_nav/nav.css?v=9cb0a541">
+<link rel="stylesheet" href="_frame.css?v=f960f716">
 </head>
 <body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Мапа пригод»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="home.html" aria-current="page">Базова сторінка</a></li>
+    <li><a href="home-loading.html">Завантаження</a></li>
+    <li><a href="home-empty.html">Порожньо</a></li>
+    <li><a href="home-error.html">Помилка</a></li>
+  </ul>
+</nav>
 
 <div class="device">
 
@@ -173,8 +184,8 @@
   </main>
 </div>
 
-<script src="_hub.js?v=a65decdc"></script>
-<script src="../_nav/tree.js?v=cb4b7deb"></script>
-<script src="../_nav/nav.js?v=cb4b7deb"></script>
+<script src="_hub.js?v=2e76d2ae"></script>
+<script src="../_nav/tree.js?v=9cb0a541"></script>
+<script src="../_nav/nav.js?v=9cb0a541"></script>
 </body>
 </html>
