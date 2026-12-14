@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  Екран: Журнал (sitemap.md, реєстр: група «Журнал», файл catalog.html).
+  Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися.
+  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі) (flows.md).
+  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Базова сторінка — вкладка «Побічні»: доступні побічні квести, мої побічні квести, форма пропозиції й «Мої пропозиції».
+  Вкладку «Основні» й брифінг побічного квесту ще не намальовано — посилання без href.
+  Стан: успіх — пропозицію подано (flows.md, R1, PROP_SENT): видно в «Мої пропозиції» зі статусом «Подано» [?] (❓ 33).
+  Далі людина чекає рішення ліда — вихід без втрат (X_PROP).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал — успіх — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
+<link rel="stylesheet" href="_frame.css?v=5c981881">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Журнал»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="catalog.html">Базова сторінка</a></li>
+    <li><a href="catalog-loading.html">Завантаження</a></li>
+    <li><a href="catalog-empty.html">Порожньо</a></li>
+    <li><a href="catalog-error.html">Помилка</a></li>
+    <li><a href="catalog-success.html" aria-current="page">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow R1 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow R1">
+  <p>Далі</p>
+  <ul>
+    <li><a href="home.html">чекає рішення ліда — до пригод</a></li>
+    <li><a href="catalog.html#propose">ще одна пропозиція → форма</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" aria-current="page" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Журнал · job M, R1</p>
+        <h1>Журнал</h1>
+        <nav aria-label="Вкладки Журналу">
+          <ul class="wf-tabs">
+            <li><a data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog.html" aria-current="page" data-key="section.journal.side">Побічні</a></li>
+          </ul>
+        </nav>
+      </header>
+      <section role="status" aria-labelledby="ok-title">
+        <p class="wf-zone">Зона 3 · Свій побічний квест · подано</p>
+        <h2 id="ok-title" data-key="state.journal.success">Пропозицію подано. Лід розгляне її — статус видно в «Мої пропозиції»</h2>
+        <footer>
+          <a class="wf-action" href="home.html" data-key="action.back_home">Повернутися до пригод</a>
+        </footer>
+      </section>
+      <section aria-labelledby="my-prop">
+        <h2 id="my-prop" data-key="section.my_proposals">Мої пропозиції</h2>
+        <ul class="wf-list"><li><article><h3>Гайд з неймінгу шарів у Figma</h3><p class="wf-small"><span data-key="label.proposal_submitted">Подано</span> [?] · 14 грудня</p></article></li></ul>
+      </section>
+      <section aria-labelledby="side-av">
+        <p class="wf-zone">Зона 2 · Доступні побічні квести · обрати, за що взятися</p>
+        <h2 id="side-av" data-key="section.journal.side_available">Доступні побічні квести</h2>
+        <ul class="wf-list">
+          <li><article aria-labelledby="sq1"><h3 id="sq1"><a>Чекліст доступності для рев'ю макетів</a></h3><p class="wf-small">○ Доступне · hard skills · +1,5 ★</p></article></li>
+          <li><article aria-labelledby="sq2"><h3 id="sq2"><a>Демо нового інструмента для команди</a></h3><p class="wf-small">○ Доступне · soft skills · +1,5 ★</p></article></li>
+        </ul>
+      </section>
+      <section aria-labelledby="side-mine">
+        <h2 id="side-mine" data-key="section.journal.side_mine">Мої побічні квести</h2>
+        <ul class="wf-list">
+          <li><article aria-labelledby="sq3"><h3 id="sq3"><a>Шаблон опису handoff для розробки</a></h3><p class="wf-small">✓ Підтверджено · soft skills · +1,5 ★</p></article></li>
+        </ul>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=0e7b5ed9"></script>
+<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+</body>
+</html>

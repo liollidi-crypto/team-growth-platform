@@ -347,6 +347,15 @@
 .device .wf-skeleton { display: grid; gap: 8px; padding: 12px 0; }
 .device .wf-map-controls button:disabled { cursor: default; color: var(--wf-muted); border-color: var(--wf-line); }
 
+/* ---------- Списки й вкладки екранів (Журнал, Магазин, Черга рев'ю) ---------- */
+.device .wf-tabs { list-style: none; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--wf-line); }
+.device .wf-tabs a { display: inline-block; padding: 6px 12px; border: 1px solid transparent; text-decoration: none; }
+.device .wf-tabs a[aria-current="page"] { border-color: var(--wf-ink); background: var(--wf-fill); font-weight: bold; }
+.device .wf-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.device .wf-list article { gap: 4px; padding: 10px 14px; }
+.device .wf-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.device header > .wf-event { justify-self: start; }
+
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }
 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Екран: Магазин (sitemap.md, реєстр: група «Магазин», файл rewards.html).
+  Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
+  Flow: R5 (flows.md).
+  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Вартість винагород — ілюстративна з брифу (розділ 5), не затверджений баланс; «Піца або сертифікат» — 4 ★ [?], щоб у демо-наборі
+  (4,5 ★) була досяжна винагорода. Половинки зірочок — ❓ 32.
+  Стан: успіх — запит створено, 4 ★ зарезервовано (flows.md, R5, RES_LOAD → REQ). Баланс: 4,5 → 0,5 доступно, 4 зарезервовано.
+  Вартість зафіксовано на момент запиту ✅. Далі — «До запиту» (request.html).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин — успіх — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
+<link rel="stylesheet" href="_frame.css?v=5c981881">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Магазин»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="rewards.html">Базова сторінка</a></li>
+    <li><a href="rewards-loading.html">Завантаження</a></li>
+    <li><a href="rewards-empty.html">Порожньо</a></li>
+    <li><a href="rewards-error.html">Помилка</a></li>
+    <li><a href="rewards-success.html" aria-current="page">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow R5 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow R5">
+  <p>Далі</p>
+  <ul>
+    <li><a href="request-loading.html">запит «Запитано» → Запит на винагороду</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 0,5 зірки">★ 0,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Магазин · job R5</p>
+        <h1>Магазин</h1>
+      </header>
+      <section role="status" aria-labelledby="ok-title">
+        <p class="wf-zone">Зона 2 · Запит створено</p>
+        <h2 id="ok-title" data-key="state.shop.success">Запит створено: 4 ★ зарезервовано</h2>
+        <p class="wf-small">Піца або сертифікат на доставку · 4 ★</p>
+        <p class="wf-muted wf-small" data-key="state.shop.success_next">Лід погодить запит і напише, коли й як отримаєш винагороду</p>
+        <footer><a class="wf-primary" href="request-loading.html" data-key="action.to_request">До запиту</a></footer>
+      </section>
+<div class="wf-cols">
+<div class="wf-stack">
+      <section aria-labelledby="rw-title">
+        <p class="wf-zone">Зона 3 · Винагороди · job R5</p>
+        <h2 id="rw-title" data-key="section.shop.catalog">Винагороди</h2>
+        <ul class="wf-list wf-grid">
+          <li><article aria-label="Піца або сертифікат на доставку"><h3>Піца або сертифікат на доставку</h3><p class="wf-small">4 ★</p><p class="wf-small" data-key="label.shortfall">ще 3,5 ★</p></article></li>
+          <li><article aria-label="Кепка"><h3>Кепка</h3><p class="wf-small">5 ★</p><p class="wf-small" data-key="label.shortfall">ще 4,5 ★</p></article></li>
+          <li><article aria-label="Футболка"><h3>Футболка</h3><p class="wf-small">10 ★</p><p class="wf-small" data-key="label.shortfall">ще 9,5 ★</p></article></li>
+          <li><article aria-label="Профільна книга"><h3>Профільна книга</h3><p class="wf-small">15 ★</p><p class="wf-small" data-key="label.shortfall">ще 14,5 ★</p></article></li>
+          <li><article aria-label="Оплачений вихідний"><h3>Оплачений вихідний</h3><p class="wf-small">25 ★ · <span data-key="label.needs_date">Потрібна бажана дата</span></p><p class="wf-small" data-key="label.shortfall">ще 24,5 ★</p></article></li>
+          <li><article aria-label="Навчальний курс"><h3>Навчальний курс</h3><p class="wf-small">40 ★</p><p class="wf-small" data-key="label.shortfall">ще 39,5 ★</p></article></li>
+        </ul>
+      </section>
+</div>
+<div class="wf-stack">
+      <section aria-labelledby="bal-title">
+        <p class="wf-zone">Зона 2 · Баланс · приватне</p>
+        <h2 id="bal-title" data-key="nav.balance">Доступний баланс</h2>
+        <dl class="wf-small">
+          <dt data-key="label.available">Доступно</dt><dd><strong>0,5 ★</strong></dd>
+          <dt data-key="label.reserved">Зарезервовано</dt><dd>4 ★</dd>
+          <dt data-key="label.spent">Використано</dt><dd>0 ★</dd>
+          <dt data-key="label.earned_total">Зароблено за весь час</dt><dd>4,5 ★</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="req-title">
+        <h2 id="req-title" data-key="section.shop.requests">Мої запити</h2>
+        <ul class="wf-list"><li><article><h3><a href="request-loading.html">Піца або сертифікат на доставку</a></h3><p class="wf-small">Запитано · <span data-key="label.reserved_stars">4 ★ зарезервовано</span></p></article></li></ul>
+      </section>
+</div>
+</div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=0e7b5ed9"></script>
+<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+</body>
+</html>

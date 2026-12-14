@@ -84,6 +84,94 @@
 | `state.quest.send_error.title` | Здачу не надіслано | `task-error.html`: збій надсилання (flows.md, flow M, розвилка 17) |
 | `state.quest.send_error.text` | Зв'язок обірвався. Посилання й коментар на місці — спробуй ще раз. Якщо знову не вийде, закрий панель: посилання збережемо як чернетку. | `task-error.html`; чернетка — [?] (sitemap.md) |
 
+## Журнал, Досягнення, Магазин, Рев'ю: екрани й стани
+
+> Додано 2026-12-14 для вайрфреймів екранів, що є у flows.md (R1, M, R5, R4). Стани — з реєстру sitemap.md.
+
+**Журнал**
+
+| Ключ | Текст | Де |
+|---|---|---|
+| `section.journal.side_available` | Доступні побічні квести | `catalog.html`, вкладка «Побічні» |
+| `section.journal.side_mine` | Мої побічні квести | `catalog.html`, вкладка «Побічні» |
+| `section.journal.propose` | Свій побічний квест | `catalog.html`: форма пропозиції ✅ |
+| `label.proposal_title` | Назва | Форма пропозиції ✅ (бриф, розділ 6: назва, опис, очікувана користь) |
+| `label.proposal_text` | Опис | Форма пропозиції ✅ |
+| `label.proposal_benefit` | Очікувана користь для команди | Форма пропозиції ✅ |
+| `label.proposal_hint` | Лід розгляне пропозицію, визначить критерії й створить побічний квест | Під формою пропозиції ✅ (бриф, розділ 3) |
+| `action.proposal_send` | Надіслати пропозицію | Форма пропозиції |
+| `label.no_proposals` | Пропозицій ще немає | «Мої пропозиції»; розділ «Пропозиції» в черзі рев'юера |
+| `label.proposal_submitted` | Подано | Статус пропозиції [?] (❓ 33) |
+| `state.journal.loading` | Завантажуємо побічні квести | `catalog-loading.html` |
+| `state.journal.empty.title` | Побічних квестів поки немає | `catalog-empty.html` |
+| `state.journal.empty.text` | Лід ще не додав жодного. Запропонуй свій: що корисного для команди ти міг би зробити? | `catalog-empty.html`; далі — форма й `action.back_home` |
+| `state.journal.error.title` | Журнал не завантажився | `catalog-error.html` |
+| `state.journal.error.text` | Твої квести й пропозиції збережено. Спробуй ще раз або повернись до пригод. | `catalog-error.html` |
+| `state.journal.success` | Пропозицію подано. Лід розгляне її — статус видно в «Мої пропозиції» | `catalog-success.html` |
+
+**Досягнення**
+
+| Ключ | Текст | Де |
+|---|---|---|
+| `label.obtained_on` | Здобуто | `achievement.html`: дата |
+| `label.quests_done` | Квести пригоди | `achievement.html`: що стоїть за артефактом ✅ |
+| `label.private_results` | Здані результати бачиш лише ти й рев'юери | `achievement.html` ✅ (бриф, розділ 6) |
+| `label.reactions` | Підтримали | `achievement.html`: реакції колег ✅ |
+| `state.achievement.loading` | Завантажуємо картку досягнення | `achievement-loading.html` |
+| `state.achievement.error.title` | Картка не завантажилась | `achievement-error.html` |
+| `state.achievement.error.text` | Артефакт уже твій: він у Колекції й на мапі. Спробуй ще раз або повернись до мапи. | `achievement-error.html` |
+
+**Магазин і запит**
+
+| Ключ | Текст | Де |
+|---|---|---|
+| `label.available` | Доступно | Магазин: доступний баланс ✅ |
+| `label.reserved` | Зарезервовано | Магазин ✅ |
+| `label.spent` | Використано | Магазин ✅ |
+| `label.earned_total` | Зароблено за весь час | Магазин: загальна кількість ✅ |
+| `section.shop.catalog` | Винагороди | `rewards.html` |
+| `label.needs_date` | Потрібна бажана дата | Оплачений вихідний ✅ (бриф, розділ 5) |
+| `label.no_requests` | Запитів ще немає | «Мої запити» в Магазині |
+| `action.to_request` | До запиту | Після «Обміняти» → `request.html` |
+| `action.to_shop` | До Магазину | `request.html` → `rewards.html` |
+| `action.cancel_request` | Скасувати запит | `request.html`, до погодження ✅ |
+| `label.cancel_hint` | До погодження скасовуєш сам: зірочки повернуться в баланс | `request.html` ✅ |
+| `label.request_created` | Створено | `request.html` |
+| `label.request_cost` | Вартість | `request.html`: зафіксована на момент запиту ✅ |
+| `label.reserved_stars` | {n} ★ зарезервовано | `request.html`, «Мої запити» ✅ |
+| `state.shop.loading` | Завантажуємо баланс і винагороди | `rewards-loading.html` |
+| `state.shop.empty.title` | Зірочок ще немає | `rewards-empty.html` |
+| `state.shop.empty.text` | Перші зірочки прийдуть, коли рев'юер підтвердить твій перший квест. Обери пригоду, з якої почнеш. | `rewards-empty.html`; далі — `action.to_adventures` і `action.back_home` |
+| `state.shop.error.title` | Магазин не завантажився | `rewards-error.html` |
+| `state.shop.error.text` | Баланс і запити збережено. Спробуй ще раз або повернись до пригод. | `rewards-error.html` |
+| `state.shop.success` | Запит створено: {n} ★ зарезервовано | `rewards-success.html` |
+| `state.shop.success_next` | Лід погодить запит і напише, коли й як отримаєш винагороду | `rewards-success.html` ✅ (шаблон повідомлення, бриф, розділ 5) |
+| `state.request.loading` | Завантажуємо статус запиту | `request-loading.html` |
+| `state.request.error.title` | Статус запиту не завантажився | `request-error.html` |
+| `state.request.error.text` | Зірочки зарезервовано, запит на місці. Спробуй ще раз або повернись до Магазину. | `request-error.html` |
+| `state.request.success` | Запит скасовано: {n} ★ повернуто в доступний баланс | `request-success.html` ✅ |
+
+**Рев'ю**
+
+| Ключ | Текст | Де |
+|---|---|---|
+| `label.participant` | Учасник | Черга рев'ю, рев'ю подання |
+| `label.waiting` | Чекає | Черга рев'ю: скільки робочих днів |
+| `action.review_open` | Перевірити | Рядок черги → `review.html` |
+| `action.to_queue` | До черги | `review.html` → `review-queue.html` |
+| `label.attempt` | Спроба {n} | Рев'ю подання: номер спроби ✅ |
+| `label.decision_comment` | Коментар для учасника | Рев'ю подання: поле |
+| `label.comment_required` | Обов'язково, якщо повертаєш: що саме змінити | Рев'ю подання, підказка ✅ |
+| `state.queue.loading` | Завантажуємо чергу | `review-queue-loading.html` |
+| `state.queue.empty.title` | Подань немає | `review-queue-empty.html` |
+| `state.queue.empty.text` | Усі здачі перевірено. Подивись, хто над чим працює і де зависло доопрацювання. | `review-queue-empty.html`; далі — розділ «Команда» |
+| `state.queue.error.title` | Черга не завантажилась | `review-queue-error.html` |
+| `state.queue.error.text` | Подання нікуди не дінуться. Спробуй ще раз або повернись пізніше. | `review-queue-error.html` |
+| `state.review.saving` | Зберігаємо рішення | `review-loading.html` |
+| `state.review.error.title` | Рішення не збережено | `review-error.html` |
+| `state.review.error.text` | Коментар на місці. Спробуй ще раз — якщо не вийде, подання лишиться в черзі. | `review-error.html` |
+| `state.review.success` | Зараховано. {учасник} отримає подію «Зараховано» і +{n} ★ | `review-success.html` |
+
 ## Quest Tracker
 
 | Ключ | Текст | Де |

@@ -129,7 +129,14 @@
   - `home.html` + `-loading`, `-empty`, `-error` (success — «—», не екран дії);
   - `trophy.html` + `-loading`, `-error` (empty і success — «—»);
   - `task.html` (базова — стан «Здача», форма) + `-loading`, `-error`, `-success` (empty — «—»).
-- Посилання на ще не намальовані екрани реєстру (`catalog.html`, `profile.html`, `rewards.html`, `feed.html`) ведуть туди, куди скаже sitemap.md, і запрацюють разом з цими екранами.
+- Зроблено (2026-12-14) — решта екранів, що є у flows.md (стани заповнено в реєстрі sitemap.md того ж дня):
+  - `catalog.html` (Журнал, R1) + `-loading`, `-empty`, `-error`, `-success`;
+  - `achievement.html` (Досягнення, M) + `-loading`, `-error`;
+  - `rewards.html` (Магазин, R5) + `-loading`, `-empty`, `-error`, `-success`; `request.html` (Запит, R5) + `-loading`, `-error`, `-success`;
+  - `review-queue.html` (Черга рев'ю, R4) + `-loading`, `-empty`, `-error`; `review.html` (Рев'ю подання, R4) + `-loading`, `-error`, `-success` — з верхньою панеллю рев'юера.
+- Не намальовано, бо їх немає у flows.md: `profile.html` (Колекція), `feed.html` (Команда), `requests-admin.html` (Запити на винагороди). Посилання на них — без `href`.
+- **Вхід у flow — через `-loading`:** дії, що відкривають екран у flows.md (об'єкт «Побічні квести», баланс у верхній панелі, «До запиту»), ведуть на його сторінку завантаження. Вкладки головного меню ведуть на базову сторінку розділу.
+- **Схеми flows в `ia.html`** мають позначку «WF ↗» на кожному вузлі, який уже намальовано: вона відкриває сторінку вайрфрейма. Новий екран чи стан — нова позначка на його вузлі в тому самому кроці.
 
 ## 7. Стани
 

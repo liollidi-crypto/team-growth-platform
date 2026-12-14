@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  Екран: Черга рев'ю (sitemap.md, реєстр: група «Рев'ю», файл review-queue.html).
+  Jobs (jtbd.md): R4 — Допомогти людині зробити наступний крок.
+  Flow: R4 (flows.md).
+  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Екран рев'юера: верхня панель з пунктами рев'юера (sitemap.md, «Рев'юер — 3 пункти»). Рев'юер — Андрій Мельник.
+  Success — «—»: рішення ухвалюють на review.html. «Перевірити» намальовано для подання Олени «Впровадження в реальний проєкт».
+  Стан: error — черга не завантажилась (flows.md, R4, RQ_ERR): «Спробувати ще» → review-queue-loading.html;
+  після другого збою — повернеться пізніше, подання нікуди не дінуться (X_RQ).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Черга рев'ю — помилка — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
+<link rel="stylesheet" href="_frame.css?v=5c981881">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Черга рев'ю»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="review-queue.html">Базова сторінка</a></li>
+    <li><a href="review-queue-loading.html">Завантаження</a></li>
+    <li><a href="review-queue-empty.html">Порожньо</a></li>
+    <li><a href="review-queue-error.html" aria-current="page">Помилка</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow R4 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow R4">
+  <p>Повтор — «Спробувати ще»</p>
+  <ul>
+    <li><a href="review-queue-loading.html">так → завантаження черги</a></li>
+    <li>ні — повернеться пізніше, подання нікуди не дінуться</li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" aria-current="page" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 1 нове">Сповіщення · 1</button></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Черга рев'ю · job R4</p>
+        <h1>Черга рев'ю</h1>
+        <nav aria-label="Розділи черги">
+          <ul class="wf-tabs">
+            <li><a href="#subs" aria-current="page" data-key="section.queue.submissions">Подання</a></li>
+            <li><a href="#props" data-key="section.queue.proposals">Пропозиції</a></li>
+            <li><a href="#team" data-key="section.queue.team">Команда</a></li>
+          </ul>
+        </nav>
+      </header>
+      <article role="alert" aria-labelledby="err-title">
+        <h2 id="err-title" data-key="state.queue.error.title">Черга не завантажилась</h2>
+        <p data-key="state.queue.error.text">Подання нікуди не дінуться. Спробуй ще раз або повернись пізніше.</p>
+        <footer>
+          <form class="wf-bare" action="review-queue-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+        </footer>
+        <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+      </article>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=0e7b5ed9"></script>
+<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+</body>
+</html>

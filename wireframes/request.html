@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  Екран: Запит на винагороду (sitemap.md, реєстр: група «Магазин», файл request.html).
+  Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
+  Flow: R5: REQ (flows.md).
+  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Empty — «—» у реєстрі. Інші статуси (Погоджено, Видано, Очікує рішення учасника) — той самий екран з іншим вмістом, не намальовано.
+  Базова сторінка: «Запитано», 4 ★ зарезервовано, вирішує Андрій Мельник. «Скасувати запит» → request-success.html ✅ (до погодження — сам).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запит на винагороду — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
+<link rel="stylesheet" href="_frame.css?v=5c981881">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Запит на винагороду»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="request.html" aria-current="page">Базова сторінка</a></li>
+    <li><a href="request-loading.html">Завантаження</a></li>
+    <li><a href="request-error.html">Помилка</a></li>
+    <li><a href="request-success.html">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow R5 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow R5">
+  <p>Розвилка «Рев'юер ухвалив рішення?»</p>
+  <ul>
+    <li>ні — чекає; рев'юеру нагадують кожні 3 робочі дні</li>
+    <li>так — «Погоджено» чи «Очікує рішення учасника» (ще не намальовано)</li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 0,5 зірки">★ 0,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Запит на винагороду · job R5</p>
+        <p><a href="rewards.html" data-key="action.to_shop">← До Магазину</a></p>
+        <h1><span class="wf-muted wf-small">Запит на винагороду</span> Піца або сертифікат на доставку</h1>
+      </header>
+      <section aria-labelledby="st-title">
+        <p class="wf-zone">Зона 2 · Статус запиту</p>
+        <h2 id="st-title">◷ Запитано</h2>
+        <dl class="wf-small">
+          <dt data-key="label.request_cost">Вартість</dt><dd>4 ★ · <span data-key="label.reserved_stars">4 ★ зарезервовано</span></dd>
+          <dt data-key="label.request_created">Створено</dt><dd>14 грудня</dd>
+          <dt data-key="label.decides">Вирішує</dt><dd>Рев'юер: Андрій Мельник</dd>
+        </dl>
+        <form class="wf-bare" action="request-success.html" method="get">
+          <p class="wf-muted wf-small" data-key="label.cancel_hint">До погодження скасовуєш сам: зірочки повернуться в баланс</p>
+          <footer><button type="submit" data-key="action.cancel_request">Скасувати запит</button></footer>
+        </form>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=0e7b5ed9"></script>
+<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  Екран: Запит на винагороду (sitemap.md, реєстр: група «Магазин», файл request.html).
+  Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
+  Flow: R5: REQ (flows.md).
+  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Empty — «—» у реєстрі. Інші статуси (Погоджено, Видано, Очікує рішення учасника) — той самий екран з іншим вмістом, не намальовано.
+  Стан: успіх — запит скасовано до погодження (flows.md, R5, CANCELLED ✅): 4 ★ повернуто, доступно знову 4,5 ★.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запит — успіх — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
+<link rel="stylesheet" href="_frame.css?v=5c981881">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Запит на винагороду»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="request.html">Базова сторінка</a></li>
+    <li><a href="request-loading.html">Завантаження</a></li>
+    <li><a href="request-error.html">Помилка</a></li>
+    <li><a href="request-success.html" aria-current="page">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow R5 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow R5">
+  <p>Далі</p>
+  <ul>
+    <li><a href="rewards.html">обрати іншу винагороду → Магазин</a></li>
+    <li><a href="home.html">до пригод</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Запит на винагороду · job R5</p>
+        <p><a href="rewards.html" data-key="action.to_shop">← До Магазину</a></p>
+        <h1><span class="wf-muted wf-small">Запит на винагороду</span> Піца або сертифікат на доставку</h1>
+      </header>
+      <section role="status" aria-labelledby="ok-title">
+        <p class="wf-zone">Зона 2 · Статус запиту · скасовано</p>
+        <h2 id="ok-title" data-key="state.request.success">Запит скасовано: 4 ★ повернуто в доступний баланс</h2>
+        <p class="wf-small">Доступно 4,5 ★ · зарезервовано 0 ★</p>
+        <footer>
+          <a class="wf-primary" href="rewards.html" data-key="action.to_shop">До Магазину</a>
+          <a class="wf-action" href="home.html" data-key="action.back_home">Повернутися до пригод</a>
+        </footer>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=0e7b5ed9"></script>
+<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+</body>
+</html>

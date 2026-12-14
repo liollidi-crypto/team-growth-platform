@@ -52,6 +52,45 @@ window.NAV_TREE = [
         { title: "Помилка", href: "wireframes/task-error.html" },
         { title: "Успіх", href: "wireframes/task-success.html" }
       ] }
+    ] },
+    { group: "Журнал", screens: [
+      { title: "Журнал", href: "wireframes/catalog.html", states: [
+        { title: "Завантаження", href: "wireframes/catalog-loading.html" },
+        { title: "Порожньо", href: "wireframes/catalog-empty.html" },
+        { title: "Помилка", href: "wireframes/catalog-error.html" },
+        { title: "Успіх", href: "wireframes/catalog-success.html" }
+      ] }
+    ] },
+    { group: "Колекція", screens: [
+      { title: "Досягнення", href: "wireframes/achievement.html", states: [
+        { title: "Завантаження", href: "wireframes/achievement-loading.html" },
+        { title: "Помилка", href: "wireframes/achievement-error.html" }
+      ] }
+    ] },
+    { group: "Магазин", screens: [
+      { title: "Магазин", href: "wireframes/rewards.html", states: [
+        { title: "Завантаження", href: "wireframes/rewards-loading.html" },
+        { title: "Порожньо", href: "wireframes/rewards-empty.html" },
+        { title: "Помилка", href: "wireframes/rewards-error.html" },
+        { title: "Успіх", href: "wireframes/rewards-success.html" }
+      ] },
+      { title: "Запит на винагороду", href: "wireframes/request.html", states: [
+        { title: "Завантаження", href: "wireframes/request-loading.html" },
+        { title: "Помилка", href: "wireframes/request-error.html" },
+        { title: "Успіх", href: "wireframes/request-success.html" }
+      ] }
+    ] },
+    { group: "Рев'ю", screens: [
+      { title: "Черга рев'ю", href: "wireframes/review-queue.html", states: [
+        { title: "Завантаження", href: "wireframes/review-queue-loading.html" },
+        { title: "Порожньо", href: "wireframes/review-queue-empty.html" },
+        { title: "Помилка", href: "wireframes/review-queue-error.html" }
+      ] },
+      { title: "Рев'ю подання", href: "wireframes/review.html", states: [
+        { title: "Завантаження", href: "wireframes/review-loading.html" },
+        { title: "Помилка", href: "wireframes/review-error.html" },
+        { title: "Успіх", href: "wireframes/review-success.html" }
+      ] }
     ] }
   ] }
 ];
