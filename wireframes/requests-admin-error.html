@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  Екран: Запити на винагороди (sitemap.md, реєстр: група «Видача винагород», файл requests-admin.html). Роль — Рев'юер.
+  Jobs (jtbd.md): R5 учасника з боку рев'юера — зароблене має дійти до людини (ризик G, Г-28).
+  Flow: «Видача винагород (рев'юер)» (flows.md). Як те саме бачить учасник — request.html (група «Магазин»), у продукті не посилаємось.
+  Збирано набором wfkit.py (scratchpad/kit/gen_requests_admin.py). Дані — демо-набір _conventions.md, розділ 5; написи — ключі
+  microcopy.md (data-key), нові — у scratchpad/kit/out/requests-admin-microcopy.md.
+  Не таблиця-адмінка: черга запитів, де кожен запит — людина, винагорода, вартість (зарезервовано ✅), дата, нагадування й дія.
+  Дві групи: «Чекають рішення» (Запитано) і «Погоджено, чекають видачі». Закупівля, бюджет, логістика — поза Krona ✅.
+  Стан: error — запити не завантажились (flows.md, RA_ERR). «Спробувати ще» → requests-admin-loading.html.
+  Після другого збою — вихід без втрат (X_RA): «До черги»; запити й резерви на місці ✅, учасники нічого не втрачають.
+  Варіанти (у коментарі, окремих файлів немає):
+  - «Рішення не збережено» (SAVE_ERR): у рядку запиту над кнопками — role="alert" з ключами state.requests.save_error.title /
+    .text («Повідомлення на місці. Спробуй ще раз — якщо не вийде, запит лишиться «Запитано»»), кнопка рішення стає «Спробувати ще».
+  - Без коментаря «Очікує рішення учасника» не надіслати (NOTE_ERR) — помилка введення біля поля в модальному вікні (required +
+    aria-describedby), введене не губиться; те саме для причини скасування.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запити на винагороди — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Запити на винагороди»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="requests-admin.html">Базова сторінка</a></li>
+    <li><a href="requests-admin-loading.html">Завантаження</a></li>
+    <li><a href="requests-admin-empty.html">Порожньо</a></li>
+    <li><a href="requests-admin-error.html" aria-current="page">Помилка</a></li>
+    <li><a href="requests-admin-success.html">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow «Видача винагород» (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow «Видача винагород»">
+  <p>Розвилка «Повтор вдався?»</p>
+  <ul>
+    <li><a href="requests-admin-loading.html">так → завантаження</a></li>
+    <li><a href="review-queue.html">ні → вихід: повернеться пізніше, запити й резерви на місці</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" aria-current="page" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Запити на винагороди · job R5 учасника, ризик G · помилка</p>
+        <h1>Запити на винагороди</h1>
+        <!-- Налаштування каталогу (вартість, шаблони повідомлень) — rewards.html у режимі рев'юера (sitemap.md), не намальовано: без href -->
+        <p class="wf-small"><a data-key="action.reward_catalog">Каталог винагород</a></p>
+      </header>
+      <section aria-labelledby="req-title">
+        <p class="wf-zone">Зона 2 · Чекають рішення · помилка</p>
+        <h2 id="req-title" data-key="section.requests.requested">Чекають рішення</h2>
+      <article role="alert" aria-labelledby="err-title">
+        <h2 id="err-title" data-key="state.requests.error.title">Запити не завантажились</h2>
+        <p data-key="state.requests.error.text">Запити й зарезервовані зірочки учасників на місці. Спробуй ще раз або повернись пізніше.</p>
+        <footer>
+          <form class="wf-bare" action="requests-admin-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+          <a class="wf-action" href="review-queue.html" data-key="action.to_queue">До черги</a>
+        </footer>
+        <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+      </article>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

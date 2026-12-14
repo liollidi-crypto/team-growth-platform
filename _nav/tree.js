@@ -18,7 +18,7 @@
  * - 1-й рівень — гілка, 2-й — групи екранів (колонка «Група» реєстру sitemap.md), 3-й — екрани.
  * - Розділи й якорі сторінок (toc.js) тут не показуються: блоки екрана, пригоди, квести, панелі — не пункти дерева.
  * - Групу додаємо разом з її першим спроєктованим екраном; порядок груп — як у реєстрі sitemap.md.
- * - Сторінки станів екрана (<ім'я>-loading, -empty, -error, -success) — у states екрана. Пунктами дерева вони
+ * - Сторінки станів екрана (<ім'я>-loading, -empty, -error, -success) і режимів (<ім'я>-reviewer, -colleague, -edit) — у states екрана. Пунктами дерева вони
  *   не стають: на сторінці стану навігатор підсвічує сам екран, а між станами веде перемикач над рамкою .device.
  */
 window.NAV_TREE = [
@@ -45,12 +45,14 @@ window.NAV_TREE = [
       ] },
       { title: "Пригода", href: "wireframes/trophy.html", states: [
         { title: "Завантаження", href: "wireframes/trophy-loading.html" },
-        { title: "Помилка", href: "wireframes/trophy-error.html" }
+        { title: "Помилка", href: "wireframes/trophy-error.html" },
+        { title: "Редагування (рев'юер)", href: "wireframes/trophy-edit.html" }
       ] },
       { title: "Квест", href: "wireframes/task.html", states: [
         { title: "Завантаження", href: "wireframes/task-loading.html" },
         { title: "Помилка", href: "wireframes/task-error.html" },
-        { title: "Успіх", href: "wireframes/task-success.html" }
+        { title: "Успіх", href: "wireframes/task-success.html" },
+        { title: "Режим колеги", href: "wireframes/task-colleague.html" }
       ] }
     ] },
     { group: "Журнал", screens: [
@@ -58,10 +60,17 @@ window.NAV_TREE = [
         { title: "Завантаження", href: "wireframes/catalog-loading.html" },
         { title: "Порожньо", href: "wireframes/catalog-empty.html" },
         { title: "Помилка", href: "wireframes/catalog-error.html" },
-        { title: "Успіх", href: "wireframes/catalog-success.html" }
+        { title: "Успіх", href: "wireframes/catalog-success.html" },
+        { title: "Контент гри (рев'юер)", href: "wireframes/catalog-reviewer.html" }
       ] }
     ] },
     { group: "Колекція", screens: [
+      { title: "Колекція", href: "wireframes/profile.html", states: [
+        { title: "Завантаження", href: "wireframes/profile-loading.html" },
+        { title: "Порожньо", href: "wireframes/profile-empty.html" },
+        { title: "Помилка", href: "wireframes/profile-error.html" },
+        { title: "Колекція колеги", href: "wireframes/profile-colleague.html" }
+      ] },
       { title: "Досягнення", href: "wireframes/achievement.html", states: [
         { title: "Завантаження", href: "wireframes/achievement-loading.html" },
         { title: "Помилка", href: "wireframes/achievement-error.html" }
@@ -80,6 +89,13 @@ window.NAV_TREE = [
         { title: "Успіх", href: "wireframes/request-success.html" }
       ] }
     ] },
+    { group: "Команда", screens: [
+      { title: "Команда", href: "wireframes/feed.html", states: [
+        { title: "Завантаження", href: "wireframes/feed-loading.html" },
+        { title: "Порожньо", href: "wireframes/feed-empty.html" },
+        { title: "Помилка", href: "wireframes/feed-error.html" }
+      ] }
+    ] },
     { group: "Рев'ю", screens: [
       { title: "Черга рев'ю", href: "wireframes/review-queue.html", states: [
         { title: "Завантаження", href: "wireframes/review-queue-loading.html" },
@@ -90,6 +106,14 @@ window.NAV_TREE = [
         { title: "Завантаження", href: "wireframes/review-loading.html" },
         { title: "Помилка", href: "wireframes/review-error.html" },
         { title: "Успіх", href: "wireframes/review-success.html" }
+      ] }
+    ] },
+    { group: "Видача винагород", screens: [
+      { title: "Запити на винагороди", href: "wireframes/requests-admin.html", states: [
+        { title: "Завантаження", href: "wireframes/requests-admin-loading.html" },
+        { title: "Порожньо", href: "wireframes/requests-admin-empty.html" },
+        { title: "Помилка", href: "wireframes/requests-admin-error.html" },
+        { title: "Успіх", href: "wireframes/requests-admin-success.html" }
       ] }
     ] }
   ] }

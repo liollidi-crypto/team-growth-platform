@@ -2,20 +2,26 @@
 <!--
   Екран: Магазин (sitemap.md, реєстр: група «Магазин», файл rewards.html).
   Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
-  Flow: R5 (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Flow: R5 (flows.md). Модель — Game Experience Concept, розділи 2, 10, 13.
+  Верхня панель — wfkit.header('rewards'); посилання — лише на наявні сторінки (_conventions.md, розділ 4).
+  Дані — демо-набір (_conventions.md, розділ 5). Написи — ключі microcopy.md (data-key); нові ключі — у списку координатора.
   Вартість винагород — ілюстративна з брифу (розділ 5), не затверджений баланс; «Піца або сертифікат» — 4 ★ [?], щоб у демо-наборі
   (4,5 ★) була досяжна винагорода. Половинки зірочок — ❓ 32.
-  Стан: loading — баланс і винагороди (flows.md, R5, RW_LOAD).
+  Переглянуто 2026-12-14 за концепцією:
+  - винагороди — не сітка карток, а прилавок: один ряд предметів від найближчого до найдальшого, у кожного ціна й дієслово
+    («Обміняти») або відстань «ще N ★» текстом; під прилавком — куди піти за зірочками (до пригод, до побічних квестів);
+  - поруч із балансом сказано, що обмін не змінює Колекцію: «Магазин» не читається як витрата досягнень (❓ 14);
+  - «Обміняти» відкриває модальне вікно підтвердження резервування (концепція, розділ 10): що резервується, скільки лишиться,
+    вартість фіксується в запиті, до погодження можна скасувати → «Підтвердити обмін» → rewards-success.html.
+  Стан: loading — баланс і винагороди (flows.md, R5, RW_LOAD). Вхід у flow — баланс у верхній панелі.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Магазин — завантаження — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Магазин — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -54,15 +60,28 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -71,23 +90,33 @@
         <p class="wf-zone">Зона 1 · Магазин · job R5</p>
         <h1>Магазин</h1>
       </header>
-      <section aria-labelledby="rw-title" aria-busy="true">
-        <p class="wf-zone">Зона 2–3 · Баланс і винагороди · завантаження</p>
-        <h2 id="rw-title" data-key="section.shop.catalog">Винагороди</h2>
+      <section aria-labelledby="bal-title" aria-busy="true">
+        <p class="wf-zone">Зона 2 · Доступний баланс · завантаження</p>
+        <h2 id="bal-title" data-key="nav.balance">Доступний баланс</h2>
         <p class="wf-muted wf-small" role="status" data-key="state.shop.loading">Завантажуємо баланс і винагороди</p>
-        <ul class="wf-list wf-grid">
+        <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar is-short"></div><div class="wf-bar is-short"></div></div>
+      </section>
+      <section aria-labelledby="rw-title" aria-busy="true">
+        <p class="wf-zone">Зона 3 · Прилавок винагород · завантаження</p>
+        <h2 id="rw-title" data-key="section.shop.catalog">Винагороди</h2>
+        <ol class="wf-list">
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
         <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
-        </ul>
+        </ol>
+      </section>
+      <section aria-labelledby="req-title" aria-busy="true">
+        <p class="wf-zone">Зона 4 · Мої запити · завантаження</p>
+        <h2 id="req-title" data-key="section.shop.requests">Мої запити</h2>
+        <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar is-short"></div></div>
       </section>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

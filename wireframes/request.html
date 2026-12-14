@@ -2,19 +2,32 @@
 <!--
   Екран: Запит на винагороду (sitemap.md, реєстр: група «Магазин», файл request.html).
   Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
-  Flow: R5: REQ (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Empty — «—» у реєстрі. Інші статуси (Погоджено, Видано, Очікує рішення учасника) — той самий екран з іншим вмістом, не намальовано.
-  Базова сторінка: «Запитано», 4 ★ зарезервовано, вирішує Андрій Мельник. «Скасувати запит» → request-success.html ✅ (до погодження — сам).
+  Flow: R5: REQ (flows.md). Модель — Game Experience Concept, розділи 7, 10.
+  Верхня панель — wfkit.header('rewards'): активна зона — Магазин. Дані — демо-набір. Написи — ключі microcopy.md (data-key).
+  Вхід: «Мої запити» в Магазині й «До запиту» після обміну (обидва → request-loading.html), сповіщення про статус запиту.
+  Empty — «—» у реєстрі: екран відкривається лише з конкретного запиту.
+  Статус показано шляхом запиту: Запитано → Погоджено → Видано; поточна точка позначена текстом і aria-current.
+  Інші статуси — той самий екран з іншим вмістом (окремих сторінок не малюємо):
+  - Погоджено ✅ — точка «Погоджено» пройдена, під нею повідомлення з шаблону винагороди, яке підставив і міг відредагувати лід
+    (для мерчу — «Орієнтовний термін отримання — 5–10 робочих днів»; для піци шаблону в демо немає [?]); скасувати — лише за згодою рев'юера, тож
+    замість «Скасувати запит» — коментар для рев'юера з проханням; нагадувань рев'юеру немає ✅;
+  - Видано ✅ — мала подія «Нагорода отримана» (event.reward_given), зірочки перейшли у використані; Колекція не змінилась;
+    скасування немає;
+  - Очікує рішення учасника ✅ — коментар рев'юера з причиною (обов'язковий) і альтернативи: інша дата, персональна альтернатива
+    (один чи кілька призів, за початковою вартістю), інша винагорода (дешевша — різниця в баланс; дорожча — доплата за згодою,
+    якщо вистачає балансу), відкласти отримання (запит активний, зірочки зарезервовано). Рішення ухвалює гравець; «Скасувати запит»
+    доступне. Бракує на доплату — стан «Помилка», варіант PAY_ERR: «Інша альтернатива» чи «Дозаробити» → home.html;
+  - Скасовано ✅ — зірочки повністю повернулись у доступний баланс (request-success.html — момент скасування).
+  Базова сторінка: «Запитано», 4 ★ зарезервовано, вирішує Андрій Мельник. «Скасувати запит» → вікно #cancel (до погодження — сам ✅)
+  → «Скасувати запит» → request-success.html; «Залишити запит» → request.html.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Запит на винагороду — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -34,7 +47,12 @@
   <p>Розвилка «Рев'юер ухвалив рішення?»</p>
   <ul>
     <li>ні — чекає; рев'юеру нагадують кожні 3 робочі дні</li>
-    <li>так — «Погоджено» чи «Очікує рішення учасника» (ще не намальовано)</li>
+    <li>так — «Погоджено» чи «Очікує рішення учасника» (варіанти в коментарі)</li>
+  </ul>
+  <p>Розвилка «Скасовує запит?»</p>
+  <ul>
+    <li><a href="#cancel">так → підтвердження скасування</a></li>
+    <li>ні — запит активний, ця сторінка</li>
   </ul>
 </nav>
 
@@ -47,41 +65,92 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 0,5 зірки">★ 0,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
   <main class="app-main">
       <header>
         <p class="wf-zone">Зона 1 · Запит на винагороду · job R5</p>
-        <p><a href="rewards.html" data-key="action.to_shop">← До Магазину</a></p>
+        <p><a href="rewards.html" data-key="action.to_shop">До Магазину</a></p>
         <h1><span class="wf-muted wf-small">Запит на винагороду</span> Піца або сертифікат на доставку</h1>
       </header>
       <section aria-labelledby="st-title">
-        <p class="wf-zone">Зона 2 · Статус запиту</p>
-        <h2 id="st-title">◷ Запитано</h2>
-        <dl class="wf-small">
-          <dt data-key="label.request_cost">Вартість</dt><dd>4 ★ · <span data-key="label.reserved_stars">4 ★ зарезервовано</span></dd>
-          <dt data-key="label.request_created">Створено</dt><dd>14 грудня</dd>
-          <dt data-key="label.decides">Вирішує</dt><dd>Рев'юер: Андрій Мельник</dd>
-        </dl>
-        <form class="wf-bare" action="request-success.html" method="get">
-          <p class="wf-muted wf-small" data-key="label.cancel_hint">До погодження скасовуєш сам: зірочки повернуться в баланс</p>
-          <footer><button type="submit" data-key="action.cancel_request">Скасувати запит</button></footer>
-        </form>
+        <p class="wf-zone">Зона 2 · Шлях запиту: Запитано → Погоджено → Видано</p>
+        <h2 id="st-title">Запитано</h2>
+        <div class="wf-route">
+          <ol>
+            <li class="wf-point is-open" aria-current="step"><article aria-labelledby="pt-1">
+              <h3 id="pt-1">Запитано · 14 грудня</h3>
+              <dl class="wf-small">
+                <dt data-key="label.decides">Вирішує</dt><dd>Рев'юер: Андрій Мельник</dd>
+              </dl>
+              <p class="wf-muted wf-small" data-key="label.request_reminder">Поки рішення немає, рев'юеру нагадуємо кожні 3 робочі дні</p>
+            </article></li>
+            <li class="wf-point is-fog"><article aria-labelledby="pt-2">
+              <h3 id="pt-2">Погоджено</h3>
+              <p class="wf-small" data-key="state.shop.success_next">Лід погодить запит і напише, коли й як отримаєш винагороду</p>
+            </article></li>
+            <li class="wf-point is-fog"><article aria-labelledby="pt-3">
+              <h3 id="pt-3">Видано</h3>
+              <p class="wf-small" data-key="event.reward_given">Нагорода отримана</p>
+            </article></li>
+          </ol>
+        </div>
       </section>
+      <section aria-labelledby="cost-title">
+        <p class="wf-zone">Зона 3 · Зірочки запиту · приватне</p>
+        <h2 id="cost-title" data-key="label.reserved_stars">4 ★ зарезервовано</h2>
+        <dl>
+          <dt data-key="label.request_cost">Вартість</dt><dd>4 ★</dd>
+          <dt data-key="label.request_created">Створено</dt><dd>14 грудня</dd>
+        </dl>
+        <p class="wf-muted wf-small" data-key="label.price_fixed">Вартість фіксується в запиті: якщо в Магазині вона зміниться, твій запит це не зачепить</p>
+        <footer>
+          <p class="wf-small" data-key="label.cancel_hint">До погодження скасовуєш сам: зірочки повернуться в баланс</p>
+          <a class="wf-action" href="#cancel" data-key="action.cancel_request">Скасувати запит</a>
+        </footer>
+      </section>
+      <!-- Підтвердження скасування (бриф, розділ 5 ✅: до погодження учасник скасовує сам). Відкривається «Скасувати запит» (#cancel) -->
+      <div id="cancel" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="cn-title" aria-describedby="cn-text">
+          <p class="wf-zone">Підтвердження скасування · R5: Q_CANCEL → CANCELLED</p>
+          <h2 id="cn-title" data-key="state.request.cancel.title">Скасувати запит?</h2>
+          <p id="cn-text" data-key="state.request.cancel.text">4 ★ повернуться в доступний баланс. Обміняти їх можна знову будь-коли.</p>
+          <dl class="wf-small">
+            <dt data-key="label.will_be_available">Стане доступно</dt><dd>4,5 ★</dd>
+          </dl>
+          <footer>
+            <form class="wf-bare" action="request-success.html" method="get"><button type="submit" data-key="action.cancel_request">Скасувати запит</button></form>
+            <a class="wf-action" href="request.html" data-key="action.keep_request">Залишити запит</a>
+          </footer>
+        </section>
+      </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

@@ -3,21 +3,25 @@
   Екран: Рев'ю подання (sitemap.md, реєстр: група «Рев'ю», файл review.html).
   Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R2 — Зробити свою роботу зрозумілою іншому; R3 — Довести роботу до сильнішого результату; R4 — Допомогти людині зробити наступний крок.
   Flow: R4: RV → рішення (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Верхня панель — header_reviewer('review') з набору wfkit (2026-12-14).
+  Дані — демо-набір брифу раунду 2026-12-14: здача Олени з task-success.html (11 грудня). Написи — ключі microcopy.md (data-key).
   Екран дії: рев'юер ухвалює рішення. Базова сторінка — форма: подання, критерії поруч (з ними рев'юер звіряє роботу), рішення.
   «Повернути на доопрацювання» — окрема форма з обов'язковим коментарем ✅ (required браузера, без JS). Empty — «—».
+  2026-12-14: додано стрічку коментарів завдання ✅ (flows.md, R4, «Статуси й моменти»): відповідь у стрічці не є рішенням.
+  Гілки R4 «Власне подання?» і «Інший рев'юер уже вирішив?» у демо не трапляються (Андрій — лише рев'юер, і рев'юер один),
+  тому їх перелічено в панелі переходів без сторінки: власне — перевіряє інший рев'юер ✅ (якщо рев'юер один — запросити другого ✅);
+  уже вирішено — показано яке рішення, двох рішень не буває ✅.
   Стан: error — рішення не збережено (flows.md, R4, DEC_ERR): коментар на місці [?], «Спробувати ще» → review-loading.html;
-  після другого збою — подання лишилось у черзі (X_DEC). Інші варіанти: без коментаря повернути не можна (COMMENT_ERR, required);
-  подання не завантажилось (RV_ERR).
+  після другого збою — подання лишилось у черзі (X_DEC). Інші варіанти: без коментаря повернути не можна (COMMENT_ERR, required
+  на базовій сторінці); подання не завантажилось (RV_ERR) — «Подання не завантажилось» + «Спробувати ще» і «До черги».
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рев'ю подання — помилка — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Рев'ю подання — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -50,13 +54,25 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="review-queue.html" aria-current="page" data-key="nav.reviewer.review">Рев'ю</a></li>
-        <li><a data-key="nav.reviewer.content">Контент гри</a></li>
-        <li><a data-key="nav.reviewer.rewards">Видача винагород</a></li>
+        <li><a href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" data-key="nav.reviewer.rewards">Видача винагород</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 1 нове">Сповіщення · 1</button></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -65,12 +81,12 @@
         <p class="wf-zone">Зона 1 · Рев'ю подання · job R4</p>
         <p><a href="review-queue.html" data-key="action.to_queue">← До черги</a></p>
         <h1><span class="wf-muted wf-small">Рев'ю подання</span> Впровадження в реальний проєкт</h1>
-        <p class="wf-small">Олена Коваль · Design System Master, етап 4 · 3 ★ · <span data-key="label.attempt">Спроба 1</span> · <span data-key="label.submitted_on">Здано</span> 11 грудня</p>
+        <p class="wf-small">Олена Коваль · Design System Master, етап 4 · 3 ★ · <span data-key="label.real_project">Реальний проєкт</span> · <span data-key="label.attempt">Спроба 1</span> · <span data-key="label.submitted_on">Здано</span> 11 грудня</p>
       </header>
       <div class="wf-cols">
-        <section aria-labelledby="work-title">
+        <section id="work" aria-labelledby="work-title">
           <p class="wf-zone">Зона 2 · Робота · звірити з критеріями</p>
-          <h2 id="work-title">Здача</h2>
+          <h2 id="work-title" data-key="section.quest.submit">Здача</h2>
           <dl class="wf-small">
             <dt data-key="label.result_link">Посилання на результат</dt><dd>https://www.figma.com/file/client-cabinet-ds</dd>
             <dt data-key="label.submit_comment">Коментар для рев'юера (необов'язково)</dt><dd>Бібліотека на 4 екранах кабінету клієнта: картки, таблиці, фільтри. Розробка забрала компоненти без перемальовування.</dd>
@@ -81,9 +97,10 @@
             <li>Посилання на файл Figma з цими екранами відкривається без твого доступу.</li>
             <li>Коротко: що змінилося для команди чи проєкту.</li>
           </ul>
+
         </section>
         <section class="wf-stack" aria-labelledby="dec-title">
-          <p class="wf-zone">Зона 3 · Рішення</p>
+          <p class="wf-zone">Зона 3 · Рішення · одне на подання затверджено</p>
           <h2 id="dec-title">Рішення</h2>
           <section role="alert" aria-labelledby="dec-err">
             <h3 id="dec-err" data-key="state.review.error.title">Рішення не збережено</h3>
@@ -97,7 +114,7 @@
             </fieldset>
             <footer><button type="submit" data-key="action.retry">Спробувати ще</button></footer>
           </form>
-          <form class="wf-bare" action="review-loading.html" method="get" aria-label="Повернути на доопрацювання">
+          <form id="return" class="wf-bare" action="review-loading.html" method="get" aria-label="Повернути на доопрацювання">
             <fieldset>
               <legend data-key="action.return">Повернути на доопрацювання</legend>
               <label><span data-key="label.decision_comment">Коментар для учасника</span><textarea name="return_comment" rows="3" required aria-describedby="req-hint"></textarea></label>
@@ -110,7 +127,7 @@
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  Екран: Колекція (sitemap.md, реєстр: група «Колекція», файл profile.html).
+  Jobs (jtbd.md): S2 — Мати переконливе свідчення вміння; R5 — Дійти до того, що для мене цінне.
+  Flow: S2 (flows.md): вкладка «Колекція» чи «До Колекції» з «Досягнення» → loading → Колекція → «Досягнення» → «Поділитися».
+  Модель (Game Experience Concept, розділ 9): вітрина артефактів, а не сітка карток і не профіль-dashboard. Здобуті образи
+  стоять на тій самій полиці, що й контури ще не здобутих, — як на мапі: мета, а не докір. Стан артефакта — рамкою об'єкта,
+  як на мапі (пунктир — контур «Доступний», суцільна — «У процесі», подвійна — здобутий), і текстом поруч (бриф, розділ 9).
+  Відзнаки — у картці своєї пригоди; відзнаки побічних квестів — групою «Внесок у команду».
+  Дані — демо-набір _conventions.md, розділ 5, на 14 грудня. Написи — ключі microcopy.md (data-key); нові ключі —
+  scratchpad/kit/out/collection-microcopy.md (до перенесення в microcopy.md).
+  Назва пригоди й дієслово входу → trophy.html. Маршрут намальовано лише для Design System Master; Team Player і Доступність
+  ведуть на той самий файл як на шаблон екрана «Пригода» — так само, як три пригоди на home.html. Тут базова trophy.html,
+  а не -loading: вхід у маршрут з Колекції — контекстний перехід (sitemap.md, «Переглянути» на артефакті), у flow S2 його немає.
+  Відзнака → achievement.html. Демо-картка «Досягнення» показує артефакт (момент 18 грудня). Картка відзнаки — той самий екран
+  без нового файлу: зона 2 «Відзнака» замість «Артефакт» з полями сутності «Відзнака» (sitemap.md, рядок 8): квест і його
+  пригода, категорія, зірочки, дата; здані результати — лише автор і рев'юери ✅; реакції колег; «Поділитися», «До Колекції».
+  Стан: error — Колекція не завантажилась (flows.md, S2, COL_ERR): «Спробувати ще» → profile-loading.html; після другого
+  збою — до пригод (X_COL), зароблене не втрачено ✅.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колекція — помилка — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Колекція»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="profile.html">Базова сторінка</a></li>
+    <li><a href="profile-loading.html">Завантаження</a></li>
+    <li><a href="profile-empty.html">Порожньо</a></li>
+    <li><a href="profile-error.html" aria-current="page">Помилка</a></li>
+    <li><a href="profile-colleague.html">Колекція колеги</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow S2 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow S2">
+  <p>Розвилка 1 «Повтор вдався?» — «Спробувати ще»</p>
+  <ul>
+    <li><a href="profile-loading.html">так → завантаження Колекції</a></li>
+    <li><a href="home.html">ні → до пригод, зароблене не втрачено</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" aria-current="page" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Колекція · помилка</p>
+        <h1>Колекція</h1>
+      </header>
+      <article role="alert" aria-labelledby="err-title">
+        <h2 id="err-title" data-key="state.collection.error.title">Колекція не завантажилась</h2>
+        <p data-key="state.collection.error.text">Артефакти, відзнаки й зароблені зірочки збережено, нічого не загубилось. Спробуй ще раз або повернись до пригод.</p>
+        <footer>
+          <form class="wf-bare" action="profile-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+          <a class="wf-action" href="home.html" data-key="action.back_home">Повернутися до пригод</a>
+        </footer>
+        <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+      </article>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

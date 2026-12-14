@@ -2,19 +2,31 @@
 <!--
   Екран: Запит на винагороду (sitemap.md, реєстр: група «Магазин», файл request.html).
   Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
-  Flow: R5: REQ (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Empty — «—» у реєстрі. Інші статуси (Погоджено, Видано, Очікує рішення учасника) — той самий екран з іншим вмістом, не намальовано.
+  Flow: R5: REQ (flows.md). Модель — Game Experience Concept, розділи 7, 10.
+  Верхня панель — wfkit.header('rewards'): активна зона — Магазин. Дані — демо-набір. Написи — ключі microcopy.md (data-key).
+  Вхід: «Мої запити» в Магазині й «До запиту» після обміну (обидва → request-loading.html), сповіщення про статус запиту.
+  Empty — «—» у реєстрі: екран відкривається лише з конкретного запиту.
+  Статус показано шляхом запиту: Запитано → Погоджено → Видано; поточна точка позначена текстом і aria-current.
+  Інші статуси — той самий екран з іншим вмістом (окремих сторінок не малюємо):
+  - Погоджено ✅ — точка «Погоджено» пройдена, під нею повідомлення з шаблону винагороди, яке підставив і міг відредагувати лід
+    (для мерчу — «Орієнтовний термін отримання — 5–10 робочих днів»; для піци шаблону в демо немає [?]); скасувати — лише за згодою рев'юера, тож
+    замість «Скасувати запит» — коментар для рев'юера з проханням; нагадувань рев'юеру немає ✅;
+  - Видано ✅ — мала подія «Нагорода отримана» (event.reward_given), зірочки перейшли у використані; Колекція не змінилась;
+    скасування немає;
+  - Очікує рішення учасника ✅ — коментар рев'юера з причиною (обов'язковий) і альтернативи: інша дата, персональна альтернатива
+    (один чи кілька призів, за початковою вартістю), інша винагорода (дешевша — різниця в баланс; дорожча — доплата за згодою,
+    якщо вистачає балансу), відкласти отримання (запит активний, зірочки зарезервовано). Рішення ухвалює гравець; «Скасувати запит»
+    доступне. Бракує на доплату — стан «Помилка», варіант PAY_ERR: «Інша альтернатива» чи «Дозаробити» → home.html;
+  - Скасовано ✅ — зірочки повністю повернулись у доступний баланс (request-success.html — момент скасування).
   Стан: loading — статус запиту (flows.md, R5, REQ_LOAD).
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Запит — завантаження — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Запит на винагороду — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -47,33 +59,51 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 0,5 зірки">★ 0,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
   <main class="app-main">
       <header>
         <p class="wf-zone">Зона 1 · Запит на винагороду · job R5</p>
-        <p><a href="rewards.html" data-key="action.to_shop">← До Магазину</a></p>
+        <p><a href="rewards.html" data-key="action.to_shop">До Магазину</a></p>
         <h1><span class="wf-muted wf-small">Запит на винагороду</span> Піца або сертифікат на доставку</h1>
       </header>
       <section aria-labelledby="st-title" aria-busy="true">
-        <p class="wf-zone">Зона 2 · Статус запиту · завантаження</p>
+        <p class="wf-zone">Зона 2 · Шлях запиту · завантаження</p>
         <h2 id="st-title" data-key="state.request.loading">Завантажуємо статус запиту</h2>
         <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar is-short"></div><div class="wf-bar"></div><div class="wf-bar is-short"></div></div>
+      </section>
+      <section aria-labelledby="cost-title" aria-busy="true">
+        <p class="wf-zone">Зона 3 · Зірочки запиту · завантаження</p>
+        <h2 id="cost-title" data-key="label.reserved">Зарезервовано</h2>
+        <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar is-short"></div></div>
       </section>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

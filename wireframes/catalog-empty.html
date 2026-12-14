@@ -2,21 +2,24 @@
 <!--
   Екран: Журнал (sitemap.md, реєстр: група «Журнал», файл catalog.html).
   Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися.
-  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі) (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Базова сторінка — вкладка «Побічні»: доступні побічні квести, мої побічні квести, форма пропозиції й «Мої пропозиції».
-  Вкладку «Основні» й брифінг побічного квесту ще не намальовано — посилання без href.
-  Стан: empty — побічних квестів немає (flows.md, R1, CAT_EMPTY): пояснення, форма пропозиції на цьому ж екрані
+  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі); M: «Усі квести в Журналі» з Quest Tracker (flows.md).
+  Game Experience Concept, розділ 8: Журнал — огляд, а не дослідження; мапа лишається головним входом.
+  Вкладки без JS (_frame.css, «Вкладки без JS»): «Побічні» — панель за замовчуванням (catalog.html), «Основні» — catalog.html#main.
+  Рядок вкладок стоїть у кожній панелі, щоб aria-current відповідав відкритій вкладці.
+  Дані — демо-набір _conventions.md, розділ 5, і BRIEF 2026-12-14. Написи — ключі microcopy.md (data-key);
+  нові ключі — у out/journal-microcopy.md (координатор перенесе в microcopy.md).
+  Режим рев'юера — catalog-reviewer.html (група «Рев'ю»): пункт перемикача станів.
+  Стан: empty — побічних квестів немає (flows.md, R1, CAT_EMPTY): пояснення, «Запропонувати квест» (форма на цьому ж екрані)
   і другий вихід «Повернутися до пригод» (sitemap.md, «Empty-стани: з чого почати»).
+  Вкладка «Основні» (#main) у цьому стані — розпочатих квестів немає: «Обрати пригоду» → мапа (action.to_adventures).
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Журнал — порожньо — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Журнал — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -29,6 +32,7 @@
     <li><a href="catalog-empty.html" aria-current="page">Порожньо</a></li>
     <li><a href="catalog-error.html">Помилка</a></li>
     <li><a href="catalog-success.html">Успіх</a></li>
+    <li><a href="catalog-reviewer.html">Контент гри (рев'юер)</a></li>
   </ul>
 </nav>
 
@@ -50,15 +54,28 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" aria-current="page" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -66,39 +83,60 @@
       <header>
         <p class="wf-zone">Зона 1 · Журнал · job M, R1</p>
         <h1>Журнал</h1>
+      </header>
+      <div class="wf-tabpanels">
+        <section id="side" class="wf-tabpanel is-default" aria-labelledby="empty-title">
         <nav aria-label="Вкладки Журналу">
           <ul class="wf-tabs">
-            <li><a data-key="section.journal.main">Основні</a></li>
-            <li><a href="catalog.html" aria-current="page" data-key="section.journal.side">Побічні</a></li>
+            <li><a href="#main" data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog-empty.html" aria-current="page" data-key="section.journal.side">Побічні</a></li>
           </ul>
         </nav>
-      </header>
-      <article aria-labelledby="empty-title">
-        <p class="wf-zone">Зона 2 · Доступні побічні квести · порожньо</p>
-        <h2 id="empty-title" data-key="state.journal.empty.title">Побічних квестів поки немає</h2>
-        <p data-key="state.journal.empty.text">Лід ще не додав жодного. Запропонуй свій: що корисного для команди ти міг би зробити?</p>
-        <footer>
-          <a class="wf-primary" href="#propose" data-key="action.propose">Запропонувати квест</a>
-          <a class="wf-action" href="home.html" data-key="action.back_home">Повернутися до пригод</a>
-        </footer>
-      </article>
-      <form id="propose" action="catalog-success.html" method="get" aria-labelledby="prop-title">
-        <p class="wf-zone">Зона 3 · Свій побічний квест · запропонувати</p>
-        <h2 id="prop-title" data-key="section.journal.propose">Свій побічний квест</h2>
-        <label><span data-key="label.proposal_title">Назва</span><input name="title" required></label>
-        <label><span data-key="label.proposal_text">Опис</span><textarea name="text" rows="3" required></textarea></label>
-        <label><span data-key="label.proposal_benefit">Очікувана користь для команди</span><textarea name="benefit" rows="2" required></textarea></label>
-        <p class="wf-muted wf-small" data-key="label.proposal_hint">Лід розгляне пропозицію, визначить критерії й створить побічний квест</p>
-        <footer><button type="submit" data-key="action.proposal_send">Надіслати пропозицію</button></footer>
-      </form>
-      <section aria-labelledby="my-prop">
-        <h2 id="my-prop" data-key="section.my_proposals">Мої пропозиції</h2>
-        <p class="wf-muted wf-small" data-key="label.no_proposals">Пропозицій ще немає</p>
-      </section>
+          <article aria-labelledby="empty-title">
+            <p class="wf-zone">Зона 2 · Доступні побічні квести · порожньо</p>
+            <h2 id="empty-title" data-key="state.journal.empty.title">Побічних квестів поки немає</h2>
+            <p data-key="state.journal.empty.text">Лід ще не додав жодного. Запропонуй свій: що корисного для команди ти міг би зробити?</p>
+            <footer>
+              <a class="wf-primary" href="#propose" data-key="action.propose">Запропонувати квест</a>
+              <a class="wf-action" href="home.html" data-key="action.back_home">Повернутися до пригод</a>
+            </footer>
+          </article>
+          <form id="propose" action="catalog-success.html" method="get" aria-labelledby="prop-title">
+            <p class="wf-zone">Зона 4 · Свій побічний квест · запропонувати (R1, PROP_FORM)</p>
+            <h2 id="prop-title" data-key="section.journal.propose">Свій побічний квест</h2>
+            <label><span data-key="label.proposal_title">Назва</span><input name="title" required></label>
+            <label><span data-key="label.proposal_text">Опис</span><textarea name="text" rows="3" required></textarea></label>
+            <label><span data-key="label.proposal_benefit">Очікувана користь для команди</span><textarea name="benefit" rows="2" required></textarea></label>
+            <p class="wf-muted wf-small" data-key="label.proposal_hint">Лід розгляне пропозицію, визначить критерії й створить побічний квест</p>
+            <footer><button type="submit" data-key="action.proposal_send">Надіслати пропозицію</button></footer>
+          </form>
+          <section aria-labelledby="my-prop">
+            <h2 id="my-prop" data-key="section.my_proposals">Мої пропозиції</h2>
+            <p class="wf-muted wf-small" data-key="label.no_proposals">Пропозицій ще немає</p>
+          </section>
+        </section>
+        <section id="main" class="wf-tabpanel" aria-labelledby="main-empty-title">
+        <nav aria-label="Вкладки Журналу">
+          <ul class="wf-tabs">
+            <li><a href="#main" aria-current="page" data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog-empty.html" data-key="section.journal.side">Побічні</a></li>
+          </ul>
+        </nav>
+          <article aria-labelledby="main-empty-title">
+            <p class="wf-zone">Зона 2 · Основні квести · порожньо</p>
+            <h2 id="main-empty-title" data-key="state.journal.main_empty.title">Розпочатих квестів ще немає</h2>
+            <p data-key="state.journal.main_empty.text">Обери пригоду на мапі й прийми перший виклик — квест з'явиться тут.</p>
+            <footer>
+              <a class="wf-primary" href="home.html" data-key="action.to_adventures">Обрати пригоду</a>
+              <a class="wf-action" href="catalog-empty.html" data-key="action.to_side_quests">До побічних квестів</a>
+            </footer>
+          </article>
+        </section>
+      </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

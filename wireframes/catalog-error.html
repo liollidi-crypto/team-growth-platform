@@ -2,22 +2,27 @@
 <!--
   Екран: Журнал (sitemap.md, реєстр: група «Журнал», файл catalog.html).
   Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися.
-  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі) (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Базова сторінка — вкладка «Побічні»: доступні побічні квести, мої побічні квести, форма пропозиції й «Мої пропозиції».
-  Вкладку «Основні» й брифінг побічного квесту ще не намальовано — посилання без href.
+  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі); M: «Усі квести в Журналі» з Quest Tracker (flows.md).
+  Game Experience Concept, розділ 8: Журнал — огляд, а не дослідження; мапа лишається головним входом.
+  Вкладки без JS (_frame.css, «Вкладки без JS»): «Побічні» — панель за замовчуванням (catalog.html), «Основні» — catalog.html#main.
+  Рядок вкладок стоїть у кожній панелі, щоб aria-current відповідав відкритій вкладці.
+  Дані — демо-набір _conventions.md, розділ 5, і BRIEF 2026-12-14. Написи — ключі microcopy.md (data-key);
+  нові ключі — у out/journal-microcopy.md (координатор перенесе в microcopy.md).
+  Режим рев'юера — catalog-reviewer.html (група «Рев'ю»): пункт перемикача станів.
   Стан: error — Журнал не завантажився (flows.md, R1, CAT_ERR): «Спробувати ще» → catalog-loading.html; після другого збою — до пригод (X_BACK).
-  Інші варіанти (у коментарі): не всі поля пропозиції заповнено — біля поля (PROP_ERR, у вайрфреймі — required браузера);
-  збій надсилання пропозиції — текст збережено + «Спробувати ще» (PROP_SERR).
+  Інші варіанти (у коментарі, _conventions.md, розділ 7):
+  — не всі поля пропозиції заповнено — біля поля (PROP_ERR, у вайрфреймі — required браузера), введене не губиться;
+  — збій надсилання пропозиції (PROP_SERR) — текст збережено [?] + «Спробувати ще»; після другого збою — до пригод;
+  — не вдалося прийняти виклик побічного квесту (START_ERR) — у панелі квесту «Спробувати ще», квест лишається «Доступне»;
+    після другого збою — «Закрити» в Журнал (X_BACK).
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Журнал — помилка — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Журнал — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -30,6 +35,7 @@
     <li><a href="catalog-empty.html">Порожньо</a></li>
     <li><a href="catalog-error.html" aria-current="page">Помилка</a></li>
     <li><a href="catalog-success.html">Успіх</a></li>
+    <li><a href="catalog-reviewer.html">Контент гри (рев'юер)</a></li>
   </ul>
 </nav>
 
@@ -51,15 +57,28 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" aria-current="page" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -67,13 +86,14 @@
       <header>
         <p class="wf-zone">Зона 1 · Журнал · job M, R1</p>
         <h1>Журнал</h1>
+      </header>
+      <div class="wf-stack">
         <nav aria-label="Вкладки Журналу">
           <ul class="wf-tabs">
-            <li><a data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog.html#main" data-key="section.journal.main">Основні</a></li>
             <li><a href="catalog.html" aria-current="page" data-key="section.journal.side">Побічні</a></li>
           </ul>
         </nav>
-      </header>
       <article role="alert" aria-labelledby="err-title">
         <h2 id="err-title" data-key="state.journal.error.title">Журнал не завантажився</h2>
         <p data-key="state.journal.error.text">Твої квести й пропозиції збережено. Спробуй ще раз або повернись до пригод.</p>
@@ -83,10 +103,11 @@
         </footer>
         <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
       </article>
+      </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

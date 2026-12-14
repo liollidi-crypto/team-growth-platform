@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--
+  Екран: Пригода (sitemap.md, реєстр: група «Пригоди», файл trophy.html) — режим редагування для рев'юера
+  (sitemap.md, «Що на екранах учасника»: «Режим редагування для рев'юера — побудова маршруту з етапів»; «Прив'язані функції»:
+  trophy-edit.html — Редактор трофея). Файл режиму — trophy-edit.html (правило режимів 2026-12-14).
+  Jobs (jtbd.md): R1 і M учасника — рев'юер будує маршрут таким, яким його проходитимуть.
+  Flow: окремого flow в flows.md немає; вхід — «Створити трофей» і «Редагувати» в «Контенті гри» (catalog-reviewer.html).
+  Модель: game-experience-concept.md, розділ 12 — редактор трофея як побудова маршруту з етапів; розділ 6 — маршрут
+  з артефактом наприкінці; розділ 14 — візуальне представлення: для MVP набір готових образів, з якого рев'юер обирає 🟡.
+  Поля трофея (бриф, розділ 3 ✅): назва, опис, мета, категорія hard/soft (етапи її успадковують), візуальне представлення,
+  доступність — уся команда чи конкретні учасники (для трофея цілком ✅), етапи в порядку. Поля етапу ✅: назва, мета, умови,
+  критерії приймання, вага 1/2/3 (задає рев'юер, гравець бачить до старту), «реальний проєкт», тип «Допоміг колезі».
+  Підсумок — сума зірочок етапів + 2 за пригоду ✅. Без JS сума не перераховується: показано для демо-ваг.
+  Демо: чернетка «UX-письмо» [демо] — 4 етапи, 1 + 2 + 2 + 3 = 8 + 2 ★, доступна Олені й Ігорю. Гравці чернетку не бачать.
+  Дії:
+  - «Додати етап» → #stage-new: нова точка перед артефактом (поля без required, бо прихована точка блокувала б надсилання;
+    у продукті нова точка обов'язкова до активації).
+  - «Вище», «Нижче», «Прибрати» — кнопки без JS (у вайрфреймі не діють).
+  - «Зберегти чернетку» (formnovalidate: чернетку можна зберегти незаповненою) → результат #saved.
+  - «Активувати» (required на ключових полях — помилка введення біля поля браузером) → результат #activated: пригода з'явиться
+    на мапі гравців, яким доступна, як «Нова пригода» ✅ (подія game-experience-concept.md, розділ 7).
+  Стани режиму — у коментарі, окремих сторінок немає (правило режимів):
+  - loading: «Завантажуємо пригоду» — поля й точки маршруту сірими смугами;
+  - empty: новий трофей («Створити трофей») — поля порожні, на маршруті лише артефакт і «Додати перший етап» (sitemap.md, реєстр, «Пригода»);
+  - error: не завантажилось + «Спробувати ще», після другого збою — до «Контенту гри»; збій збереження — введене на місці
+    + «Спробувати ще»; помилка введення — біля поля (required);
+  - редагування активної пригоди, яку вже почали: ключові умови, критерії приймання й вага етапів для тих, хто почав, не
+    змінюються 🟡 (❓ 40) — їх поля для цих гравців показано лише для перегляду, суттєві зміни — нова версія [?] (❓ 43);
+    обов'язковий етап активної пригоди не прибирається й не архівується без заміни (❓ 27);
+  - success: результати — оверлеї #saved і #activated.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пригода · редагування — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Пригода»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="trophy.html">Базова сторінка</a></li>
+    <li><a href="trophy-loading.html">Завантаження</a></li>
+    <li><a href="trophy-error.html">Помилка</a></li>
+    <li><a href="trophy-edit.html" aria-current="page">Редагування (рев'юер)</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow «Редагування пригоди» (у flows.md окремого flow немає) (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow «Редагування пригоди» (у flows.md окремого flow немає)">
+  <p>Звідки сюди</p>
+  <ul>
+    <li><a href="catalog-reviewer.html">«Створити трофей» чи «Редагувати» в «Контенті гри»</a></li>
+  </ul>
+  <p>Розвилка «Ключові поля заповнено?»</p>
+  <ul>
+    <li>ні — помилка біля поля (required), на цьому ж кроці</li>
+    <li><a href="#activated">так → «Активувати» → пригода на мапі гравців</a></li>
+  </ul>
+  <p>Чернетка</p>
+  <ul>
+    <li><a href="#saved">«Зберегти чернетку» — без перевірки полів</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" aria-current="page" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Пригода · режим редагування · побудова маршруту</p>
+        <p><a href="catalog-reviewer.html" data-key="action.to_content">← До контенту гри</a></p>
+        <h1 id="te-title"><span class="wf-muted" data-key="section.trophy_edit">Пригода · редагування</span> UX-письмо</h1>
+        <p class="wf-small"><span data-key="label.trophy_state.draft">Чернетка</span> [?] · <span data-key="label.trophy_state.hidden">Гравці ще не бачать</span> · <span data-key="label.stages_count">4 етапи</span></p>
+      </header>
+
+      <form class="wf-bare" action="trophy-edit.html#activated" method="get" aria-labelledby="te-title">
+      <div class="wf-cols">
+        <section class="wf-route" aria-labelledby="route-title">
+          <p class="wf-zone">Зона 2 · Маршрут · етапи-точки в порядку проходження, артефакт наприкінці</p>
+          <h2 id="route-title" data-key="section.trophy.route">Маршрут</h2>
+          <p class="wf-muted wf-small" data-key="label.edit.route_hint">Етапи відкриваються по черзі: наступний — щойно гравець здав попередній</p>
+          <p class="wf-muted wf-small" id="crit-hint" data-key="label.criteria_hint">Що зробити, який результат і чим підтвердити</p>
+          <ol>
+          <li class="wf-point">
+            <article aria-labelledby="s1-t">
+              <header class="wf-row">
+                <h3 id="s1-t"><span data-key="label.stage">Етап 1</span> · Аудит текстів інтерфейсу</h3>
+                <footer>
+                <button type="button" data-key="action.stage_up" aria-label="Етап 1 вище" disabled>Вище</button>
+                <button type="button" data-key="action.stage_down" aria-label="Етап 1 нижче">Нижче</button>
+                  <button type="button" data-key="action.stage_remove">Прибрати</button>
+                </footer>
+              </header>
+              <p class="wf-small wf-muted"><span data-key="label.reward">+1 ★</span></p>
+              <details>
+                <summary data-key="label.edit.stage_fields">Назва, мета, умови, критерії й вага</summary>
+                <label><span data-key="label.task.title">Назва</span><input name="s1-name" required value="Аудит текстів інтерфейсу"></label>
+                <label><span data-key="label.goal">Мета</span><input name="s1-goal" required value="Знайти, де тексти продукту плутають людей"></label>
+                <label><span data-key="label.conditions">Умови</span><textarea name="s1-cond" rows="2" required>Переглянь тексти щонайменше 10 екранів одного продукту: кнопки, помилки, порожні стани.</textarea></label>
+                <label><span data-key="label.criteria">Критерії приймання</span><textarea name="s1-crit" rows="2" required aria-describedby="crit-hint">Таблиця щонайменше з 15 проблем: екран, текст, що не так, пропозиція. Посилання відкривається без твого доступу.</textarea></label>
+                <label><span data-key="label.weight">Вага</span><select name="s1-w" required><option value=""></option><option value="1" selected>1 ★</option><option value="2">2 ★</option><option value="3">3 ★</option></select></label>
+                <label><span><input type="checkbox" name="s1-real"> <span data-key="label.real_project">Реальний проєкт</span></span></label>
+                <label><span><input type="checkbox" name="s1-helped"> <span data-key="label.edit.helped">Тип «Допоміг колезі»: колега підтверджує допомогу</span></span></label>
+              </details>
+            </article>
+          </li>
+          <li class="wf-point">
+            <article aria-labelledby="s2-t">
+              <header class="wf-row">
+                <h3 id="s2-t"><span data-key="label.stage">Етап 2</span> · Гайд з тону для продукту</h3>
+                <footer>
+                <button type="button" data-key="action.stage_up" aria-label="Етап 2 вище">Вище</button>
+                <button type="button" data-key="action.stage_down" aria-label="Етап 2 нижче">Нижче</button>
+                  <button type="button" data-key="action.stage_remove">Прибрати</button>
+                </footer>
+              </header>
+              <p class="wf-small wf-muted"><span data-key="label.reward">+2 ★</span></p>
+              <details>
+                <summary data-key="label.edit.stage_fields">Назва, мета, умови, критерії й вага</summary>
+                <label><span data-key="label.task.title">Назва</span><input name="s2-name" required value="Гайд з тону для продукту"></label>
+                <label><span data-key="label.goal">Мета</span><input name="s2-goal" required value="Команда пише тексти однаково"></label>
+                <label><span data-key="label.conditions">Умови</span><textarea name="s2-cond" rows="2" required>Склади короткий гайд: тон, 10 правил, приклади «було — стало» з нашого продукту.</textarea></label>
+                <label><span data-key="label.criteria">Критерії приймання</span><textarea name="s2-crit" rows="2" required aria-describedby="crit-hint">Гайд на 1–2 сторінки у Figma чи Notion, щонайменше 10 прикладів. Посилання відкривається без твого доступу.</textarea></label>
+                <label><span data-key="label.weight">Вага</span><select name="s2-w" required><option value=""></option><option value="1">1 ★</option><option value="2" selected>2 ★</option><option value="3">3 ★</option></select></label>
+                <label><span><input type="checkbox" name="s2-real"> <span data-key="label.real_project">Реальний проєкт</span></span></label>
+                <label><span><input type="checkbox" name="s2-helped"> <span data-key="label.edit.helped">Тип «Допоміг колезі»: колега підтверджує допомогу</span></span></label>
+              </details>
+            </article>
+          </li>
+          <li class="wf-point">
+            <article aria-labelledby="s3-t">
+              <header class="wf-row">
+                <h3 id="s3-t"><span data-key="label.stage">Етап 3</span> · Рев'ю текстів у макетах колеги</h3>
+                <footer>
+                <button type="button" data-key="action.stage_up" aria-label="Етап 3 вище">Вище</button>
+                <button type="button" data-key="action.stage_down" aria-label="Етап 3 нижче">Нижче</button>
+                  <button type="button" data-key="action.stage_remove">Прибрати</button>
+                </footer>
+              </header>
+              <p class="wf-small wf-muted"><span data-key="label.reward">+2 ★</span> · <span data-key="label.edit.helped_short">Допоміг колезі</span></p>
+              <details>
+                <summary data-key="label.edit.stage_fields">Назва, мета, умови, критерії й вага</summary>
+                <label><span data-key="label.task.title">Назва</span><input name="s3-name" required value="Рев'ю текстів у макетах колеги"></label>
+                <label><span data-key="label.goal">Мета</span><input name="s3-goal" required value="Гайд працює не лише в тебе"></label>
+                <label><span data-key="label.conditions">Умови</span><textarea name="s3-cond" rows="2" required>Перевір тексти в макеті колеги за гайдом і разом виправте.</textarea></label>
+                <label><span data-key="label.criteria">Критерії приймання</span><textarea name="s3-crit" rows="2" required aria-describedby="crit-hint">Колега підтверджує допомогу. Посилання на макет до і після.</textarea></label>
+                <label><span data-key="label.weight">Вага</span><select name="s3-w" required><option value=""></option><option value="1">1 ★</option><option value="2" selected>2 ★</option><option value="3">3 ★</option></select></label>
+                <label><span><input type="checkbox" name="s3-real"> <span data-key="label.real_project">Реальний проєкт</span></span></label>
+                <label><span><input type="checkbox" name="s3-helped" checked> <span data-key="label.edit.helped">Тип «Допоміг колезі»: колега підтверджує допомогу</span></span></label>
+              </details>
+            </article>
+          </li>
+          <li class="wf-point">
+            <article aria-labelledby="s4-t">
+              <header class="wf-row">
+                <h3 id="s4-t"><span data-key="label.stage">Етап 4</span> · Тексти в реальному проєкті</h3>
+                <footer>
+                <button type="button" data-key="action.stage_up" aria-label="Етап 4 вище">Вище</button>
+                <button type="button" data-key="action.stage_down" aria-label="Етап 4 нижче" disabled>Нижче</button>
+                  <button type="button" data-key="action.stage_remove">Прибрати</button>
+                </footer>
+              </header>
+              <p class="wf-small wf-muted"><span data-key="label.reward">+3 ★</span> · <span data-key="label.real_project">Реальний проєкт</span></p>
+              <details open>
+                <summary data-key="label.edit.stage_fields">Назва, мета, умови, критерії й вага</summary>
+                <label><span data-key="label.task.title">Назва</span><input name="s4-name" required value="Тексти в реальному проєкті"></label>
+                <label><span data-key="label.goal">Мета</span><input name="s4-goal" required value="Гайд застосовано у фічі, що йде в розробку"></label>
+                <label><span data-key="label.conditions">Умови</span><textarea name="s4-cond" rows="2" required>Онови тексти у фічі поточного проєкту за гайдом.</textarea></label>
+                <label><span data-key="label.criteria">Критерії приймання</span><textarea name="s4-crit" rows="2" required aria-describedby="crit-hint">Щонайменше 3 екрани з оновленими текстами передано в розробку. Коротко: що змінилося.</textarea></label>
+                <label><span data-key="label.weight">Вага</span><select name="s4-w" required><option value=""></option><option value="1">1 ★</option><option value="2">2 ★</option><option value="3" selected>3 ★</option></select></label>
+                <label><span><input type="checkbox" name="s4-real" checked> <span data-key="label.real_project">Реальний проєкт</span></span></label>
+                <label><span><input type="checkbox" name="s4-helped"> <span data-key="label.edit.helped">Тип «Допоміг колезі»: колега підтверджує допомогу</span></span></label>
+              </details>
+            </article>
+          </li>
+          <li class="wf-point wf-overlay" id="stage-new">
+            <article aria-labelledby="stage-new-t">
+              <header class="wf-row">
+                <h3 id="stage-new-t"><span data-key="label.edit.stage_new">Новий етап</span></h3>
+                <footer>
+                  <button type="button" data-key="action.stage_remove">Прибрати</button>
+                </footer>
+              </header>
+              <p class="wf-small wf-muted" data-key="label.edit.stage_new_hint">Стане останньою точкою перед артефактом</p>
+              <details open>
+                <summary data-key="label.edit.stage_fields">Назва, мета, умови, критерії й вага</summary>
+                <label><span data-key="label.task.title">Назва</span><input name="stage-new-name" value=""></label>
+                <label><span data-key="label.goal">Мета</span><input name="stage-new-goal" value=""></label>
+                <label><span data-key="label.conditions">Умови</span><textarea name="stage-new-cond" rows="2"></textarea></label>
+                <label><span data-key="label.criteria">Критерії приймання</span><textarea name="stage-new-crit" rows="2" aria-describedby="crit-hint"></textarea></label>
+                <label><span data-key="label.weight">Вага</span><select name="stage-new-w"><option value=""></option><option value="1">1 ★</option><option value="2">2 ★</option><option value="3">3 ★</option></select></label>
+                <label><span><input type="checkbox" name="stage-new-real"> <span data-key="label.real_project">Реальний проєкт</span></span></label>
+                <label><span><input type="checkbox" name="stage-new-helped"> <span data-key="label.edit.helped">Тип «Допоміг колезі»: колега підтверджує допомогу</span></span></label>
+              </details>
+            </article>
+          </li>
+          <li class="wf-point">
+            <article aria-labelledby="add-t">
+              <h3 id="add-t" class="wf-sr" data-key="action.stage_add">Додати етап</h3>
+              <footer><a class="wf-action" href="#stage-new" data-key="action.stage_add">Додати етап</a></footer>
+            </article>
+          </li>
+          <li class="wf-point is-artifact">
+            <article aria-labelledby="art-t">
+              <h3 id="art-t" data-key="label.artifact">Артефакт</h3>
+              <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · образ 2</div>
+              <p class="wf-small" data-key="label.artifact_reward">8 + 2 ★ за пригоду</p>
+              <p class="wf-muted wf-small" data-key="label.edit.sum_hint">Сума зірочок етапів і ще 2 за завершення</p>
+            </article>
+          </li>
+          </ol>
+        </section>
+
+        <aside class="wf-stack" aria-label="Про пригоду й публікація">
+          <section aria-labelledby="about-title">
+            <p class="wf-zone">Зона 3 · Про пригоду</p>
+            <h2 id="about-title" data-key="section.trophy_edit.about">Про пригоду</h2>
+            <label><span data-key="label.task.title">Назва</span><input name="name" required aria-describedby="req-hint" value="UX-письмо"></label>
+            <label><span data-key="label.description">Опис</span><textarea name="desc" rows="2" required aria-describedby="req-hint">Тексти інтерфейсу як частина дизайну: від аудиту до гайду, яким користується команда.</textarea></label>
+            <label><span data-key="label.goal">Мета</span><input name="goal" required aria-describedby="req-hint" value="Тексти продукту зрозумілі й однакові на всіх екранах"></label>
+            <label><span data-key="label.category">Категорія</span><select name="category" required aria-describedby="cat-hint req-hint"><option value=""></option><option selected>hard skills</option><option>soft skills</option></select></label>
+            <p class="wf-muted wf-small" id="cat-hint" data-key="label.edit.category_hint">Етапи успадковують категорію пригоди</p>
+            <p class="wf-muted wf-small" id="req-hint" data-key="label.edit.required_hint">Без цього пригоду не активувати</p>
+          </section>
+
+          <section aria-labelledby="vis-title">
+            <p class="wf-zone">Зона 4 · Візуальне представлення · варіант MVP — набір готових образів, пропозиція (концепція, розділ 14)</p>
+            <h2 id="vis-title" data-key="label.visual">Візуальне представлення</h2>
+            <p class="wf-muted wf-small" data-key="label.visual_hint">Обери образ: він стане об'єктом пригоди на мапі й артефактом наприкінці маршруту</p>
+            <fieldset>
+              <legend class="wf-sr" data-key="label.visual">Візуальне представлення</legend>
+              <label><span><input type="radio" name="visual" value="1" required> <span class="wf-box">Образ 1</span></span></label>
+              <label><span><input type="radio" name="visual" value="2" checked> <span class="wf-box">Образ 2</span></span></label>
+              <label><span><input type="radio" name="visual" value="3"> <span class="wf-box">Образ 3</span></span></label>
+            </fieldset>
+          </section>
+
+          <section aria-labelledby="av-title">
+            <p class="wf-zone">Зона 5 · Доступність · для пригоди цілком затверджено</p>
+            <h2 id="av-title" data-key="label.availability">Доступність</h2>
+            <label><span><input type="radio" name="avail" value="team"> <span data-key="label.availability.team">Уся команда</span></span></label>
+            <label><span><input type="radio" name="avail" value="people" checked> <span data-key="label.availability.people">Конкретні учасники</span></span></label>
+            <label><span><input type="checkbox" name="who" value="olena" checked> Олена Коваль</span></label>
+            <label><span><input type="checkbox" name="who" value="ihor" checked> Ігор Бондар</span></label>
+          </section>
+
+          <section aria-labelledby="pv-title">
+            <p class="wf-zone">Зона 6 · Так побачать гравці · об'єкт на мапі</p>
+            <h2 id="pv-title" data-key="section.trophy_edit.preview">Так побачать гравці</h2>
+            <div class="wf-box wf-object is-available" aria-hidden="true">Образ 2 · контур</div>
+            <p><strong>UX-письмо</strong></p>
+            <ul class="wf-dots" aria-hidden="true"><li class="wf-dot is-open"></li><li class="wf-dot"></li><li class="wf-dot"></li><li class="wf-dot"></li></ul>
+            <p class="wf-small"><span data-key="label.adventure_progress">0/4 підтверджено</span> · <a data-key="action.adventure_new">Нова пригода ↗</a></p>
+          </section>
+
+          <section aria-labelledby="pub-title">
+            <p class="wf-zone">Зона 7 · Зберегти чи активувати</p>
+            <h2 id="pub-title" class="wf-sr" data-key="action.activate">Активувати</h2>
+            <p class="wf-small" data-key="label.edit.activate_hint">Після активації пригода з'явиться на мапі тих, кому доступна. Для тих, хто почне, умови вже не змінюватимуться [?]</p>
+            <footer>
+              <button type="submit" formaction="trophy-edit.html#saved" formnovalidate data-key="action.save_draft">Зберегти чернетку</button>
+              <button type="submit" data-key="action.activate">Активувати</button>
+            </footer>
+          </section>
+        </aside>
+      </div>
+      </form>
+
+      <section id="saved" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="saved-title">
+        <header>
+          <p class="wf-zone">Результат · чернетку збережено</p>
+          <h2 id="saved-title" data-key="state.trophy_edit.saved">Чернетку збережено. Гравці її поки не бачать</h2>
+          <a class="wf-action" href="trophy-edit.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <footer><a class="wf-action" href="catalog-reviewer.html" data-key="action.to_content">До контенту гри</a></footer>
+      </section>
+
+      <section id="activated" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="act-title">
+        <header>
+          <p class="wf-zone">Результат · пригоду активовано → подія гравців «Нова пригода»</p>
+          <h2 id="act-title" data-key="state.trophy_edit.activated">Пригоду активовано</h2>
+          <a class="wf-action" href="trophy-edit.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p><span class="wf-event" data-key="event.new_adventure">Нова пригода</span></p>
+        <p data-key="state.trophy_edit.activated_text">На мапі тих, кому пригода доступна, з'явиться нова область з контурним об'єктом і «Нова пригода ↗»</p>
+        <p class="wf-small"><span data-key="label.trophy_state.active">Активна</span> [?] · <span data-key="label.availability.people">Конкретні учасники</span>: Олена Коваль, Ігор Бондар</p>
+        <footer><a class="wf-primary" href="catalog-reviewer.html" data-key="action.to_content">До контенту гри</a></footer>
+      </section>
+
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

@@ -3,20 +3,28 @@
   Екран: Черга рев'ю (sitemap.md, реєстр: група «Рев'ю», файл review-queue.html).
   Jobs (jtbd.md): R4 — Допомогти людині зробити наступний крок.
   Flow: R4 (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Екран рев'юера: верхня панель з пунктами рев'юера (sitemap.md, «Рев'юер — 3 пункти»). Рев'юер — Андрій Мельник.
-  Success — «—»: рішення ухвалюють на review.html. «Перевірити» намальовано для подання Олени «Впровадження в реальний проєкт».
+  Верхня панель — header_reviewer('review') з набору wfkit (2026-12-14): пункти рев'юера, «Контент гри» → catalog-reviewer.html.
+  Дані — демо-набір брифу раунду 2026-12-14. Написи — ключі microcopy.md (data-key); нові — у scratchpad, out/review-microcopy.md.
+  Рев'юер — Андрій Мельник (лише роль рев'юера). Сьогодні — 14 грудня (понеділок).
+  Success — «—»: рішення ухвалюють на review.html.
+  Демо черги (2026-12-14, виправлено): Олена — етап 3 «Бібліотека компонентів» з 3 грудня (нагадано 8 грудня);
+  Ігор — етап 2 «Variables і стилі» з 9 грудня (етап 1 у нього підтверджено 6 грудня); Олена — етап 4 «Впровадження
+  в реальний проєкт» з 11 грудня. Екрани рев'юера показують стан після дій учасниці: здачу етапу 4 (task-success.html,
+  11 грудня) і пропозицію «Гайд з неймінгу шарів у Figma» (catalog-success.html, 14 грудня). Тому пропозиція вже в розділі
+  «Пропозиції», а в «Команді» в Олени відкрито етап 5, в Ігоря «У процесі» етап 3 (відкрився на здачі етапу 2 ✅).
+  «Перевірити» намальовано лише для подання Олени «Впровадження в реальний проєкт» (review.html). Інші рядки —
+  <a> без href, пунктиром: подання не намальовано (_conventions.md, розділ 4), а не зламане посилання.
+  Пропозиції розглядають у «Контенті гри» (catalog-reviewer.html#proposals): там — «Створити бонусне завдання з пропозиції».
   Стан: empty — подань немає (flows.md, R4, RQ_EMPTY): розділ «Команда» — хто над чим працює і де зависло доопрацювання;
-  вихід — підтримати команду поза Krona (X_TEAM).
+  вихід — підтримати команду поза Krona (X_TEAM). Пропозиції від подань не залежать — розділ лишається.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Черга рев'ю — порожньо — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<title>Черга рев'ю — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -38,6 +46,10 @@
     <li><a href="review-queue.html">так → черга</a></li>
     <li>ні — ця сторінка: підтримує команду поза Krona</li>
   </ul>
+  <p>Пропозиції</p>
+  <ul>
+    <li><a href="catalog-reviewer.html#proposals">«Розглянути» → «Контент гри», розділ «Пропозиції»</a></li>
+  </ul>
 </nav>
 
 <div class="device">
@@ -49,13 +61,25 @@
     <nav class="app-nav" aria-label="Головне меню">
       <ul>
         <li><a href="review-queue.html" aria-current="page" data-key="nav.reviewer.review">Рев'ю</a></li>
-        <li><a data-key="nav.reviewer.content">Контент гри</a></li>
-        <li><a data-key="nav.reviewer.rewards">Видача винагород</a></li>
+        <li><a href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" data-key="nav.reviewer.rewards">Видача винагород</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 1 нове">Сповіщення · 1</button></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -78,21 +102,29 @@
         <footer><a class="wf-primary" href="#team" data-key="section.queue.team">Команда</a></footer>
       </article>
       <section id="props" aria-labelledby="props-title">
+        <p class="wf-zone">Зона 3 · Пропозиції гравців · розгляд — у «Контенті гри»</p>
         <h2 id="props-title" data-key="section.queue.proposals">Пропозиції</h2>
-        <p class="wf-muted wf-small" data-key="label.no_proposals">Пропозицій ще немає</p>
+        <ul class="wf-list">
+          <li><article aria-labelledby="pr1">
+            <h3 id="pr1">Гайд з неймінгу шарів у Figma</h3>
+            <p class="wf-small">Олена Коваль · <span data-key="label.proposal_submitted">Подано</span> [?] · 14 грудня</p>
+            <footer><a class="wf-action" href="catalog-reviewer.html#proposals" data-key="action.proposal_review">Розглянути</a></footer>
+          </article></li>
+        </ul>
       </section>
       <section id="team" aria-labelledby="team-title">
-        <p class="wf-zone">Зона 4 · Команда · хто над чим працює</p>
+        <p class="wf-zone">Зона 4 · Команда · хто над чим працює і де зависло доопрацювання</p>
         <h2 id="team-title" data-key="section.queue.team">Команда</h2>
         <ul class="wf-small">
-          <li>Олена Коваль — Team Player, етап 1 «На доопрацюванні» 3 дні; Design System Master, етап 4 «У процесі»</li>
-          <li>Ігор Бондар — Design System Master, етап 2 «У процесі»</li>
+          <li>Олена Коваль — Team Player, етап 1 «На доопрацюванні» 3 дні; Design System Master, етап 5 відкрито</li>
+          <li>Ігор Бондар — Design System Master, етап 3 «Бібліотека компонентів» «У процесі»</li>
         </ul>
+        <footer><a class="wf-action" data-key="action.invite">Запросити</a></footer>
       </section>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

@@ -2,19 +2,28 @@
 <!--
   Екран: Журнал (sitemap.md, реєстр: група «Журнал», файл catalog.html).
   Jobs (jtbd.md): M — Здобути навичку, корисну для роботи; R1 — Свідомо обрати, за що взятися.
-  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі) (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
-  Базова сторінка — вкладка «Побічні»: доступні побічні квести, мої побічні квести, форма пропозиції й «Мої пропозиції».
-  Вкладку «Основні» й брифінг побічного квесту ще не намальовано — посилання без href.
+  Flow: R1: вкладка «Побічні» (сюди веде об'єкт «Побічні квести» на мапі); M: «Усі квести в Журналі» з Quest Tracker (flows.md).
+  Game Experience Concept, розділ 8: Журнал — огляд, а не дослідження; мапа лишається головним входом.
+  Вкладки без JS (_frame.css, «Вкладки без JS»): «Побічні» — панель за замовчуванням (catalog.html), «Основні» — catalog.html#main.
+  Рядок вкладок стоїть у кожній панелі, щоб aria-current відповідав відкритій вкладці.
+  Дані — демо-набір _conventions.md, розділ 5, і BRIEF 2026-12-14. Написи — ключі microcopy.md (data-key);
+  нові ключі — у out/journal-microcopy.md (координатор перенесе в microcopy.md).
+  Режим рев'юера — catalog-reviewer.html (група «Рев'ю»): пункт перемикача станів.
+  Базова сторінка. Вкладка «Побічні» (за замовчуванням): доступні побічні квести (1,5 ★, категорія), мої побічні квести,
+  форма пропозиції й «Мої пропозиції». Вкладка «Основні» (#main): розпочаті квести всіх пригод, згруповані за пригодою, зі статусом;
+  клік відкриває квест на маршруті його пригоди: DSM етап 4 → task.html, інші точки DSM → trophy.html#q1/#q2/#q3/#q5;
+  маршрут Team Player не намальовано — «Здати знову» веде в Quest Tracker (home.html#tracker), «До маршруту» — без href.
+  Панель «Квест» побічного квесту (концепція, розділ 8: без маршруту): #sq1, #sq2 — «Доступне», брифінг і «Прийняти виклик»
+  → результат #sq1-ok / #sq2-ok на тому ж місці (R1, START_LOAD → INPROG); #sq3 — «Підтверджено»: здане, відзнака, +1,5 ★.
+  Завантаження й помилка брифінгу побічного квесту (R1, Q_LOAD, Q_ERR) — стани панелі «Квест», task-loading.html і task-error.html.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Журнал — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -27,15 +36,31 @@
     <li><a href="catalog-empty.html">Порожньо</a></li>
     <li><a href="catalog-error.html">Помилка</a></li>
     <li><a href="catalog-success.html">Успіх</a></li>
+    <li><a href="catalog-reviewer.html">Контент гри (рев'юер)</a></li>
   </ul>
 </nav>
 
 <!-- Переходи вайрфрейма за flow R1 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
 <nav class="wf-flow" aria-label="Переходи за flow R1">
-  <p>Розвилка «Є побічні квести?»</p>
+  <p>Розвилка «Є доступні побічні квести?»</p>
   <ul>
-    <li>так — ця сторінка</li>
+    <li>так — ця сторінка, вкладка «Побічні»</li>
     <li><a href="catalog-empty.html">ні → порожній стан</a></li>
+  </ul>
+  <p>Квест: брифінг завантажився?</p>
+  <ul>
+    <li><a href="#sq1">так → панель побічного квесту</a></li>
+    <li><a href="task-error.html">ні → помилка брифінгу (варіант стану панелі «Квест»)</a></li>
+  </ul>
+  <p>Розвилка «Виклик прийнято?»</p>
+  <ul>
+    <li><a href="#sq1-ok">так → квест «У процесі»</a></li>
+    <li><a href="catalog-error.html">ні → «Не вдалося прийняти» + «Спробувати ще» (варіант, коментар catalog-error.html)</a></li>
+  </ul>
+  <p>Розвилка «Пропозицію надіслано?»</p>
+  <ul>
+    <li><a href="catalog-success.html">так → пропозицію подано</a></li>
+    <li><a href="catalog-error.html">ні → збій надсилання (варіант, коментар catalog-error.html)</a></li>
   </ul>
 </nav>
 
@@ -48,60 +73,265 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" aria-current="page" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
-  <main class="app-main">
+  <main class="app-main wf-adventure">
       <header>
         <p class="wf-zone">Зона 1 · Журнал · job M, R1</p>
         <h1>Журнал</h1>
+      </header>
+      <div class="wf-tabpanels">
+        <section id="side" class="wf-tabpanel is-default" aria-labelledby="side-title">
         <nav aria-label="Вкладки Журналу">
           <ul class="wf-tabs">
-            <li><a data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog.html#main" data-key="section.journal.main">Основні</a></li>
             <li><a href="catalog.html" aria-current="page" data-key="section.journal.side">Побічні</a></li>
           </ul>
         </nav>
-      </header>
-      <section aria-labelledby="side-av">
-        <p class="wf-zone">Зона 2 · Доступні побічні квести · обрати, за що взятися</p>
-        <h2 id="side-av" data-key="section.journal.side_available">Доступні побічні квести</h2>
-        <ul class="wf-list">
-          <li><article aria-labelledby="sq1"><h3 id="sq1"><a>Чекліст доступності для рев'ю макетів</a></h3><p class="wf-small">○ Доступне · hard skills · +1,5 ★</p></article></li>
-          <li><article aria-labelledby="sq2"><h3 id="sq2"><a>Демо нового інструмента для команди</a></h3><p class="wf-small">○ Доступне · soft skills · +1,5 ★</p></article></li>
+          <h2 id="side-title" class="wf-sr" data-key="section.journal.side">Побічні</h2>
+          <section aria-labelledby="side-av">
+            <p class="wf-zone">Зона 2 · Доступні побічні квести · обрати, за що взятися (R1, QST)</p>
+            <h2 id="side-av" data-key="section.journal.side_available">Доступні побічні квести</h2>
+            <ul class="wf-list">
+              <li><article aria-labelledby="sq1-t"><h3 id="sq1-t"><a href="catalog.html#sq1">Чекліст доступності для рев'ю макетів</a></h3><p class="wf-small">○ Доступне · hard skills · +1,5 ★</p></article></li>
+              <li><article aria-labelledby="sq2-t"><h3 id="sq2-t"><a href="catalog.html#sq2">Демо нового інструмента для команди</a></h3><p class="wf-small">○ Доступне · soft skills · +1,5 ★</p></article></li>
+            </ul>
+          </section>
+          <section aria-labelledby="side-mine">
+            <p class="wf-zone">Зона 3 · Мої побічні квести</p>
+            <h2 id="side-mine" data-key="section.journal.side_mine">Мої побічні квести</h2>
+            <ul class="wf-list">
+              <li><article aria-labelledby="sq3-t"><h3 id="sq3-t"><a href="catalog.html#sq3">Шаблон опису handoff для розробки</a></h3><p class="wf-small">✓ Підтверджено · soft skills · +1,5 ★</p></article></li>
+            </ul>
+          </section>
+          <form id="propose" action="catalog-success.html" method="get" aria-labelledby="prop-title">
+            <p class="wf-zone">Зона 4 · Свій побічний квест · запропонувати (R1, PROP_FORM)</p>
+            <h2 id="prop-title" data-key="section.journal.propose">Свій побічний квест</h2>
+            <label><span data-key="label.proposal_title">Назва</span><input name="title" required></label>
+            <label><span data-key="label.proposal_text">Опис</span><textarea name="text" rows="3" required></textarea></label>
+            <label><span data-key="label.proposal_benefit">Очікувана користь для команди</span><textarea name="benefit" rows="2" required></textarea></label>
+            <p class="wf-muted wf-small" data-key="label.proposal_hint">Лід розгляне пропозицію, визначить критерії й створить побічний квест</p>
+            <footer><button type="submit" data-key="action.proposal_send">Надіслати пропозицію</button></footer>
+          </form>
+          <section aria-labelledby="my-prop">
+            <h2 id="my-prop" data-key="section.my_proposals">Мої пропозиції</h2>
+            <p class="wf-muted wf-small" data-key="label.no_proposals">Пропозицій ще немає</p>
+          </section>
+        </section>
+        <section id="main" class="wf-tabpanel" aria-labelledby="main-title">
+        <nav aria-label="Вкладки Журналу">
+          <ul class="wf-tabs">
+            <li><a href="catalog.html#main" aria-current="page" data-key="section.journal.main">Основні</a></li>
+            <li><a href="catalog.html" data-key="section.journal.side">Побічні</a></li>
+          </ul>
+        </nav>
+          <h2 id="main-title" class="wf-sr" data-key="section.journal.main">Основні</h2>
+          <p class="wf-muted wf-small" data-key="label.journal_main_hint">Тут — квести пригод, які вже в роботі. Нові пригоди чекають на мапі</p>
+
+          <!-- Група = пригода: її об'єкт (той самий образ, що на мапі) з прогресом, далі квести в порядку маршруту.
+               Клік на квест відкриває його на маршруті пригоди: панель точки на trophy.html (#q1…#q5) чи task.html для етапу 4 -->
+          <section aria-labelledby="g-dsm">
+            <p class="wf-zone">Зона 2 · Пригода · Design System Master</p>
+            <div class="wf-row">
+              <div class="wf-row">
+                <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · у процесі</div>
+                <h3 id="g-dsm"><span class="wf-muted wf-small">Пригода</span> Design System Master</h3>
+              </div>
+              <a class="wf-action" href="trophy.html" data-key="action.to_route">До маршруту</a>
+            </div>
+            <p class="wf-small"><span data-key="label.category">Категорія</span>: hard skills · <span data-key="label.adventure_progress_full">2 з 5 етапів підтверджено</span> · у процесі</p>
+            <ul class="wf-list">
+              <li><article aria-labelledby="m-dsm4">
+                <p class="wf-small wf-muted"><span data-key="label.stage">Етап 4</span> · +3 ★ · <span data-key="label.real_project">Реальний проєкт</span></p>
+                <h4 id="m-dsm4"><a href="task.html">Впровадження в реальний проєкт</a></h4>
+                <p class="wf-small">◉ У процесі</p>
+                <footer><a class="wf-action" href="task.html" data-key="action.submit_open">Здати квест</a></footer>
+              </article></li>
+              <li><article aria-labelledby="m-dsm3">
+                <p class="wf-small wf-muted"><span data-key="label.stage">Етап 3</span> · +2 ★</p>
+                <h4 id="m-dsm3"><a href="trophy.html#q3">Бібліотека компонентів</a></h4>
+                <p class="wf-small">◷ На перевірці · <span data-key="label.submitted_on">Здано</span> 3 грудня · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
+              </article></li>
+              <li><article aria-labelledby="m-dsm2">
+                <p class="wf-small wf-muted"><span data-key="label.stage">Етап 2</span></p>
+                <h4 id="m-dsm2"><a href="trophy.html#q2">Variables і стилі</a></h4>
+                <p class="wf-small">✓ <span data-key="event.confirmed">Зараховано · +2 ★</span></p>
+              </article></li>
+              <li><article aria-labelledby="m-dsm1">
+                <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span></p>
+                <h4 id="m-dsm1"><a href="trophy.html#q1">Аудит дизайн-системи</a></h4>
+                <p class="wf-small">✓ <span data-key="event.confirmed">Зараховано · +1 ★</span></p>
+              </article></li>
+            </ul>
+            <p class="wf-small wf-muted"><span data-key="label.stage">Етап 5</span> <a href="trophy.html#q5">Демонстрація результатів і користі</a> — <span data-key="label.locked">Відкриється, коли здаси попередній</span></p>
+          </section>
+
+          <section aria-labelledby="g-tp">
+            <p class="wf-zone">Зона 3 · Пригода · Team Player</p>
+            <div class="wf-row">
+              <div class="wf-row">
+                <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · у процесі</div>
+                <h3 id="g-tp"><span class="wf-muted wf-small">Пригода</span> Team Player</h3>
+              </div>
+              <a class="wf-action" data-key="action.to_route">До маршруту</a>
+            </div>
+            <p class="wf-small"><span data-key="label.category">Категорія</span>: soft skills · <span data-key="label.adventure_progress_full">0 з 3 етапів підтверджено</span> · у процесі</p>
+            <ul class="wf-list">
+              <li><article aria-labelledby="m-tp1">
+                <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span> · +2 ★ · «Допоміг колезі»</p>
+                <h4 id="m-tp1"><a href="home.html#tracker">Допомогти колезі з дизайн-завданням</a></h4>
+                <p class="wf-small">↺ <span data-key="event.almost">Майже: є коментар рев'юера</span> · <span data-key="label.trophy_blocked">Пригода чекає на цей етап</span></p>
+                <blockquote class="wf-small"><span data-key="label.reviewer_comment">Коментар рев'юера</span>: «Додай посилання на макет до і після»</blockquote>
+                <footer><a class="wf-action" href="home.html#tracker" data-key="action.rework_open">Здати знову</a></footer>
+              </article></li>
+            </ul>
+          </section>
+        </section>
+      </div>
+
+      <!-- Панель «Квест» побічного квесту, статус «Доступне» (R1: BRIEF → «Прийняти виклик» → START_LOAD → INPROG).
+           Маршруту немає ✅. Закривається в Журнал, звідки відкрили -->
+      <section id="sq1" class="wf-overlay wf-sidepanel" aria-labelledby="sq1-title">
+        <header>
+          <p class="wf-zone">Зона 5 · Панель «Квест» · брифінг (R1, BRIEF)</p>
+          <p class="wf-muted wf-small" data-key="label.side_quest">Побічний квест</p>
+          <h2 id="sq1-title">Чекліст доступності для рев'ю макетів</h2>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-small">○ Доступне · <span data-key="label.reward">+1,5 ★</span> · <span data-key="label.category">Категорія</span>: hard skills</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: лід і дизайнери перевіряють доступність макетів за одним списком під час рев'ю.</p>
+        <h3 data-key="label.conditions">Умови</h3>
+        <p class="wf-small">Склади чекліст на основі WCAG 2.2 AA: контраст, фокус, підписи полів, стани без кольору. Перевір його на двох макетах команди.</p>
+        <h3 data-key="label.criteria">Критерії приймання</h3>
+        <ul class="wf-small">
+          <li>Чекліст із 10–15 пунктами, кожен — з прикладом «так» і «ні».</li>
+          <li>Чекліст застосовано до двох реальних макетів, знайдені проблеми записано.</li>
+          <li>Посилання на чекліст відкривається всій команді.</li>
         </ul>
+        <p class="wf-small"><span data-key="label.quest_author">Створив</span>: Андрій Мельник, дизайн-лід · <span data-key="label.no_auto">Кожну здачу дивиться рев'юер, автоматичного зарахування немає</span></p>
+        <form class="wf-bare" action="catalog.html#sq1-ok" method="get">
+          <footer><button type="submit" data-key="action.start_task">Прийняти виклик</button></footer>
+        </form>
+        <details>
+          <summary data-key="section.task.comments">Коментарі</summary>
+          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
+          <form class="wf-bare" action="catalog.html#sq1" method="get">
+            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
+            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+          </form>
+        </details>
       </section>
-      <section aria-labelledby="side-mine">
-        <h2 id="side-mine" data-key="section.journal.side_mine">Мої побічні квести</h2>
-        <ul class="wf-list">
-          <li><article aria-labelledby="sq3"><h3 id="sq3"><a>Шаблон опису handoff для розробки</a></h3><p class="wf-small">✓ Підтверджено · soft skills · +1,5 ★</p></article></li>
+      <!-- Результат «Прийняти виклик» на тому ж місці (R1, INPROG): квест «У процесі», рядок з'явився в Quest Tracker.
+           Збій (START_ERR) — варіант у коментарі catalog-error.html. Передумав — «Відмовитися» в панелі квесту (R1, REFUSE): квест знову «Доступне» -->
+      <section id="sq1-ok" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="sq1-ok-title">
+        <header>
+          <p class="wf-zone">Зона 5 · Панель «Квест» · виклик прийнято (R1, INPROG)</p>
+          <p class="wf-muted wf-small" data-key="label.side_quest">Побічний квест</p>
+          <h2 id="sq1-ok-title" data-key="event.challenge_accepted">Виклик прийнято: квест у «Моїх квестах»</h2>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-small">Чекліст доступності для рев'ю макетів · ◉ У процесі · <span data-key="label.stars_on_confirm">+1,5 ★ після підтвердження</span></p>
+        <footer>
+          <a class="wf-action" href="home.html#tracker" data-key="action.to_tracker">До «Моїх квестів»</a>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </footer>
+      </section>
+      <!-- Панель «Квест» побічного квесту, статус «Доступне» (R1: BRIEF → «Прийняти виклик» → START_LOAD → INPROG).
+           Маршруту немає ✅. Закривається в Журнал, звідки відкрили -->
+      <section id="sq2" class="wf-overlay wf-sidepanel" aria-labelledby="sq2-title">
+        <header>
+          <p class="wf-zone">Зона 5 · Панель «Квест» · брифінг (R1, BRIEF)</p>
+          <p class="wf-muted wf-small" data-key="label.side_quest">Побічний квест</p>
+          <h2 id="sq2-title">Демо нового інструмента для команди</h2>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-small">○ Доступне · <span data-key="label.reward">+1,5 ★</span> · <span data-key="label.category">Категорія</span>: soft skills</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: команда дізнається, чи варто брати новий інструмент у роботу.</p>
+        <h3 data-key="label.conditions">Умови</h3>
+        <p class="wf-small">Обери інструмент, який може зекономити команді час, спробуй його на реальній задачі й покажи команді за 15 хвилин.</p>
+        <h3 data-key="label.criteria">Критерії приймання</h3>
+        <ul class="wf-small">
+          <li>Демо проведено для команди, є запис або слайди.</li>
+          <li>Показано, на якій реальній задачі інструмент спробувано і що він дав.</li>
+          <li>Коротко: брати чи ні і чому.</li>
         </ul>
+        <p class="wf-small"><span data-key="label.quest_author">Створив</span>: Андрій Мельник, дизайн-лід · <span data-key="label.no_auto">Кожну здачу дивиться рев'юер, автоматичного зарахування немає</span></p>
+        <form class="wf-bare" action="catalog.html#sq2-ok" method="get">
+          <footer><button type="submit" data-key="action.start_task">Прийняти виклик</button></footer>
+        </form>
+        <details>
+          <summary data-key="section.task.comments">Коментарі</summary>
+          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
+          <form class="wf-bare" action="catalog.html#sq2" method="get">
+            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
+            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+          </form>
+        </details>
       </section>
-      <form id="propose" action="catalog-success.html" method="get" aria-labelledby="prop-title">
-        <p class="wf-zone">Зона 3 · Свій побічний квест · запропонувати</p>
-        <h2 id="prop-title" data-key="section.journal.propose">Свій побічний квест</h2>
-        <label><span data-key="label.proposal_title">Назва</span><input name="title" required></label>
-        <label><span data-key="label.proposal_text">Опис</span><textarea name="text" rows="3" required></textarea></label>
-        <label><span data-key="label.proposal_benefit">Очікувана користь для команди</span><textarea name="benefit" rows="2" required></textarea></label>
-        <p class="wf-muted wf-small" data-key="label.proposal_hint">Лід розгляне пропозицію, визначить критерії й створить побічний квест</p>
-        <footer><button type="submit" data-key="action.proposal_send">Надіслати пропозицію</button></footer>
-      </form>
-      <section aria-labelledby="my-prop">
-        <h2 id="my-prop" data-key="section.my_proposals">Мої пропозиції</h2>
-        <p class="wf-muted wf-small" data-key="label.no_proposals">Пропозицій ще немає</p>
+      <!-- Результат «Прийняти виклик» на тому ж місці (R1, INPROG): квест «У процесі», рядок з'явився в Quest Tracker.
+           Збій (START_ERR) — варіант у коментарі catalog-error.html. Передумав — «Відмовитися» в панелі квесту (R1, REFUSE): квест знову «Доступне» -->
+      <section id="sq2-ok" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="sq2-ok-title">
+        <header>
+          <p class="wf-zone">Зона 5 · Панель «Квест» · виклик прийнято (R1, INPROG)</p>
+          <p class="wf-muted wf-small" data-key="label.side_quest">Побічний квест</p>
+          <h2 id="sq2-ok-title" data-key="event.challenge_accepted">Виклик прийнято: квест у «Моїх квестах»</h2>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-small">Демо нового інструмента для команди · ◉ У процесі · <span data-key="label.stars_on_confirm">+1,5 ★ після підтвердження</span></p>
+        <footer>
+          <a class="wf-action" href="home.html#tracker" data-key="action.to_tracker">До «Моїх квестів»</a>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </footer>
+      </section>
+      <!-- Панель «Квест» побічного квесту, статус «Підтверджено»: здане, відзнака, зірочки. Дій немає -->
+      <section id="sq3" class="wf-overlay wf-sidepanel" aria-labelledby="sq3-title">
+        <header>
+          <p class="wf-zone">Зона 5 · Панель «Квест» · підтверджено</p>
+          <p class="wf-muted wf-small" data-key="label.side_quest">Побічний квест</p>
+          <h2 id="sq3-title">Шаблон опису handoff для розробки</h2>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p><span class="wf-event" data-key="event.confirmed">Зараховано · +1,5 ★</span></p>
+        <p class="wf-small"><span data-key="label.category">Категорія</span>: soft skills · <span data-key="label.confirmed_by">Підтвердив</span> Андрій Мельник, 14 грудня</p>
+        <p class="wf-small"><span data-key="label.goal">Мета</span>: розробники отримують макети з однаковим описом станів, відступів і поведінки.</p>
+        <dl class="wf-small">
+          <dt data-key="label.submitted_on">Здано</dt><dd>11 грудня · <a>figma.com/file/…/handoff-template</a></dd>
+          <dt data-key="label.reviewer_comment">Коментар рев'юера</dt><dd>«Шаблон уже взяли у двох проєктах — дякую!»</dd>
+        </dl>
+        <h3 data-key="label.badge">Відзнака</h3>
+        <div class="wf-box" aria-hidden="true">Візуальне представлення відзнаки</div>
+        <footer>
+          <a class="wf-action" href="profile-loading.html" data-key="action.to_collection">До Колекції</a>
+          <a class="wf-action" href="catalog.html" data-key="action.close_panel">Закрити</a>
+        </footer>
       </section>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

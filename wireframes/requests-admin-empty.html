@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  Екран: Запити на винагороди (sitemap.md, реєстр: група «Видача винагород», файл requests-admin.html). Роль — Рев'юер.
+  Jobs (jtbd.md): R5 учасника з боку рев'юера — зароблене має дійти до людини (ризик G, Г-28).
+  Flow: «Видача винагород (рев'юер)» (flows.md). Як те саме бачить учасник — request.html (група «Магазин»), у продукті не посилаємось.
+  Збирано набором wfkit.py (scratchpad/kit/gen_requests_admin.py). Дані — демо-набір _conventions.md, розділ 5; написи — ключі
+  microcopy.md (data-key), нові — у scratchpad/kit/out/requests-admin-microcopy.md.
+  Не таблиця-адмінка: черга запитів, де кожен запит — людина, винагорода, вартість (зарезервовано ✅), дата, нагадування й дія.
+  Дві групи: «Чекають рішення» (Запитано) і «Погоджено, чекають видачі». Закупівля, бюджет, логістика — поза Krona ✅.
+  Стан: empty — нових запитів («Запитано») немає, але видно погоджені, що чекають видачі (flows.md, RA_EMPTY → GIVEN).
+  Пропозиція — «Перевірити каталог винагород» (sitemap.md, «Empty-стани»: rewards.html у режимі рев'юера — не намальовано, без href);
+  другий вихід — «До черги» (рев'юер не має «Повернутися до пригод»; як у сповіщеннях рев'юера — до черги).
+  Якщо й погоджених немає — зона 3 зникає, лишається пояснення з тими самими виходами.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запити на винагороди — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Запити на винагороди»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="requests-admin.html">Базова сторінка</a></li>
+    <li><a href="requests-admin-loading.html">Завантаження</a></li>
+    <li><a href="requests-admin-empty.html" aria-current="page">Порожньо</a></li>
+    <li><a href="requests-admin-error.html">Помилка</a></li>
+    <li><a href="requests-admin-success.html">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow «Видача винагород» (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow «Видача винагород»">
+  <p>Погоджено, чекає видачі</p>
+  <ul>
+    <li><a href="requests-admin-empty.html#given-ihor">позначити «Видано» → зірочки списано</a></li>
+  </ul>
+  <p>Новий запит від учасника</p>
+  <ul>
+    <li><a href="requests-admin-loading.html">сповіщення → черга</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" aria-current="page" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Запити на винагороди · job R5 учасника, ризик G · порожньо</p>
+        <h1>Запити на винагороди</h1>
+        <!-- Налаштування каталогу (вартість, шаблони повідомлень) — rewards.html у режимі рев'юера (sitemap.md), не намальовано: без href -->
+        <p class="wf-small"><a data-key="action.reward_catalog">Каталог винагород</a></p>
+      </header>
+      <article aria-labelledby="empty-title">
+        <p class="wf-zone">Зона 2 · Чекають рішення · порожньо</p>
+        <h2 id="empty-title" data-key="state.requests.empty.title">Нових запитів немає</h2>
+        <p data-key="state.requests.empty.text">Усі запити розглянуто. Нижче — погоджені, що чекають видачі: познач «Видано», коли людина фактично отримає винагороду.</p>
+        <footer>
+          <a class="wf-action" data-key="action.check_reward_catalog">Перевірити каталог винагород</a>
+          <a class="wf-action" href="review-queue.html" data-key="action.to_queue">До черги</a>
+        </footer>
+      </article>
+      <section aria-labelledby="appr-title">
+        <p class="wf-zone">Зона 3 · Погоджено, чекають видачі · позначити після фактичного отримання</p>
+        <h2 id="appr-title" data-key="section.requests.approved">Погоджено, чекають видачі</h2>
+        <ol class="wf-list">
+          <li><article aria-labelledby="rq-ihor">
+            <h3 id="rq-ihor">Ігор Бондар · Кепка</h3>
+            <p class="wf-small">✓ Погоджено · чекає видачі</p>
+            <dl class="wf-small">
+              <dt data-key="label.request_cost">Вартість</dt><dd>5 ★ · <span data-key="label.reserved_stars">5 ★ зарезервовано</span></dd>
+              <dt data-key="label.approved_on">Погоджено</dt><dd>10 грудня</dd>
+              <dt data-key="label.message_to_participant">Повідомлення для учасника</dt><dd>«Орієнтовний термін отримання — 5–10 робочих днів»</dd>
+              <dt data-key="label.reminders_every">Нагадування</dt><dd data-key="label.no_reminders_approved">немає: видача — поза Krona</dd>
+            </dl>
+            <footer>
+              <a class="wf-primary" href="#given-ihor" data-key="action.mark_given">Позначити «Видано»</a>
+              <a class="wf-action" href="#cancel-ihor" data-key="action.cancel_request">Скасувати запит</a>
+            </footer>
+          </article></li>
+        </ol>
+      </section>
+      <div id="given-ihor" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="given-ihor-title">
+          <h2 id="given-ihor-title"><span data-key="action.mark_given">Позначити «Видано»</span> · Ігор Бондар</h2>
+          <p class="wf-small">Кепка · 5 ★ · <span data-key="label.reserved_stars">5 ★ зарезервовано</span></p>
+          <p class="wf-small" data-key="label.given_hint">Познач, коли людина фактично отримала винагороду. Зірочки спишуться, а скасувати запит уже не можна</p>
+          <form class="wf-bare" action="requests-admin-empty.html#given-ihor-done" method="get">
+            <footer><button type="submit" class="wf-primary" data-key="action.mark_given">Позначити «Видано»</button></footer>
+          </form>
+          <footer><a class="wf-action" href="requests-admin-empty.html" data-key="action.close_panel">Закрити</a></footer>
+        </section>
+      </div>
+      <div id="given-ihor-done" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="given-ihor-done-title">
+          <h2 id="given-ihor-done-title"><span data-key="state.requests.given">Видано</span> · Кепка</h2>
+          <p class="wf-small" role="status"><span data-key="state.requests.given_text">5 ★ списано: із зарезервованих перейшли у використані.</span> Ігор Бондар отримає подію «Нагорода отримана», запит зникне з черги</p>
+          <footer><a class="wf-action" href="requests-admin-empty.html" data-key="action.close_panel">Закрити</a></footer>
+        </section>
+      </div>
+      <div id="cancel-ihor" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="cancel-ihor-title">
+          <h2 id="cancel-ihor-title"><span data-key="action.cancel_request">Скасувати запит</span> · Ігор Бондар</h2>
+          <p class="wf-small">Кепка · 5 ★ · <span data-key="label.reserved_stars">5 ★ зарезервовано</span></p>
+          <form class="wf-bare" action="requests-admin-empty.html#cancel-ihor-done" method="get">
+            <label><span data-key="label.cancel_reason">Причина скасування</span>
+              <textarea name="reason" rows="3" required aria-describedby="cancel-ihor-hint"></textarea></label>
+            <p class="wf-muted wf-small" id="cancel-ihor-hint" data-key="label.cancel_reason_required">Обов'язково: учасник побачить причину. Зірочки повернуться йому в доступний баланс</p>
+            <footer><button type="submit" data-key="action.cancel_request">Скасувати запит</button></footer>
+          </form>
+          <footer><a class="wf-action" href="requests-admin-empty.html" data-key="action.close_panel">Закрити</a></footer>
+        </section>
+      </div>
+      <div id="cancel-ihor-done" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="cancel-ihor-done-title">
+          <h2 id="cancel-ihor-done-title"><span data-key="state.requests.cancelled">Запит скасовано</span></h2>
+          <p class="wf-small" role="status"><span data-key="state.requests.cancelled_text">5 ★ повернуто Ігорю в доступний баланс.</span> Учасник отримає сповіщення з причиною</p>
+          <footer><a class="wf-action" href="requests-admin-empty.html" data-key="action.close_panel">Закрити</a></footer>
+        </section>
+      </div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

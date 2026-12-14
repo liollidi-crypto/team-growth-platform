@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  Екран: Квест — режим колеги (sitemap.md, реєстр: група «Пригоди», файл task.html; «Режими»: peer-confirm.html → task.html, режим колеги).
+  Режим — той самий екран для іншої ролі: Ігор Бондар (колега, учасник) відкриває сповіщення «Чекає твого підтвердження»
+  (game-experience-concept.md, розділ 7, «Колега просить підтвердити допомогу»; бриф, розділ 4, «Підтвердження колегою»).
+  Flow M, вузли PEER_WAIT → розвилки 19–20. Jobs: колега не має власного job — це дія на шляху job M Олени.
+  Колега бачить лише потрібне для підтвердження ✅: хто просить, квест, що саме зроблено для нього, дата.
+  Не бачить: критеріїв і посилань здачі, коментарів квесту (лише учасник і рев'юери ✅), зірочок, маршруту Олени.
+  Дії: «Підтвердити» (коментар необов'язковий) → #confirmed; «Відмовити» → модальне #refuse, причина обов'язкова (required)
+  → #refused. В обох випадках остаточне рішення за рев'юером, колега не блокує прогрес ✅.
+  Активна вкладка — «Пригоди» (під панеллю — мапа Ігоря, звідки відкрито сповіщення). «Закрити» → home.html [демо: мапа Олени].
+  Дані: Олена здала етап 1 Team Player 2 грудня [демо], до того як Ігор підтвердив допомогу (у демо-наборі — вже підтвердив).
+  Стани режиму (власних сторінок режим не має, правило 2026-12-14):
+  — loading: панель із сірими смугами замість опису допомоги, дії неактивні;
+  — error (рішення не збережено): повідомлення в панелі, коментар на місці, «Спробувати ще»;
+  — рев'юер уже ухвалив рішення до відповіді колеги: ❓ 35 — що бачить колега, не визначено;
+  — успіх: оверлеї #confirmed і #refused на цій сторінці.
+  Чи бачить Олена коментар колеги, який відмовив: ❓ 36 — тому поле підписано «для рев'юера».
+  Написи — ключі microcopy.md; нові — scratchpad/kit/out/adventures-microcopy.md.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квест — режим колеги — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Квест»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="task.html">Базова сторінка</a></li>
+    <li><a href="task-loading.html">Завантаження</a></li>
+    <li><a href="task-error.html">Помилка</a></li>
+    <li><a href="task-success.html">Успіх</a></li>
+    <li><a href="task-colleague.html" aria-current="page">Режим колеги</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Розвилка 20 «Колега підтвердив?»</p>
+  <ul>
+    <li><a href="task-colleague.html#confirmed">так → квест іде на перевірку рев'юеру</a></li>
+    <li><a href="task-colleague.html#refused">ні → причина йде рев'юеру, рішення за ним</a></li>
+  </ul>
+  <p>Розвилка 19 «Колега відповів за 2 робочі дні?»</p>
+  <ul>
+    <li>так — ця сторінка</li>
+    <li><a href="review-queue.html">ні → рев'юер отримує сповіщення, Черга рев'ю</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 1 нове">Сповіщення · 1</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="task-colleague.html" data-key="badge.awaiting_confirmation">Чекає твого підтвердження</a><br>Олена Коваль · Допомогти колезі з дизайн-завданням</li>
+          </ul>
+        </div></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 6 зірки">★ 6</a></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Ігор Бондар">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Ігор Бондар · дизайнер</li>
+            <li><a href="profile-colleague.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-adventure">
+
+      <header class="wf-adv-head">
+        <p class="wf-zone">Зона 1 · Під панеллю — мапа пригод Ігоря, звідки він відкрив сповіщення</p>
+        <p><a href="home.html" data-key="nav.back_to_map">← До мапи</a></p>
+        <div class="wf-box" aria-hidden="true">Мапа пригод Ігоря Бондаря</div>
+      </header>
+
+      <!-- Панель «Квест» у режимі колеги: лише потрібне для підтвердження ✅ -->
+      <section class="wf-quest is-page" id="quest" aria-labelledby="quest-title">
+        <header>
+          <p class="wf-zone">Зона 2 · Панель «Квест» · режим колеги · flow M, розвилки 19–20</p>
+          <p class="wf-owner wf-muted wf-small">Team Player · квест Олени Коваль</p>
+          <h1 id="quest-title"><span class="wf-muted wf-small">Квест</span> Допомогти колезі з дизайн-завданням</h1>
+          <a class="wf-action" href="home.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p class="wf-event wf-small" data-key="badge.awaiting_confirmation">Чекає твого підтвердження</p>
+        <dl class="wf-small">
+          <dt data-key="label.peer_asks">Просить підтвердити</dt><dd>Олена Коваль, дизайнерка</dd>
+          <dt data-key="label.submitted_on">Здано</dt><dd>2 грудня [демо]</dd>
+        </dl>
+        <section aria-labelledby="help-title">
+          <h2 id="help-title" data-key="label.peer_help">Що зроблено для тебе</h2>
+          <blockquote class="wf-small">Допомогла зібрати адаптивну сітку для екрана замовлень у мобільному застосунку: разом розібрали брейкпоінти й переробили 2 картки товару під вузькі екрани.</blockquote>
+        </section>
+        <p class="wf-muted wf-small" data-key="label.peer_hint">Підтверди, якщо допомога справді була, і коротко напиши, чим вона знадобилась. Остаточне рішення ухвалює рев'юер.</p>
+        <form action="task-colleague.html#confirmed" method="get" aria-label="Підтвердити допомогу">
+          <label><span data-key="label.submit_comment">Коментар для рев'юера (необов'язково)</span>
+            <textarea name="comment" rows="3"></textarea></label>
+          <footer>
+            <button type="submit" class="wf-primary" data-key="action.confirm_help">Підтвердити</button>
+            <a class="wf-action" href="#refuse" data-key="action.refuse_help">Відмовити</a>
+          </footer>
+        </form>
+      </section>
+
+      <!-- «Відмовити»: модальне вікно, причина обов'язкова (бриф, розділ 4) -->
+      <div id="refuse" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="refuse-title">
+          <h2 id="refuse-title" data-key="confirm.refuse_help.title">Відмовити в підтвердженні?</h2>
+          <p class="wf-small">Олена Коваль · Допомогти колезі з дизайн-завданням</p>
+          <form class="wf-bare" action="task-colleague.html#refused" method="get">
+            <label><span data-key="label.refuse_reason">Причина</span>
+              <textarea name="reason" rows="3" required aria-describedby="refuse-hint"></textarea></label>
+            <p class="wf-muted wf-small" id="refuse-hint" data-key="label.refuse_reason_hint">Обов'язково: що не так з описом допомоги. Причину отримає рев'юер — він уточнить і сам ухвалить рішення.</p>
+            <footer>
+              <button type="submit" data-key="action.refuse_help">Відмовити</button>
+              <a class="wf-action" href="task-colleague.html" data-key="action.cancel_dialog">Скасувати</a>
+            </footer>
+          </form>
+        </section>
+      </div>
+
+      <!-- Результат «Підтвердити»: подання йде на перевірку рев'юеру (flow M, розвилка 20, так → REVIEW) -->
+      <section id="confirmed" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="confirmed-title">
+        <header>
+          <p class="wf-zone">Результат «Підтвердити» · flow M, розвилка 20 → «На перевірці»</p>
+          <p class="wf-owner wf-muted wf-small">Team Player · квест Олени Коваль</p>
+          <h2 id="confirmed-title" data-key="state.peer.confirmed.title">Допомогу підтверджено</h2>
+          <a class="wf-action" href="home.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p data-key="state.peer.confirmed.text">Дякуємо! Квест Олени перейшов на перевірку рев'юеру — остаточне рішення ухвалює він.</p>
+        <footer>
+          <a class="wf-primary" href="home.html" data-key="nav.back_to_map">До мапи</a>
+        </footer>
+      </section>
+
+      <!-- Результат «Відмовити»: причина йде рев'юеру, рішення за ним; колега не блокує прогрес (flow M, розвилка 20, ні → PEER_NO) -->
+      <section id="refused" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="refused-title">
+        <header>
+          <p class="wf-zone">Результат «Відмовити» · flow M, розвилка 20 → PEER_NO</p>
+          <p class="wf-owner wf-muted wf-small">Team Player · квест Олени Коваль</p>
+          <h2 id="refused-title" data-key="state.peer.refused.title">Відмову надіслано</h2>
+          <a class="wf-action" href="home.html" data-key="action.close_panel">Закрити</a>
+        </header>
+        <p data-key="state.peer.refused.text">Причину отримав рев'юер. Він уточнить деталі й сам ухвалить рішення — прогрес Олени від цього не блокується.</p>
+        <footer>
+          <a class="wf-primary" href="home.html" data-key="nav.back_to_map">До мапи</a>
+        </footer>
+      </section>
+
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

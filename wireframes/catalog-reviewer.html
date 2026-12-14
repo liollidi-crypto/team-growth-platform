@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!--
+  Екран: Журнал (sitemap.md, реєстр: група «Журнал», файл catalog.html) — режим рев'юера «Контент гри» (sitemap.md, «Режим»;
+  глобальна навігація рев'юера, пункт 2 «Контент гри»). Файл режиму — catalog-reviewer.html (правило режимів 2026-12-14).
+  Jobs (jtbd.md): R1 учасника — рев'юер бачить і наповнює пригоди й квести такими, якими їх обирають (sitemap.md, «Глобальна навігація»).
+  Flow: окремого flow в flows.md немає. Вхід — пункт «Контент гри» і «Розглянути» з розділу «Пропозиції» черги рев'ю (R4).
+  Модель: game-experience-concept.md, розділ 12 — створений трофей це пригода на мапі. Тому пригоди показано так, як їх
+  побачать гравці: області світу з об'єктом (візуальне представлення трофея), а не таблиця. Нова пригода — нова область на
+  краю світу («Створити трофей»). У вайрфреймі канва статична: без _hub.js (без JS), перетягування — як на home.html.
+  Правила (бриф, розділи 3 і 6): рев'юер створює й редагує трофеї й завдання, архівує, задає доступність (уся команда чи
+  конкретні учасники ✅), створює бонусні завдання ✅ і розглядає пропозиції ✅.
+  Назви станів трофея — Чернетка · Активна · Архівована [?] (❓ 27, за аналогією зі статусами завдання). Статуси бонусного
+  завдання — Чернетка · Активне · Архівоване ✅.
+  Демо: пригоди й побічні квести — демо-набір брифу раунду. «UX-письмо» — чернетка рев'юера [демо]: гравці її не бачать,
+  тож вона не суперечить екранам учасника; її редактор — trophy-edit.html. Доступність «Доступності» й бонусних — «уся команда» [демо].
+  Дії:
+  - «Створити трофей» → trophy-edit.html (той самий редактор; новий трофей відкривається порожнім із «Додати перший етап» —
+    стан редактора, описаний у його коментарі; демо редактора — чернетка «UX-письмо»).
+  - «Редагувати» чернетки → trophy-edit.html. «Редагувати» активної → модальне #edit-<id>: для тих, хто почав, ключові умови,
+    критерії й зірочки не змінюються 🟡 (❓ 40); якщо ніхто не почав — можна змінити все 🟡 → «До редактора».
+  - «Архівувати» → модальне #archive-<id> з правилами архівування ✅ і приміткою про обов'язковий етап (❓ 27) → результат
+    #archived-<id> на цій сторінці.
+  - Об'єкт «Побічні квести» → панель #side: бонусні завдання; «Редагувати»/«Архівувати» бонусного — без href (task-edit не намальовано).
+  - «Створити бонусне завдання» → модальне #bonus-new (назва, мета, умови, критерії, категорія, доступність; 1,5 ★ фіксовано ✅)
+    → результат #bonus-created.
+  - HUD «Пропозиції» (як Quest Tracker гравця: актуальне, що чекає рішення) і панель #proposals (сюди веде черга рев'ю):
+    «Створити бонусне завдання з пропозиції» ✅ → модальне #bonus-from-proposal, поля заповнено з пропозиції → результат
+    #proposal-accepted. Інші результати розгляду — «Відхилити», «Повернути на уточнення» [?] (❓ 33), без href.
+    Доступність бонусного з пропозиції — лише автору чи команді [?] (❓ 33): у демо обрано автора.
+  Стани режиму — у коментарі, окремих сторінок немає (правило режимів):
+  - loading: «Завантажуємо контент гри» — області пригод і HUD сірими смугами;
+  - empty: пригод і бонусних завдань ще немає — «Створити трофей» на краю світу, «Створити бонусне завдання» на дошці;
+  - error: контент не завантажився + «Спробувати ще» (на цю ж сторінку через loading), після другого збою — до черги рев'ю;
+    збій збереження в модальному — введене на місці + «Спробувати ще»; помилка введення — біля поля (required);
+  - success: результати дій — оверлеї #bonus-created, #proposal-accepted, #archived-<id>.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контент гри — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Журнал»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="catalog.html">Базова сторінка</a></li>
+    <li><a href="catalog-loading.html">Завантаження</a></li>
+    <li><a href="catalog-empty.html">Порожньо</a></li>
+    <li><a href="catalog-error.html">Помилка</a></li>
+    <li><a href="catalog-success.html">Успіх</a></li>
+    <li><a href="catalog-reviewer.html" aria-current="page">Контент гри (рев'юер)</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow «Контент гри» (у flows.md окремого flow немає; вхід із R4) (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow «Контент гри» (у flows.md окремого flow немає; вхід із R4)">
+  <p>Звідки сюди</p>
+  <ul>
+    <li>пункт «Контент гри» — ця сторінка</li>
+    <li><a href="#proposals">«Розглянути» в черзі рев'ю → пропозиції</a></li>
+  </ul>
+  <p>Розвилка «Пропозицію погоджено?»</p>
+  <ul>
+    <li><a href="#bonus-from-proposal">так → бонусне завдання з пропозиції</a></li>
+    <li>ні — відхилити чи повернути на уточнення [?] (питання 33), не намальовано</li>
+  </ul>
+  <p>Розвилка «Хтось уже почав пригоду?»</p>
+  <ul>
+    <li><a href="#edit-dsm">так → правила редагування</a></li>
+    <li><a href="#edit-a11y">ні → можна змінити все</a></li>
+  </ul>
+  <p>Розвилка «Поля форми заповнено?»</p>
+  <ul>
+    <li>ні — помилка біля поля (required)</li>
+    <li><a href="#bonus-created">так → бонусне завдання створено</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" aria-current="page" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main wf-hub">
+
+    <!-- Шар 1: світ очима гравців — ті самі області й об'єкти, що на home.html. Чернетку бачить лише рев'юер -->
+    <section class="wf-map" aria-labelledby="cr-title">
+      <header class="wf-map-title">
+        <p class="wf-zone">Зона 1 · Контент гри · пригоди як області світу · стани [?] (питання 27)</p>
+        <p class="wf-muted" data-key="section.content.map">Світ Krona очима гравців</p>
+        <h1 id="cr-title" data-key="nav.reviewer.content">Контент гри</h1>
+      </header>
+      <div class="wf-world">
+        <svg class="wf-paths" viewBox="0 0 1400 1000" aria-hidden="true" focusable="false">
+          <path d="M190 250 Q360 330 520 270"/>
+          <path d="M190 250 Q210 420 240 540"/>
+          <path d="M520 270 Q560 420 580 560"/>
+        </svg>
+        <ol aria-label="Пригоди й побічні квести">
+          <li class="wf-region" style="--x: 40px; --y: 128px;" aria-labelledby="t-dsm">
+            <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
+            <h2 id="t-dsm">Design System Master</h2>
+            <p class="wf-small"><span data-key="label.trophy_state.active">Активна</span> [?] · hard skills · <span data-key="label.stages_count">5 етапів</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 2</span></p>
+            <footer><a class="wf-action" href="#edit-dsm" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-dsm" data-key="action.archive">Архівувати</a></footer>
+          </li>
+          <li class="wf-region" style="--x: 370px; --y: 150px;" aria-labelledby="t-tp">
+            <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · суцільний</div>
+            <h2 id="t-tp">Team Player</h2>
+            <p class="wf-small"><span data-key="label.trophy_state.active">Активна</span> [?] · soft skills · <span data-key="label.stages_count">3 етапи</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 1</span></p>
+            <footer><a class="wf-action" href="#edit-tp" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-tp" data-key="action.archive">Архівувати</a></footer>
+          </li>
+          <li class="wf-region" style="--x: 90px; --y: 420px;" aria-labelledby="t-a11y">
+            <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
+            <h2 id="t-a11y">Доступність</h2>
+            <p class="wf-small"><span data-key="label.trophy_state.active">Активна</span> [?] · hard skills · <span data-key="label.stages_count">3 етапи</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span></p>
+            <footer><a class="wf-action" href="#edit-a11y" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-a11y" data-key="action.archive">Архівувати</a></footer>
+          </li>
+          <li class="wf-region" style="--x: 430px; --y: 440px;" aria-labelledby="t-ux">
+            <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · обрано в чернетці</div>
+            <h2 id="t-ux">UX-письмо</h2>
+            <p class="wf-small"><span data-key="label.trophy_state.draft">Чернетка</span> [?] · hard skills · <span data-key="label.stages_count">4 етапи</span></p>
+            <p class="wf-small"><span data-key="label.availability.people">Конкретні учасники</span>: Олена Коваль, Ігор Бондар · <span data-key="label.trophy_state.hidden">Гравці ще не бачать</span></p>
+            <footer><a class="wf-action" href="trophy-edit.html" data-key="action.edit">Редагувати</a></footer>
+          </li>
+          <li class="wf-sidequests" style="--x: 720px; --y: 150px;" aria-labelledby="new-title">
+            <div class="wf-box wf-object is-available" aria-hidden="true">Нова область на краю світу</div>
+            <h2 id="new-title" class="wf-sr" data-key="action.create_trophy">Створити трофей</h2>
+            <a class="wf-action" href="trophy-edit.html" data-key="action.create_trophy">Створити трофей</a>
+            <p class="wf-muted wf-small" data-key="label.content.new_hint">Нова пригода з'явиться на краю світу</p>
+          </li>
+          <li class="wf-sidequests" style="--x: 740px; --y: 470px;" aria-labelledby="side-title">
+            <div class="wf-box wf-object" aria-hidden="true">Дошка оголошень</div>
+            <h2 id="side-title"><a href="#side" data-key="section.home.side_quests">Побічні квести</a></h2>
+            <p class="wf-muted wf-small" data-key="label.content.side_active">3 активні</p>
+            <a class="wf-action" href="#bonus-new" data-key="action.create_bonus">Створити бонусне завдання</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Шар 2: HUD «Пропозиції» — як Quest Tracker гравця: лише те, що чекає рішення рев'юера. Без навігації -->
+    <aside class="wf-tracker" aria-labelledby="hud-title">
+      <header>
+        <h2 id="hud-title" data-key="section.queue.proposals">Пропозиції</h2>
+        <p class="wf-muted wf-small" data-key="label.content.proposals_waiting">1 чекає твого рішення</p>
+      </header>
+      <div class="wf-tracker-body">
+        <h3 id="hud-g" class="wf-sr" data-key="label.content.proposals_waiting">1 чекає твого рішення</h3>
+        <ol aria-labelledby="hud-g">
+          <li><article class="wf-quest-row" aria-labelledby="hud-p1">
+            <p class="wf-owner">Олена Коваль</p>
+            <h4 id="hud-p1">Гайд з неймінгу шарів у Figma</h4>
+            <p class="wf-small"><span data-key="label.proposal_submitted">Подано</span> [?] · 14 грудня</p>
+            <footer><a class="wf-action" href="#proposals" data-key="action.proposal_review">Розглянути</a></footer>
+          </article></li>
+        </ol>
+      </div>
+      <footer><a href="review-queue.html" data-key="action.to_queue">До черги</a></footer>
+    </aside>
+
+    <!-- Шар 3: панелі й результати поверх світу (wf-overlay wf-sidepanel, :target) -->
+    <section id="side" class="wf-overlay wf-sidepanel" aria-labelledby="side-p-title">
+      <header>
+        <p class="wf-zone">Панель · бонусні завдання — гравці бачать їх на дошці «Побічні квести»</p>
+        <h2 id="side-p-title" data-key="section.home.side_quests">Побічні квести</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <ul class="wf-list">
+          <li><article aria-labelledby="bq1">
+            <h3 id="bq1">Шаблон опису handoff для розробки</h3>
+            <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · soft skills · <span data-key="label.reward">+1,5 ★</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span> · Підтверджено: Олена Коваль</p>
+            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+          </article></li>
+          <li><article aria-labelledby="bq2">
+            <h3 id="bq2">Чекліст доступності для рев'ю макетів</h3>
+            <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · hard skills · <span data-key="label.reward">+1,5 ★</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span></p>
+            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+          </article></li>
+          <li><article aria-labelledby="bq3">
+            <h3 id="bq3">Демо нового інструмента для команди</h3>
+            <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · soft skills · <span data-key="label.reward">+1,5 ★</span></p>
+            <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span></p>
+            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+          </article></li>
+      </ul>
+      <footer><a class="wf-primary" href="#bonus-new" data-key="action.create_bonus">Створити бонусне завдання</a></footer>
+    </section>
+
+    <section id="proposals" class="wf-overlay wf-sidepanel" aria-labelledby="prop-p-title">
+      <header>
+        <p class="wf-zone">Панель · пропозиції гравців · сюди веде «Розглянути» з черги рев'ю</p>
+        <h2 id="prop-p-title" data-key="section.queue.proposals">Пропозиції</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <article aria-labelledby="prop1">
+        <h3 id="prop1">Гайд з неймінгу шарів у Figma</h3>
+        <dl class="wf-small">
+          <dt data-key="label.participant">Учасник</dt><dd>Олена Коваль</dd>
+          <dt data-key="label.proposal_submitted">Подано</dt><dd>14 грудня [?]</dd>
+          <dt data-key="label.proposal_text">Опис</dt><dd>Короткий гайд, як називати фрейми, шари й компоненти у файлах команди, з прикладами з наших проєктів.</dd>
+          <dt data-key="label.proposal_benefit">Очікувана користь для команди</dt><dd>Колеги й розробники швидше знаходять потрібне у файлах, менше питань на handoff.</dd>
+        </dl>
+        <footer>
+          <a class="wf-primary" href="#bonus-from-proposal" data-key="action.bonus_from_proposal">Створити бонусне завдання з пропозиції</a>
+        </footer>
+        <p class="wf-zone">Інші результати розгляду не визначено (питання 33)</p>
+        <footer>
+          <a class="wf-action" data-key="action.proposal_decline">Відхилити [?]</a>
+          <a class="wf-action" data-key="action.proposal_clarify">Повернути на уточнення [?]</a>
+        </footer>
+      </article>
+    </section>
+
+    <section id="bonus-created" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="bc-title">
+      <header>
+        <p class="wf-zone">Результат · бонусне завдання створено</p>
+        <h2 id="bc-title" data-key="state.content.bonus_created">Бонусне завдання створено: гравці побачать його на дошці «Побічні квести»</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · <span data-key="label.reward">+1,5 ★</span></p>
+      <footer><a class="wf-action" href="#side" data-key="action.to_side_quests">До побічних квестів</a></footer>
+    </section>
+
+    <section id="proposal-accepted" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="pa-title">
+      <header>
+        <p class="wf-zone">Результат · пропозицію погоджено затверджено</p>
+        <h2 id="pa-title" data-key="state.content.proposal_accepted">Пропозицію погоджено: з неї створено бонусне завдання</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <article aria-labelledby="pa1">
+        <h3 id="pa1">Гайд з неймінгу шарів у Figma</h3>
+        <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · hard skills · <span data-key="label.reward">+1,5 ★</span></p>
+        <p class="wf-small"><span data-key="label.availability.people">Конкретні учасники</span>: Олена Коваль [?]</p>
+      </article>
+      <p class="wf-muted wf-small" data-key="label.content.proposal_author_note">Олена побачить квест на дошці «Побічні квести». Як зміниться статус її пропозиції — [?]</p>
+      <footer>
+        <a class="wf-action" href="#side" data-key="action.to_side_quests">До побічних квестів</a>
+        <a class="wf-action" href="review-queue.html" data-key="action.to_queue">До черги</a>
+      </footer>
+    </section>
+    <section id="archived-dsm" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="archived-dsm-title">
+      <header>
+        <p class="wf-zone">Результат · пригоду архівовано</p>
+        <h2 id="archived-dsm-title"><span data-key="label.trophy_state.archived">Архівована</span> [?] · Design System Master</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <p data-key="state.content.archived">Нові гравці її не побачать. Історію й зароблене збережено</p>
+      <p class="wf-small" data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</p>
+    </section>
+    <section id="archived-tp" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="archived-tp-title">
+      <header>
+        <p class="wf-zone">Результат · пригоду архівовано</p>
+        <h2 id="archived-tp-title"><span data-key="label.trophy_state.archived">Архівована</span> [?] · Team Player</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <p data-key="state.content.archived">Нові гравці її не побачать. Історію й зароблене збережено</p>
+      <p class="wf-small" data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</p>
+    </section>
+    <section id="archived-a11y" class="wf-overlay wf-sidepanel" role="status" aria-labelledby="archived-a11y-title">
+      <header>
+        <p class="wf-zone">Результат · пригоду архівовано</p>
+        <h2 id="archived-a11y-title"><span data-key="label.trophy_state.archived">Архівована</span> [?] · Доступність</h2>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </header>
+      <p data-key="state.content.archived">Нові гравці її не побачать. Історію й зароблене збережено</p>
+      
+    </section>
+
+    <!-- Модальні вікна: редагування активної пригоди, архівування, створення бонусного завдання -->
+  <div id="edit-dsm" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="edit-dsm-title">
+      <p class="wf-zone">Перед редагуванням активної пригоди · правила редагування пропозиція (питання 40)</p>
+      <h2 id="edit-dsm-title"><span data-key="action.edit">Редагувати</span> «Design System Master»</h2>
+        <p data-key="label.edit_started">Для тих, хто вже почав, ключові умови, критерії приймання й зірочки не зміняться. Для суттєвих змін — новий трофей або нова версія [?]</p>
+        <p class="wf-small"><span data-key="label.players_in_progress">У процесі: 2</span> — Олена Коваль, Ігор Бондар</p>
+      <footer>
+        <a class="wf-primary" href="trophy-edit.html" data-key="action.to_editor">До редактора</a>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </section>
+  </div>
+  <div id="edit-tp" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="edit-tp-title">
+      <p class="wf-zone">Перед редагуванням активної пригоди · правила редагування пропозиція (питання 40)</p>
+      <h2 id="edit-tp-title"><span data-key="action.edit">Редагувати</span> «Team Player»</h2>
+        <p data-key="label.edit_started">Для тих, хто вже почав, ключові умови, критерії приймання й зірочки не зміняться. Для суттєвих змін — новий трофей або нова версія [?]</p>
+        <p class="wf-small"><span data-key="label.players_in_progress">У процесі: 1</span> — Олена Коваль</p>
+      <footer>
+        <a class="wf-primary" href="trophy-edit.html" data-key="action.to_editor">До редактора</a>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </section>
+  </div>
+  <div id="edit-a11y" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="edit-a11y-title">
+      <p class="wf-zone">Перед редагуванням активної пригоди · правила редагування пропозиція (питання 40)</p>
+      <h2 id="edit-a11y-title"><span data-key="action.edit">Редагувати</span> «Доступність»</h2>
+        <p data-key="label.edit_free">Ще ніхто не почав: можна змінити все</p>
+      <footer>
+        <a class="wf-primary" href="trophy-edit.html" data-key="action.to_editor">До редактора</a>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </section>
+  </div>
+  <div id="archive-dsm" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="arch-dsm-title" action="catalog-reviewer.html#archived-dsm" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="arch-dsm-title" data-key="section.content.archive">Архівувати пригоду «Design System Master»?</h2>
+      <p class="wf-small"><span data-key="label.players_in_progress">У процесі: 2</span> — Олена Коваль, Ігор Бондар</p>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <p class="wf-muted wf-small" data-key="label.archive.rule_stage">Окремий обов'язковий етап активної пригоди не архівується, доки немає заміни [?]</p>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="archive-tp" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="arch-tp-title" action="catalog-reviewer.html#archived-tp" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="arch-tp-title" data-key="section.content.archive">Архівувати пригоду «Team Player»?</h2>
+      <p class="wf-small"><span data-key="label.players_in_progress">У процесі: 1</span> — Олена Коваль</p>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <p class="wf-muted wf-small" data-key="label.archive.rule_stage">Окремий обов'язковий етап активної пригоди не архівується, доки немає заміни [?]</p>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="archive-a11y" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="arch-a11y-title" action="catalog-reviewer.html#archived-a11y" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="arch-a11y-title" data-key="section.content.archive">Архівувати пригоду «Доступність»?</h2>
+      <p class="wf-small"><span data-key="label.players_in_progress">У процесі: 0</span></p>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <p class="wf-muted wf-small" data-key="label.archive.rule_stage">Окремий обов'язковий етап активної пригоди не архівується, доки немає заміни [?]</p>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="bonus-new" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="bonus-new-title" action="catalog-reviewer.html#bonus-created" method="get">
+      <p class="wf-zone">Створення бонусного завдання · помилки введення — біля поля (required)</p>
+      <h2 id="bonus-new-title" data-key="action.create_bonus">Створити бонусне завдання</h2>
+      <label><span data-key="label.task.title">Назва</span><input name="title" required aria-describedby="bonus-new-req" value=""></label>
+      <label><span data-key="label.goal">Мета</span><input name="goal" required aria-describedby="bonus-new-req" value=""></label>
+      <label><span data-key="label.conditions">Умови</span><textarea name="conditions" rows="2" required aria-describedby="bonus-new-req"></textarea></label>
+      <label><span data-key="label.criteria">Критерії приймання</span><textarea name="criteria" rows="4" required aria-describedby="bonus-new-crit bonus-new-req"></textarea></label>
+      <p class="wf-muted wf-small" id="bonus-new-crit" data-key="label.criteria_hint">Що зробити, який результат і чим підтвердити</p>
+      <label><span data-key="label.category">Категорія</span><select name="category" required aria-describedby="bonus-new-req"><option value=""></option><option>hard skills</option><option>soft skills</option></select></label>
+      <fieldset>
+        <legend data-key="label.availability">Доступність</legend>
+        <label><span><input type="radio" name="avail" value="team" checked> <span data-key="label.availability.team">Уся команда</span></span></label>
+        <label><span><input type="radio" name="avail" value="people"> <span data-key="label.availability.people">Конкретні учасники</span></span></label>
+        <label><span><input type="checkbox" name="who" value="olena"> Олена Коваль</span></label>
+        <label><span><input type="checkbox" name="who" value="ihor"> Ігор Бондар</span></label>
+      </fieldset>
+      <p class="wf-small" data-key="label.bonus_stars_fixed">+1,5 ★ — однаково для всіх бонусних завдань</p>
+      <p class="wf-muted wf-small" id="bonus-new-req" data-key="label.required_hint">Обов'язкове поле: без нього гравець не зрозуміє, що робити</p>
+      <footer>
+        <button type="submit" data-key="action.create_bonus">Створити бонусне завдання</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="bonus-from-proposal" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="bonus-from-proposal-title" action="catalog-reviewer.html#proposal-accepted" method="get">
+      <p class="wf-zone">Створення бонусного завдання · помилки введення — біля поля (required)</p>
+      <h2 id="bonus-from-proposal-title" data-key="action.bonus_from_proposal">Створити бонусне завдання з пропозиції</h2>
+      <p class="wf-small"><span data-key="label.participant">Учасник</span>: Олена Коваль · 14 грудня · <span data-key="label.content.from_proposal_hint">Поля заповнено з пропозиції — додай критерії приймання</span></p>
+      <p class="wf-muted wf-small" data-key="label.content.proposal_avail_open">Лише автору чи всій команді — ще не вирішено [?]</p>
+      <label><span data-key="label.task.title">Назва</span><input name="title" required aria-describedby="bonus-from-proposal-req" value="Гайд з неймінгу шарів у Figma"></label>
+      <label><span data-key="label.goal">Мета</span><input name="goal" required aria-describedby="bonus-from-proposal-req" value="Файли команди читаються без пояснень: фрейми, шари й компоненти названо за одним правилом"></label>
+      <label><span data-key="label.conditions">Умови</span><textarea name="conditions" rows="2" required aria-describedby="bonus-from-proposal-req">Опиши правила неймінгу фреймів, шарів і компонентів з прикладами з наших файлів. Покажи гайд команді.</textarea></label>
+      <label><span data-key="label.criteria">Критерії приймання</span><textarea name="criteria" rows="4" required aria-describedby="bonus-from-proposal-crit bonus-from-proposal-req">Гайд у Figma чи Notion: щонайменше 10 правил із прикладами «було — стало». Посилання відкривається без твого доступу. Гайд показано команді — коротко, які були питання.</textarea></label>
+      <p class="wf-muted wf-small" id="bonus-from-proposal-crit" data-key="label.criteria_hint">Що зробити, який результат і чим підтвердити</p>
+      <label><span data-key="label.category">Категорія</span><select name="category" required aria-describedby="bonus-from-proposal-req"><option value=""></option><option selected>hard skills</option><option>soft skills</option></select></label>
+      <fieldset>
+        <legend data-key="label.availability">Доступність</legend>
+        <label><span><input type="radio" name="avail" value="team"> <span data-key="label.availability.team">Уся команда</span></span></label>
+        <label><span><input type="radio" name="avail" value="people" checked> <span data-key="label.availability.people">Конкретні учасники</span></span></label>
+        <label><span><input type="checkbox" name="who" value="olena" checked> Олена Коваль</span></label>
+        <label><span><input type="checkbox" name="who" value="ihor"> Ігор Бондар</span></label>
+      </fieldset>
+      <p class="wf-small" data-key="label.bonus_stars_fixed">+1,5 ★ — однаково для всіх бонусних завдань</p>
+      <p class="wf-muted wf-small" id="bonus-from-proposal-req" data-key="label.required_hint">Обов'язкове поле: без нього гравець не зрозуміє, що робити</p>
+      <footer>
+        <button type="submit" data-key="action.create_bonus">Створити бонусне завдання</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

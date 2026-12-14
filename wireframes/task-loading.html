@@ -8,14 +8,15 @@
   Дані — демо-набір _conventions.md, розділ 5: етап 4 «Впровадження в реальний проєкт», 3 ★. Написи — ключі microcopy.md.
   Стан: loading — надсилання здачі (sitemap.md, реєстр; flows.md, flow M, SEND). Продукт чекає, поки сервер прийме посилання й коментар.
   Поля й кнопки неактивні, введене видно. Інший loading цього екрана — брифінг квесту (Q_LOAD): ті самі зони, сірі смуги замість умов.
+  «Відмовитися» під час надсилання неактивна (без href): спершу дочекатися результату.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Квест — завантаження — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -27,6 +28,7 @@
     <li><a href="task-loading.html" aria-current="page">Завантаження</a></li>
     <li><a href="task-error.html">Помилка</a></li>
     <li><a href="task-success.html">Успіх</a></li>
+    <li><a href="task-colleague.html">Режим колеги</a></li>
   </ul>
 </nav>
 
@@ -48,15 +50,28 @@
       <ul>
         <li><a href="home.html" aria-current="page" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -78,7 +93,7 @@
           <li class="wf-point is-done">
             <article aria-labelledby="pt1">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 1</span> · +1 ★</p>
-              <h3 id="pt1"><a>Аудит дизайн-системи</a></h3>
+              <h3 id="pt1"><a href="trophy.html#q1">Аудит дизайн-системи</a></h3>
               <p class="wf-small">✓ Підтверджено</p>
               
             </article>
@@ -86,7 +101,7 @@
           <li class="wf-point is-done">
             <article aria-labelledby="pt2">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 2</span> · +2 ★</p>
-              <h3 id="pt2"><a>Variables і стилі</a></h3>
+              <h3 id="pt2"><a href="trophy.html#q2">Variables і стилі</a></h3>
               <p class="wf-small">✓ Підтверджено</p>
               
             </article>
@@ -94,7 +109,7 @@
           <li class="wf-point is-open">
             <article aria-labelledby="pt3">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 3</span> · +2 ★</p>
-              <h3 id="pt3"><a>Бібліотека компонентів</a></h3>
+              <h3 id="pt3"><a href="trophy.html#q3">Бібліотека компонентів</a></h3>
               <p class="wf-small">◷ На перевірці</p>
               <p class="wf-small wf-muted"><span data-key="label.review_days">На перевірці 4 робочі дні</span> · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
             </article>
@@ -110,14 +125,14 @@
           <li class="wf-point is-fog">
             <article aria-labelledby="pt5">
               <p class="wf-small wf-muted"><span data-key="label.stage">Етап 5</span> · +2 ★</p>
-              <h3 id="pt5"><a>Демонстрація результатів і користі</a></h3>
+              <h3 id="pt5"><a href="trophy.html#q5">Демонстрація результатів і користі</a></h3>
               <p class="wf-small">◌ Заблоковано</p>
               <p class="wf-small" data-key="label.locked">Відкриється, коли здаси попередній</p>
             </article>
           </li>
           <li class="wf-point is-artifact is-fog">
             <article aria-labelledby="pt-art">
-              <h3 id="pt-art" data-key="label.artifact">Артефакт</h3>
+              <h3 id="pt-art"><a href="trophy.html#artifact" data-key="label.artifact">Артефакт</a></h3>
               <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
               <p class="wf-small" data-key="label.artifact_reward">10 + 2 ★ за пригоду</p>
               <p class="wf-small" data-key="label.artifact_locked">З'явиться, коли підтвердять усі етапи</p>
@@ -176,7 +191,7 @@
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

@@ -377,6 +377,22 @@
 .device [popover] ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .device [popover] li + li { border-top: 1px solid var(--wf-line); padding-top: 8px; }
 
+/* Ціль якоря не ховається під фіксованою верхньою панеллю */
+.device .wf-overlay,
+.device .wf-tabpanel { scroll-margin-top: 72px; }
+/* Прапорці й перемикачі — в один рядок із підписом */
+.device label:has(> input[type="checkbox"]),
+.device label:has(> input[type="radio"]) { display: flex; gap: 8px; align-items: center; }
+.device input[type="checkbox"],
+.device input[type="radio"] { padding: 0; }
+/* Команда: коли результат реакції показано на місці, перемикач «Підтримати» ховається */
+.device article:has(> .wf-overlay:target) .wf-react { display: none; }
+/* Колекція: вітрина артефактів — одна полиця з ігровими об'єктами, а не сітка карток (концепція, розділи 2 і 9).
+   Стан несе рамка самого об'єкта (контур / суцільна / подвійна), тож у записів полиці рамки немає */
+.device .wf-shelf { list-style: none; padding: 0 0 12px; justify-content: flex-start; align-items: end; gap: 32px; border-bottom: 2px solid var(--wf-line); }
+.device .wf-shelf > li > article { width: 220px; border: 0; padding: 8px 0; justify-items: center; text-align: center; }
+.device .wf-shelf > li > article ul:not(.wf-dots) { text-align: left; }
+
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }
 

@@ -2,19 +2,21 @@
 <!--
   Екран: Досягнення (sitemap.md, реєстр: група «Колекція», файл achievement.html).
   Jobs (jtbd.md): E1 — Відчути, що зусилля недаремні; S1 — Бути поміченим за внесок; S2 — Мати переконливе свідчення вміння.
-  Flow: M: велика подія «Артефакт здобуто» → Досягнення (розвилки 9–10) (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Flow: M: велика подія «Артефакт здобуто» → Досягнення (розвилки 9–10); S2: Колекція → Досягнення → «Поділитися» / «До Колекції» (flows.md).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key); нові ключі —
+  scratchpad/kit/out/collection-microcopy.md.
   Момент пізніший за демо-стан: усі 5 етапів Design System Master підтверджено (18 грудня). Баланс: 4,5 + 2 + 3 + 2 + 2 = 13,5.
-  Empty і success — «—» у реєстрі. «Поділитися» (картка 🟡) і «До Колекції» (profile.html) ще не намальовано — без href.
+  Колекція (profile.html) показує демо-стан 14 грудня, тому після «До Колекції» пригода там ще «2/5» — різниця моментів демо.
+  Empty і success — «—» у реєстрі. Картку відзнаки (вхід з Колекції) описано в коментарі profile.html.
+  «Поділитися» → #share (модальне вікно, патерн wf-modal), «До Колекції» → profile.html, «До мапи» → home.html.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Досягнення — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -28,11 +30,13 @@
   </ul>
 </nav>
 
-<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
-<nav class="wf-flow" aria-label="Переходи за flow M">
+<!-- Переходи вайрфрейма за flow M і S2 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M і S2">
   <p>Далі</p>
   <ul>
     <li><a href="home.html">успіх flow M: навичку застосовано й визнано — до мапи</a></li>
+    <li><a href="#share">S2: «Поділитися» → картка досягнення (успіх S2)</a></li>
+    <li><a href="profile.html">S2: «До Колекції»</a></li>
   </ul>
 </nav>
 
@@ -45,15 +49,28 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a aria-current="page" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" aria-current="page" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 1 нові">Сповіщення · 1</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 1 нові">Сповіщення · 1</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 13,5 зірки">★ 13,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -87,16 +104,40 @@
             <p class="wf-small">Ігор Бондар, Андрій Мельник</p>
           </section>
           <footer>
-            <a class="wf-primary" data-key="action.share">Поділитися</a>
-            <a class="wf-action" data-key="action.to_collection">До Колекції</a>
+            <a class="wf-primary" href="#share" data-key="action.share">Поділитися</a>
+            <a class="wf-action" href="profile-loading.html" data-key="action.to_collection">До Колекції</a>
             <a class="wf-action" href="home.html" data-key="nav.back_to_map">До мапи</a>
           </footer>
         </aside>
       </div>
+
+      <!-- «Поділитися»: модальне вікно з попереднім переглядом картки досягнення (flows.md, S2, SHARE; формат 🟡).
+           «Завантажити картку» — дія без сторінки (файл для завантаження), тому <a> без href.
+           «Закрити» повертає на цю сторінку. Esc — так само (готовий UI). -->
+      <div id="share" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="share-title" aria-describedby="share-hint">
+          <h2 id="share-title" data-key="section.share.card">Картка досягнення</h2>
+          <article aria-label="Попередній перегляд картки">
+            <div class="wf-box wf-object is-obtained" aria-hidden="true">Візуальне представлення трофея · здобутий</div>
+            <h3>Design System Master</h3>
+            <dl class="wf-small">
+              <dt data-key="label.participant">Учасник</dt><dd>Олена Коваль</dd>
+              <dt data-key="label.share_skill">Навичка</dt><dd>Дизайн-системи · hard skills</dd>
+              <dt data-key="label.obtained_on">Здобуто</dt><dd>18 грудня</dd>
+            </dl>
+            <p class="wf-muted wf-small">Krona</p>
+          </article>
+          <p id="share-hint" class="wf-muted wf-small" data-key="label.share_safe">На картці лише назва, навичка й дата — без матеріалів проєкту</p>
+          <footer>
+            <a class="wf-primary" data-key="action.download_card">Завантажити картку</a>
+            <a class="wf-action" href="achievement.html" data-key="action.close_panel">Закрити</a>
+          </footer>
+        </section>
+      </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

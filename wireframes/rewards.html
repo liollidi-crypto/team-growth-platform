@@ -2,20 +2,26 @@
 <!--
   Екран: Магазин (sitemap.md, реєстр: група «Магазин», файл rewards.html).
   Jobs (jtbd.md): R5 — Дійти до того, що для мене цінне.
-  Flow: R5 (flows.md).
-  Шапка й навігація — розмітка зразка home.html; посилання — лише на намальовані екрани (_conventions.md, розділ 4).
-  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Flow: R5 (flows.md). Модель — Game Experience Concept, розділи 2, 10, 13.
+  Верхня панель — wfkit.header('rewards'); посилання — лише на наявні сторінки (_conventions.md, розділ 4).
+  Дані — демо-набір (_conventions.md, розділ 5). Написи — ключі microcopy.md (data-key); нові ключі — у списку координатора.
   Вартість винагород — ілюстративна з брифу (розділ 5), не затверджений баланс; «Піца або сертифікат» — 4 ★ [?], щоб у демо-наборі
   (4,5 ★) була досяжна винагорода. Половинки зірочок — ❓ 32.
-  Базова сторінка: баланс 4,5 ★, досяжна піца (4 ★), для решти — «ще N ★». «Обміняти» → rewards-success.html (резервування).
+  Переглянуто 2026-12-14 за концепцією:
+  - винагороди — не сітка карток, а прилавок: один ряд предметів від найближчого до найдальшого, у кожного ціна й дієслово
+    («Обміняти») або відстань «ще N ★» текстом; під прилавком — куди піти за зірочками (до пригод, до побічних квестів);
+  - поруч із балансом сказано, що обмін не змінює Колекцію: «Магазин» не читається як витрата досягнень (❓ 14);
+  - «Обміняти» відкриває модальне вікно підтвердження резервування (концепція, розділ 10): що резервується, скільки лишиться,
+    вартість фіксується в запиті, до погодження можна скасувати → «Підтвердити обмін» → rewards-success.html.
+  Базова сторінка: баланс 4,5 ★; досяжна піца (4 ★) з «Обміняти» → вікно #confirm; для решти — «ще N ★». Запитів ще немає.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Магазин — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=0e7b5ed9">
-<link rel="stylesheet" href="_frame.css?v=5c981881">
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
 </head>
 <body data-root="../">
 
@@ -38,10 +44,20 @@
     <li>так — ця сторінка</li>
     <li><a href="rewards-empty.html">ні → порожній стан</a></li>
   </ul>
-  <p>Бракує зірочок на обрану</p>
+  <p>Розвилка «Вистачає на обрану?»</p>
   <ul>
-    <li><a href="home.html">доступні пригоди й побічні квести → мапа</a></li>
-    <li><a href="catalog.html">→ Журнал</a></li>
+    <li><a href="#confirm">так → «Обміняти» → підтвердження резервування</a></li>
+    <li><a href="home.html">ні, «ще N ★» → обрати пригоду</a></li>
+    <li><a href="catalog-loading.html">ні → до побічних квестів</a></li>
+  </ul>
+  <p>Розвилка «Зірочки зарезервовано?»</p>
+  <ul>
+    <li><a href="rewards-success.html">так → запит створено</a></li>
+    <li><a href="rewards-error.html">ні → помилка (варіант RES_ERR)</a></li>
+  </ul>
+  <p>Оплачений вихідний</p>
+  <ul>
+    <li>бажана дата й DATE_ERR — варіант вікна підтвердження, у коментарі</li>
   </ul>
 </nav>
 
@@ -54,15 +70,28 @@
       <ul>
         <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
         <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
-        <li><a data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
         <li><a href="rewards.html" aria-current="page" data-key="nav.participant.rewards">Магазин</a></li>
-        <li><a data-key="nav.participant.feed">Команда</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button></li>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
       <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
-      <li><button type="button" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
     </ul>
   </header>
 
@@ -71,42 +100,88 @@
         <p class="wf-zone">Зона 1 · Магазин · job R5</p>
         <h1>Магазин</h1>
       </header>
-<div class="wf-cols">
-<div class="wf-stack">
-      <section aria-labelledby="rw-title">
-        <p class="wf-zone">Зона 3 · Винагороди · job R5</p>
-        <h2 id="rw-title" data-key="section.shop.catalog">Винагороди</h2>
-        <ul class="wf-list wf-grid">
-          <li><article aria-label="Піца або сертифікат на доставку"><h3>Піца або сертифікат на доставку</h3><p class="wf-small">4 ★</p><form class="wf-bare" action="rewards-success.html" method="get"><button type="submit" data-key="action.redeem">Обміняти</button></form></article></li>
-          <li><article aria-label="Кепка"><h3>Кепка</h3><p class="wf-small">5 ★</p><p class="wf-small" data-key="label.shortfall">ще 0,5 ★</p></article></li>
-          <li><article aria-label="Футболка"><h3>Футболка</h3><p class="wf-small">10 ★</p><p class="wf-small" data-key="label.shortfall">ще 5,5 ★</p></article></li>
-          <li><article aria-label="Профільна книга"><h3>Профільна книга</h3><p class="wf-small">15 ★</p><p class="wf-small" data-key="label.shortfall">ще 10,5 ★</p></article></li>
-          <li><article aria-label="Оплачений вихідний"><h3>Оплачений вихідний</h3><p class="wf-small">25 ★ · <span data-key="label.needs_date">Потрібна бажана дата</span></p><p class="wf-small" data-key="label.shortfall">ще 20,5 ★</p></article></li>
-          <li><article aria-label="Навчальний курс"><h3>Навчальний курс</h3><p class="wf-small">40 ★</p><p class="wf-small" data-key="label.shortfall">ще 35,5 ★</p></article></li>
-        </ul>
-      </section>
-</div>
-<div class="wf-stack">
       <section aria-labelledby="bal-title">
-        <p class="wf-zone">Зона 2 · Баланс · приватне</p>
+        <p class="wf-zone">Зона 2 · Доступний баланс · приватне: бачиш ти й рев'юер</p>
         <h2 id="bal-title" data-key="nav.balance">Доступний баланс</h2>
-        <dl class="wf-small">
+        <dl>
           <dt data-key="label.available">Доступно</dt><dd><strong>4,5 ★</strong></dd>
           <dt data-key="label.reserved">Зарезервовано</dt><dd>0 ★</dd>
           <dt data-key="label.spent">Використано</dt><dd>0 ★</dd>
           <dt data-key="label.earned_total">Зароблено за весь час</dt><dd>4,5 ★</dd>
         </dl>
+        <p class="wf-muted wf-small" data-key="label.shop_keeps_collection">Обмін не змінює Колекцію: артефакти, відзнаки й зароблені зірочки лишаються з тобою</p>
+      </section>
+      <section aria-labelledby="rw-title">
+        <p class="wf-zone">Зона 3 · Прилавок винагород: один ряд, від найближчої до найдальшої · ціна й «Обміняти» або «ще N ★»</p>
+        <h2 id="rw-title" data-key="section.shop.catalog">Винагороди</h2>
+        <ol class="wf-list">
+          <li><article class="wf-row" aria-labelledby="rw-pizza">
+            <h3 id="rw-pizza">Піца або сертифікат на доставку</h3>
+            <p><strong>4 ★</strong> · <a class="wf-primary" href="#confirm" data-key="action.redeem">Обміняти</a></p>
+          </article></li>
+          <li><article class="wf-row" aria-labelledby="rw-cap">
+            <h3 id="rw-cap">Кепка</h3>
+            <p><strong>5 ★</strong> · <span data-key="label.shortfall">ще 0,5 ★</span></p>
+          </article></li>
+          <li><article class="wf-row" aria-labelledby="rw-tshirt">
+            <h3 id="rw-tshirt">Футболка</h3>
+            <p><strong>10 ★</strong> · <span data-key="label.shortfall">ще 5,5 ★</span></p>
+          </article></li>
+          <li><article class="wf-row" aria-labelledby="rw-book">
+            <h3 id="rw-book">Профільна книга</h3>
+            <p><strong>15 ★</strong> · <span data-key="label.shortfall">ще 10,5 ★</span></p>
+          </article></li>
+          <li><article class="wf-row" aria-labelledby="rw-dayoff">
+            <h3 id="rw-dayoff">Оплачений вихідний</h3>
+            <p><strong>25 ★</strong> · <span data-key="label.needs_date">Потрібна бажана дата</span> · <span data-key="label.shortfall">ще 20,5 ★</span></p>
+          </article></li>
+          <li><article class="wf-row" aria-labelledby="rw-course">
+            <h3 id="rw-course">Навчальний курс</h3>
+            <p><strong>40 ★</strong> · <span data-key="label.shortfall">ще 35,5 ★</span></p>
+          </article></li>
+        </ol>
+        <footer>
+          <p class="wf-small" data-key="label.shop_earn_hint">Зірочки приносять зараховані квести пригод і побічні квести</p>
+          <a class="wf-action" href="home.html" data-key="action.to_adventures">Обрати пригоду</a>
+          <a class="wf-action" href="catalog-loading.html" data-key="action.to_side_quests">До побічних квестів</a>
+        </footer>
       </section>
       <section aria-labelledby="req-title">
+        <p class="wf-zone">Зона 4 · Мої запити → Запит на винагороду</p>
         <h2 id="req-title" data-key="section.shop.requests">Мої запити</h2>
         <p class="wf-muted wf-small" data-key="label.no_requests">Запитів ще немає</p>
       </section>
-</div>
-</div>
+      <!-- Підтвердження резервування (концепція, розділ 10; flow R5: «Обміняти» → RES_LOAD). Відкривається «Обміняти» (#confirm) -->
+      <div id="confirm" class="wf-overlay wf-modal">
+        <section role="dialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-text">
+          <p class="wf-zone">Підтвердження резервування · R5</p>
+          <h2 id="cf-title" data-key="state.shop.confirm.title">Обміняти 4 ★ на винагороду?</h2>
+          <p><strong>Піца або сертифікат на доставку</strong></p>
+          <dl id="cf-text">
+            <dt data-key="label.will_reserve">Зарезервуємо</dt><dd>4 ★</dd>
+            <dt data-key="label.will_remain">Лишиться доступно</dt><dd>0,5 ★</dd>
+          </dl>
+          <p class="wf-small" data-key="label.price_fixed">Вартість фіксується в запиті: якщо в Магазині вона зміниться, твій запит це не зачепить</p>
+          <p class="wf-small" data-key="label.cancel_hint">До погодження скасовуєш сам: зірочки повернуться в баланс</p>
+          <footer>
+            <form class="wf-bare" action="rewards-success.html" method="get"><button type="submit" data-key="action.redeem_confirm">Підтвердити обмін</button></form>
+            <a class="wf-action" href="rewards.html" data-key="action.cancel">Скасувати</a>
+          </footer>
+        </section>
+      </div>
+      <!-- Варіант, не намальований окремо: «Оплачений вихідний» (flow R5: Q_DAYOFF → DATE → Q_DATE, DATE_ERR).
+           У демо Олені бракує 20,5 ★, тож «Обміняти» на вихідному немає. Коли балансу вистачає, те саме вікно має поле дати
+           перед «Підтвердити обмін»; дату лід погоджує індивідуально в межах запиту ✅:
+             <label for="cf-date" data-key="label.dayoff_date">Бажана дата вихідного</label>
+             <input id="cf-date" name="date" type="date" required min="(сьогодні)" aria-describedby="cf-date-hint cf-date-err">
+             <p id="cf-date-hint" data-key="label.dayoff_date_hint">Лід погодить дату з тобою в запиті</p>
+             DATE_ERR — біля поля, введене не губиться (вбудована валідація required + min):
+             <p id="cf-date-err" data-key="label.dayoff_date_error">Вкажи бажану дату: сьогодні або пізніше</p>
+           Збій резервування (RES_ERR: баланс змінився чи збій) — стан «Помилка», варіант у коментарі rewards-error.html. -->
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=0e7b5ed9"></script>
-<script src="../_nav/nav.js?v=0e7b5ed9"></script>
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  Екран: Команда (sitemap.md, реєстр: група «Команда», файл feed.html).
+  Jobs (jtbd.md): S1 — Бути поміченим за внесок; E1 — Відчути, що зусилля недаремні.
+  Flow: S1 (flows.md). Game Experience Concept, розділи 7 («Досягнення колеги») і 11; бриф, розділ 7.
+  Верхня панель — header('feed') з wfkit. Дані — демо-набір (BRIEF, _conventions.md, розділ 5). Написи — ключі microcopy.md;
+  нові ключі (label.feed.*, action.support*, state.feed.*, section.feed.*) — на погодженні в out/team-microcopy.md.
+  Стан: базова сторінка. Стрічка — хроніка спільного світу, а не соцмережа чи dashboard: записи згруповано за днями, кожен
+  прив'язаний до місця у світі (пригода → trophy.html, побічний квест → catalog.html#side-mine). Рейтингів, лідерборду,
+  лічильників «хто більше» і «ти відстаєш» немає ✅ (бриф, розділ 7).
+  Записи: 12.12 — Олена, побічний квест зараховано, +1,5 ★ (свій запис: реакцію собі не ставлять, видно, хто підтримав — S1);
+  10.12 — Ігор замовив «Кепку» (замовлені й отримані винагороди колегам видно ✅; вартість і деталі погодження приватні ✅);
+  6.12 — Ігор, «Аудит дизайн-системи» зараховано, +1 ★ (DSM) — з реакцією.
+  Реакція: одна, перемикач «Підтримати» (aria-pressed) → результат на місці #f3-supported; «Забрати підтримку» — назад.
+  Помилка «реакцію не збережено» — #f3-react-error на тому самому записі (див. коментар біля неї); у flowbar — обидві гілки.
+  Реакція на записі про винагороду — [?]: у sitemap.md (сутність 15) реакція стосується Відзнаки, про трофей — [?]. Тут не ставимо.
+  Ім'я колеги → profile-colleague.html (Колекція Ігоря, гілка S1 «ні: відкриває колегу»); своє ім'я → profile.html.
+  Записів «Артефакт здобуто» (event.artifact) і «Нагорода отримана» (event.reward_given) у демо немає: ніхто ще не завершив пригоду
+  й не отримав винагороду; форма запису та сама.
+  Без CSS-правила з out/team.css кнопка «Підтримати» лишається видимою поруч із результатом — це лише вигляд вайрфрейма.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Команда»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="feed.html" aria-current="page">Базова сторінка</a></li>
+    <li><a href="feed-loading.html">Завантаження</a></li>
+    <li><a href="feed-empty.html">Порожньо</a></li>
+    <li><a href="feed-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow S1 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow S1">
+  <p>Розвилка «Є досягнення колег?»</p>
+  <ul>
+    <li>так — ця сторінка</li>
+    <li><a href="feed-empty.html">ні → порожній стан</a></li>
+  </ul>
+  <p>Розвилка «Підтримує колегу?»</p>
+  <ul>
+    <li><a href="feed.html#f3">так → реакція на записі</a></li>
+    <li><a href="profile-colleague.html">ні: відкриває колегу → Колекція Ігоря</a></li>
+  </ul>
+  <p>Розвилка «Реакцію збережено?»</p>
+  <ul>
+    <li><a href="feed.html#f3-supported">так → успіх: колега отримає сповіщення</a></li>
+    <li><a href="feed.html#f3-react-error">ні → помилка на записі</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" aria-current="page" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Команда · job S1, E1</p>
+        <h1>Команда</h1>
+        <p class="wf-muted wf-small" data-key="label.feed.intro">Що відбувається у світі Krona: зараховані квести, здобуті артефакти й винагороди колег</p>
+      </header>
+      <section aria-labelledby="chron-title">
+        <p class="wf-zone">Зона 2 · Хроніка команди · найновіше вгорі</p>
+        <h2 id="chron-title" data-key="section.feed.chronicle">Хроніка команди</h2>
+        <ol class="wf-list">
+          <li>
+            <h3>12 грудня</h3>
+            <ul class="wf-list">
+              <li><article id="f1" aria-labelledby="f1-title">
+                <p><span class="wf-event" data-key="event.confirmed">Зараховано · +1,5 ★</span></p>
+                <h4 id="f1-title"><a href="profile.html">Олена Коваль</a> <span class="wf-muted wf-small" data-key="label.feed.you">це ти</span> · <span data-key="label.side_quest">Побічний квест</span> «Шаблон опису handoff для розробки»</h4>
+                <p class="wf-small"><span data-key="section.collection.contribution">Внесок у команду</span> · soft skills</p>
+                <p class="wf-small"><span data-key="label.reactions">Підтримали</span>: Ігор Бондар, Андрій Мельник</p>
+                <footer><a class="wf-action" href="catalog.html#side-mine" data-key="action.to_side_quests">До побічних квестів</a></footer>
+              </article></li>
+            </ul>
+          </li>
+          <li>
+            <h3>10 грудня</h3>
+            <ul class="wf-list">
+              <li><article id="f2" aria-labelledby="f2-title">
+                <p><span class="wf-event" data-key="label.feed.reward_ordered">Замовлено винагороду</span></p>
+                <h4 id="f2-title"><a href="profile-colleague.html">Ігор Бондар</a> · Кепка</h4>
+                <p class="wf-muted wf-small" data-key="label.feed.reward_private">Вартість і деталі погодження бачать лише Ігор і рев'юери</p>
+                <footer><a class="wf-action" href="profile-colleague.html" data-key="action.colleague_collection">Колекція колеги</a></footer>
+              </article></li>
+            </ul>
+          </li>
+          <li>
+            <h3>6 грудня</h3>
+            <ul class="wf-list">
+              <li><article id="f3" aria-labelledby="f3-title">
+                <p><span class="wf-event" data-key="event.confirmed">Зараховано · +1 ★</span></p>
+                <h4 id="f3-title"><a href="profile-colleague.html">Ігор Бондар</a> · Аудит дизайн-системи</h4>
+                <p class="wf-small">Design System Master · <span data-key="label.stage">Етап 1</span> з 5 · hard skills</p>
+                <p class="wf-small"><span data-key="label.reactions">Підтримали</span>: Андрій Мельник</p>
+                <footer>
+                  <form class="wf-bare wf-react" action="feed.html#f3-supported" method="get"><button type="submit" aria-pressed="false" data-key="action.support" aria-label="Підтримати Ігоря: Аудит дизайн-системи">Підтримати</button></form>
+                  <a class="wf-action" href="trophy.html" data-key="action.adventure_view" aria-label="Переглянути пригоду Design System Master">Переглянути</a>
+                </footer>
+                <!-- Одна реакція підтримки — перемикач на самому записі. Результат на місці (:target), окремого екрана успіху немає (sitemap.md) -->
+                <section id="f3-supported" class="wf-overlay" role="status" aria-labelledby="f3-ok">
+                  <p id="f3-ok"><strong data-key="state.feed.supported">Підтримку надіслано: Ігор отримає сповіщення</strong></p>
+                  <p class="wf-small"><span data-key="label.reactions">Підтримали</span>: Андрій Мельник, ти</p>
+                  <footer><a class="wf-action" href="feed.html#f3" data-key="action.support_undo">Забрати підтримку</a></footer>
+                </section>
+                <!-- Розвилка S1 «Реакцію збережено?» → ні: помилка на тому самому записі, а не сторінка feed-error.
+                     Стрічка завантажилась, тож замінювати її цілою сторінкою помилки — губити контекст; запис лишився як був. -->
+                <section id="f3-react-error" class="wf-overlay" role="alert" aria-labelledby="f3-err">
+                  <p id="f3-err"><strong data-key="state.feed.react_error">Підтримку не збережено. Запис лишився як був — спробуй ще раз</strong></p>
+                  <footer><form class="wf-bare" action="feed.html#f3-supported" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form></footer>
+                </section>
+              </article></li>
+            </ul>
+          </li>
+        </ol>
+        <p class="wf-muted wf-small" data-key="label.feed.end">Раніше подій не було</p>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  Екран: Колекція (sitemap.md, реєстр: група «Колекція», файл profile.html).
+  Jobs (jtbd.md): S2 — Мати переконливе свідчення вміння; R5 — Дійти до того, що для мене цінне.
+  Flow: S2 (flows.md): вкладка «Колекція» чи «До Колекції» з «Досягнення» → loading → Колекція → «Досягнення» → «Поділитися».
+  Модель (Game Experience Concept, розділ 9): вітрина артефактів, а не сітка карток і не профіль-dashboard. Здобуті образи
+  стоять на тій самій полиці, що й контури ще не здобутих, — як на мапі: мета, а не докір. Стан артефакта — рамкою об'єкта,
+  як на мапі (пунктир — контур «Доступний», суцільна — «У процесі», подвійна — здобутий), і текстом поруч (бриф, розділ 9).
+  Відзнаки — у картці своєї пригоди; відзнаки побічних квестів — групою «Внесок у команду».
+  Дані — демо-набір _conventions.md, розділ 5, на 14 грудня. Написи — ключі microcopy.md (data-key); нові ключі —
+  scratchpad/kit/out/collection-microcopy.md (до перенесення в microcopy.md).
+  Назва пригоди й дієслово входу → trophy.html. Маршрут намальовано лише для Design System Master; Team Player і Доступність
+  ведуть на той самий файл як на шаблон екрана «Пригода» — так само, як три пригоди на home.html. Тут базова trophy.html,
+  а не -loading: вхід у маршрут з Колекції — контекстний перехід (sitemap.md, «Переглянути» на артефакті), у flow S2 його немає.
+  Відзнака → achievement.html. Демо-картка «Досягнення» показує артефакт (момент 18 грудня). Картка відзнаки — той самий екран
+  без нового файлу: зона 2 «Відзнака» замість «Артефакт» з полями сутності «Відзнака» (sitemap.md, рядок 8): квест і його
+  пригода, категорія, зірочки, дата; здані результати — лише автор і рев'юери ✅; реакції колег; «Поділитися», «До Колекції».
+  Стан: loading — артефакти, відзнаки й зароблені зірочки (flows.md, S2, COL_LOAD). Зони на місці, замість даних — сірі смуги.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колекція — завантаження — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Колекція»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="profile.html">Базова сторінка</a></li>
+    <li><a href="profile-loading.html" aria-current="page">Завантаження</a></li>
+    <li><a href="profile-empty.html">Порожньо</a></li>
+    <li><a href="profile-error.html">Помилка</a></li>
+    <li><a href="profile-colleague.html">Колекція колеги</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow S2 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow S2">
+  <p>Розвилка 1 «Колекція завантажилась?»</p>
+  <ul>
+    <li><a href="profile.html">так, є артефакти чи відзнаки → Колекція</a></li>
+    <li><a href="profile-empty.html">так, ще нічого не здобуто → порожньо</a></li>
+    <li><a href="profile-error.html">ні → помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" aria-current="page" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Колекція · завантаження</p>
+        <h1>Колекція</h1>
+      </header>
+      <section aria-labelledby="art-title" aria-busy="true">
+        <p class="wf-zone">Зона 2 · Вітрина артефактів · завантаження</p>
+        <h2 id="art-title" data-key="section.collection.artifacts">Артефакти</h2>
+        <p class="wf-muted wf-small" role="status" data-key="state.collection.loading">Завантажуємо артефакти, відзнаки й зароблені зірочки</p>
+        <ul class="wf-row wf-shelf" aria-hidden="true">
+          <li><div class="wf-box wf-object"></div></li>
+          <li><div class="wf-box wf-object"></div></li>
+          <li><div class="wf-box wf-object"></div></li>
+        </ul>
+      </section>
+<div class="wf-cols">
+      <section aria-labelledby="contrib-title" aria-busy="true">
+        <p class="wf-zone">Зона 3 · Внесок у команду · завантаження</p>
+        <h2 id="contrib-title" data-key="section.collection.contribution">Внесок у команду</h2>
+        <ul class="wf-list">
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        </ul>
+      </section>
+      <section aria-labelledby="stars-title" aria-busy="true">
+        <p class="wf-zone">Зона 4 · Зароблені зірочки · завантаження</p>
+        <h2 id="stars-title" data-key="label.earned_total">Зароблено за весь час</h2>
+        <div class="wf-skeleton" aria-hidden="true"><div class="wf-bar is-short"></div></div>
+      </section>
+</div>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

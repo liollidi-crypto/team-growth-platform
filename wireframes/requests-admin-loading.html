@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  Екран: Запити на винагороди (sitemap.md, реєстр: група «Видача винагород», файл requests-admin.html). Роль — Рев'юер.
+  Jobs (jtbd.md): R5 учасника з боку рев'юера — зароблене має дійти до людини (ризик G, Г-28).
+  Flow: «Видача винагород (рев'юер)» (flows.md). Як те саме бачить учасник — request.html (група «Магазин»), у продукті не посилаємось.
+  Збирано набором wfkit.py (scratchpad/kit/gen_requests_admin.py). Дані — демо-набір _conventions.md, розділ 5; написи — ключі
+  microcopy.md (data-key), нові — у scratchpad/kit/out/requests-admin-microcopy.md.
+  Не таблиця-адмінка: черга запитів, де кожен запит — людина, винагорода, вартість (зарезервовано ✅), дата, нагадування й дія.
+  Дві групи: «Чекають рішення» (Запитано) і «Погоджено, чекають видачі». Закупівля, бюджет, логістика — поза Krona ✅.
+  Стан: loading — запити на винагороди (flows.md, RA_LOAD). Вхід у flow: пункт «Видача винагород» веде на базову сторінку
+  (вкладка меню), сповіщення про новий запит і «Спробувати ще» — сюди. Зони на місці, замість даних — сірі смуги.
+  Варіант (у коментарі): «Зберігаємо рішення» — кнопка рішення в рядку неактивна з підписом, решта черги на місці.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запити на винагороди — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Запити на винагороди»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="requests-admin.html">Базова сторінка</a></li>
+    <li><a href="requests-admin-loading.html" aria-current="page">Завантаження</a></li>
+    <li><a href="requests-admin-empty.html">Порожньо</a></li>
+    <li><a href="requests-admin-error.html">Помилка</a></li>
+    <li><a href="requests-admin-success.html">Успіх</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow «Видача винагород» (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow «Видача винагород»">
+  <p>Розвилка «Запити завантажились?»</p>
+  <ul>
+    <li><a href="requests-admin.html">так, є «Запитано» → черга</a></li>
+    <li><a href="requests-admin-empty.html">так, нових немає → порожньо</a></li>
+    <li><a href="requests-admin-error.html">ні → помилка</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" aria-current="page" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Запити на винагороди · job R5 учасника, ризик G · завантаження</p>
+        <h1>Запити на винагороди</h1>
+        <!-- Налаштування каталогу (вартість, шаблони повідомлень) — rewards.html у режимі рев'юера (sitemap.md), не намальовано: без href -->
+        <p class="wf-small"><a data-key="action.reward_catalog">Каталог винагород</a></p>
+      </header>
+      <section aria-labelledby="req-title" aria-busy="true">
+        <p class="wf-zone">Зона 2 · Чекають рішення · завантаження</p>
+        <h2 id="req-title" data-key="section.requests.requested">Чекають рішення</h2>
+        <p class="wf-muted wf-small" role="status" data-key="state.requests.loading">Завантажуємо запити на винагороди</p>
+        <ol class="wf-list">
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        </ol>
+      </section>
+      <section aria-labelledby="appr-title" aria-busy="true">
+        <p class="wf-zone">Зона 3 · Погоджено, чекають видачі · завантаження</p>
+        <h2 id="appr-title" data-key="section.requests.approved">Погоджено, чекають видачі</h2>
+        <ol class="wf-list">
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        </ol>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>

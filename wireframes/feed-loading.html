@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Екран: Команда (sitemap.md, реєстр: група «Команда», файл feed.html).
+  Jobs (jtbd.md): S1 — Бути поміченим за внесок; E1 — Відчути, що зусилля недаремні.
+  Flow: S1 (flows.md). Game Experience Concept, розділи 7 («Досягнення колеги») і 11; бриф, розділ 7.
+  Верхня панель — header('feed') з wfkit. Дані — демо-набір (BRIEF, _conventions.md, розділ 5). Написи — ключі microcopy.md;
+  нові ключі (label.feed.*, action.support*, state.feed.*, section.feed.*) — на погодженні в out/team-microcopy.md.
+  Стан: loading — стрічка команди (sitemap.md). Зони на місці, замість записів — сірі смуги.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
+<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Команда»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="feed.html">Базова сторінка</a></li>
+    <li><a href="feed-loading.html" aria-current="page">Завантаження</a></li>
+    <li><a href="feed-empty.html">Порожньо</a></li>
+    <li><a href="feed-error.html">Помилка</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow S1 (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow S1">
+  <p>Розвилка «Стрічка завантажилась?»</p>
+  <ul>
+    <li><a href="feed.html">так → Команда</a></li>
+    <li><a href="feed-error.html">ні → помилка</a></li>
+  </ul>
+  <p>Розвилка «Є досягнення колег?»</p>
+  <ul>
+    <li><a href="feed.html">так → Команда</a></li>
+    <li><a href="feed-empty.html">ні → порожній стан</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Єдина верхня панель: однакова на кожному екрані учасника (_conventions.md, розділ 3) -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="home.html" data-key="nav.participant.home">Пригоди</a></li>
+        <li><a href="catalog.html" data-key="nav.participant.catalog">Журнал</a></li>
+        <li><a href="profile.html" data-key="nav.participant.profile">Колекція</a></li>
+        <li><a href="rewards.html" data-key="nav.participant.rewards">Магазин</a></li>
+        <li><a href="feed.html" aria-current="page" data-key="nav.participant.feed">Команда</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
+            <li><a href="catalog.html" data-key="event.confirmed">Зараховано · +1,5 ★</a><br>Побічний квест · Шаблон опису handoff для розробки</li>
+          </ul>
+        </div></li>
+      <li><a href="rewards-loading.html" data-key="nav.balance" aria-label="Доступний баланс: 4,5 зірки">★ 4,5</a></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Олена Коваль">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Олена Коваль · дизайнерка</li>
+            <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+      <header>
+        <p class="wf-zone">Зона 1 · Команда · job S1, E1</p>
+        <h1>Команда</h1>
+        <p class="wf-muted wf-small" data-key="label.feed.intro">Що відбувається у світі Krona: зараховані квести, здобуті артефакти й винагороди колег</p>
+      </header>
+      <section aria-labelledby="chron-title" aria-busy="true">
+        <p class="wf-zone">Зона 2 · Хроніка команди · завантаження</p>
+        <h2 id="chron-title" data-key="section.feed.chronicle">Хроніка команди</h2>
+        <p class="wf-muted wf-small" role="status" data-key="state.feed.loading">Завантажуємо стрічку команди</p>
+        <ul class="wf-list">
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        <li aria-hidden="true"><div class="wf-skeleton"><div class="wf-bar is-short"></div><div class="wf-bar"></div></div></li>
+        </ul>
+      </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=cb5a27f0"></script>
+<script src="../_nav/nav.js?v=cb5a27f0"></script>
+</body>
+</html>
