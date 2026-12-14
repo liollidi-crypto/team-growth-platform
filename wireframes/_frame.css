@@ -356,6 +356,27 @@
 .device .wf-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .device header > .wf-event { justify-self: start; }
 
+/* ---------- Панелі, оверлеї й модальні вікна без JS (2026-12-14) ----------
+   Відкриваються посиланням на якір (#id) і показуються через :target; закриваються посиланням на сторінку без якоря.
+   Результат дії в тому ж місці: form action="сторінка.html#результат" method="get". */
+.device .wf-overlay { display: none; }
+.device .wf-overlay:target { display: grid; }
+/* Панель поверх простору екрана (як панель «Квест»): праворуч, не забирає контексту */
+.device .wf-sidepanel { position: absolute; right: 20px; top: 20px; z-index: 5; width: 440px; max-height: calc(100% - 40px); overflow-y: auto; background: var(--wf-bg); gap: 10px; }
+.device .wf-sidepanel > header { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: start; }
+.device .wf-sidepanel > header > * { grid-column: 1; }
+.device .wf-sidepanel > header > a.wf-action { grid-column: 2; grid-row: 1 / span 3; padding: 4px 10px; }
+/* Модальне вікно: підтвердження дії, затемнення сірим */
+.device .wf-modal { position: fixed; inset: 0; z-index: 20; place-items: center; background: rgba(0, 0, 0, .35); border: 0; padding: 24px; }
+.device .wf-modal > [role="dialog"] { background: var(--wf-bg); border: 1px solid var(--wf-ink); padding: 20px; width: min(480px, 100%); display: grid; gap: 12px; }
+/* Вкладки без JS: панель за замовчуванням видно, доки не вибрано іншу через :target */
+.device .wf-tabpanel:not(.is-default):not(:target) { display: none; }
+.device .wf-tabpanels:has(.wf-tabpanel:target) .wf-tabpanel.is-default:not(:target) { display: none; }
+/* Спливні меню верхньої панелі (popover без JS): сповіщення й профіль */
+.device [popover] { position: fixed; inset: auto; top: 64px; right: 24px; margin: 0; width: 340px; border: 1px solid var(--wf-ink); background: var(--wf-bg); color: var(--wf-ink); padding: 12px 14px; }
+.device [popover] ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.device [popover] li + li { border-top: 1px solid var(--wf-line); padding-top: 8px; }
+
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }
 
