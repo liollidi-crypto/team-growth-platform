@@ -5,7 +5,8 @@
  *      кнопки «Зменшити», «Збільшити», «До початку», клавіші (стрілки, +, −, 0). Масштаб 50–200 %.
  *   2. Quest Tracker: групи «потребують дії» і «чекають перевірки», згортання, приховування без квестів.
  *   3. Швидкі дії: «Відкрити», «Здати квест» / «Здати знову», «Переглянути» → панель квесту над мапою;
- *      «Надіслати» → подія «Шлях відкрито» і «Прийняти виклик» для наступного етапу.
+ *      «Подати на рев'ю» → подія «Шлях відкрито» і «Прийняти виклик» для наступного етапу.
+ *   4. Обговорення квесту (2026-12-16): чат у панелі, згорнутий; повідомлення додається на місці.
  * Без бібліотек і без збереження: демо-стан живе до перезавантаження сторінки. Дані — демо-набір _conventions.md.
  */
 (function () {
@@ -200,6 +201,26 @@
   var pBody = document.getElementById('quest-body');
   var lastTrigger = null;
 
+  // Обговорення квесту — чат учасника й рев'юерів ✅, окремо від здачі й доступне в будь-якому статусі (2026-12-16)
+  var chats = {
+    dsm4: [['own', 'Олена Коваль', 'учасниця', '9 грудня, 10:15', 'Чи підійде прототип у Figma замість живого продукту? Розробка ще не викотила екрани.'],
+           ['other', 'Андрій Мельник', 'рев\'юер', '9 грудня, 11:02', 'Так, якщо це екрани реального проєкту і видно, які компоненти з бібліотеки використано.']],
+    tp1: [], dsm3: [], dsm5: []
+  };
+  function msg(m) {
+    return '<li class="is-' + m[0] + '"><p class="wf-chat-meta"><strong>' + esc(m[1]) + '</strong> · ' + esc(m[2]) + ' · <time>' + esc(m[3]) + '</time></p><p>' + esc(m[4]) + '</p></li>';
+  }
+  function chat(id) {
+    var list = chats[id] || [];
+    return '<details class="wf-chat" id="chat-' + id + '"><summary>Обговорення квесту' +
+      (list.length ? '<span class="wf-muted wf-small"> · ' + list.length + ' повідомлення</span>' : '') + '</summary>' +
+      (list.length ? '' : '<p class="wf-chat-empty wf-muted wf-small">Є питання щодо квесту? Запитай рев\'юера або уточни умови завдання</p>') +
+      '<ol class="wf-chat-log" aria-label="Історія повідомлень">' + list.map(msg).join('') + '</ol>' +
+      '<form class="wf-chat-input" data-chat="' + id + '"><label class="wf-sr" for="chat-' + id + '-msg">Повідомлення</label>' +
+      '<input id="chat-' + id + '-msg" type="text" placeholder="Написати повідомлення..." autocomplete="off" required>' +
+      '<button type="submit" aria-label="Надіслати повідомлення"><span aria-hidden="true">➤</span></button></form></details>';
+  }
+
   function criteria(q) {
     return '<h3 class="wf-small">Критерії приймання</h3><ul class="wf-small">' +
       q.criteria.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
@@ -216,7 +237,7 @@
     if (q.status === 'У процесі') h += btn('submit', id, 'Здати квест ↗', true);
     if (q.status === 'На доопрацюванні') h += btn('submit', id, 'Здати знову ↗', true);
     if (q.status !== 'Доступне') h += btn('decline', id, 'Відмовитися');
-    return h + routeLink() + '</footer>';
+    return h + routeLink() + '</footer>' + chat(id);
   }
   function viewPanel(id) {
     var q = quests[id];
@@ -225,7 +246,7 @@
       '<dt>Посилання</dt><dd>' + esc(q.submitted || '') + '</dd><dt>Вирішує</dt><dd>Рев\'юер: Андрій Мельник</dd>' +
       (q.reminded ? '<dt>Рев\'юерам нагадано</dt><dd>' + esc(q.reminded) + '</dd>' : '') + '</dl>' +
       '<p class="wf-muted wf-small">Наступні етапи вже відкриті: можна рухатися далі, поки чекаєш.</p>' +
-      '<footer>' + btn('decline', id, 'Відмовитися') + routeLink() + '</footer>';
+      '<footer>' + btn('decline', id, 'Відмовитися') + routeLink() + '</footer>' + chat(id);
   }
   function submitForm(id) {
     var q = quests[id];
@@ -236,8 +257,8 @@
       '<label>Посилання на результат<input type="url" id="f-link" name="link" placeholder="https://" aria-describedby="f-hint f-error" required></label>' +
       '<p class="wf-muted wf-small" id="f-hint">Перевір, що посилання відкривається без твого доступу.</p>' +
       '<p class="wf-error" id="f-error" hidden>Додай посилання на результат, що починається з https://</p>' +
-      '<label>Коментар для рев\'юера (необов\'язково)<textarea id="f-comment" rows="3"></textarea></label>' +
-      '<footer><button type="submit">Надіслати</button></footer></form>';
+      '<label>Опис виконаної роботи (необов\'язково)<textarea id="f-comment" rows="3" placeholder="Розкажи, що вдалося зробити та на що варто звернути увагу під час рев\'ю"></textarea></label>' +
+      '<footer><button type="submit">Подати на рев\'ю</button></footer></form>' + chat(id);
   }
   function success(id) {
     var q = quests[id], next = q.opened ? quests[q.opened] : null;
@@ -286,6 +307,20 @@
   // Здача: перевірка формату посилання, подія «Шлях відкрито», рядок трекера переходить у «Чекають перевірки».
   pBody.addEventListener('submit', function (e) {
     e.preventDefault();
+    // Повідомлення в обговоренні: додається в історію на місці, здачу не чіпає
+    if (e.target.hasAttribute('data-chat')) {
+      var cid = e.target.getAttribute('data-chat'), field = e.target.querySelector('input'), text = field.value.trim();
+      if (!text) return;
+      chats[cid] = chats[cid] || [];
+      chats[cid].push(['own', 'Олена Коваль', 'учасниця', 'щойно', text]);
+      var box = e.target.closest('details');
+      box.querySelector('.wf-chat-log').insertAdjacentHTML('beforeend', msg(chats[cid][chats[cid].length - 1]));
+      var empty = box.querySelector('.wf-chat-empty'); if (empty) empty.remove();
+      var sum = box.querySelector('summary');
+      sum.innerHTML = 'Обговорення квесту<span class="wf-muted wf-small"> · ' + chats[cid].length + ' повідомлення</span>';
+      field.value = ''; field.focus();
+      return;
+    }
     var form = e.target, id = form.getAttribute('data-id'), input = document.getElementById('f-link');
     var err = document.getElementById('f-error');
     if (!/^https?:\/\/\S+\.\S+/.test(input.value.trim())) {

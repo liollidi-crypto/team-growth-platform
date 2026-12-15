@@ -24,7 +24,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пригода — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=fb042d18">
+<link rel="stylesheet" href="_frame.css?v=c9c66e27">
 </head>
 <body data-root="../">
 
@@ -237,17 +237,23 @@
         <dl class="wf-small">
           <dt data-key="label.submitted_on">Здано</dt><dd>3 грудня · <span data-key="label.attempt">Спроба 1</span></dd>
           <dt data-key="label.result_link">Посилання на результат</dt><dd>https://www.figma.com/file/demo-library</dd>
-          <dt data-key="label.submission_comment">Коментар до здачі</dt><dd>14 компонентів із варіантами, опис використання — у кожному.</dd>
+          <dt data-key="label.work_description_view">Опис виконаної роботи</dt><dd>14 компонентів із варіантами, опис використання — у кожному.</dd>
           <dt data-key="label.decides">Вирішує</dt><dd>Рев'юер: Андрій Мельник</dd>
         </dl>
         <p class="wf-small wf-muted"><span data-key="label.review_days">На перевірці 4 робочі дні</span> · <span data-key="label.reminded">Рев'юерам нагадано</span> 8 грудня</p>
         <p class="wf-muted wf-small" data-key="label.keep_going">Наступні етапи вже відкриті: можна рухатися далі, поки чекаєш</p>
-        <details>
-          <summary data-key="section.task.comments">Коментарі</summary>
-          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
-          <form class="wf-bare" action="trophy.html#q3" method="get">
-            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
-            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+        <!-- Обговорення квесту (2026-12-16): чат учасника й рев'юерів ✅ (бриф, розділ 4 «Коментарі в завданні»).
+             Окремо від здачі й від рішення: доступне в будь-якому статусі, згорнуте, щоб не відволікати від головної дії -->
+        <details class="wf-chat" id="chat-q3">
+          <summary><span data-key="section.quest.discussion">Обговорення квесту</span></summary>
+          <p class="wf-chat-empty wf-muted wf-small" data-key="label.discussion_empty">Є питання щодо квесту? Запитай рев'юера або уточни умови завдання</p>
+          <ol class="wf-chat-log" aria-label="Історія повідомлень">
+            <li id="chat-q3-sent" class="is-own wf-overlay"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time data-key="label.message_just_now">щойно</time></p><p data-key="label.message_sent">Повідомлення надіслано — Андрій отримає сповіщення</p></li>
+          </ol>
+          <form class="wf-chat-input" action="trophy.html#chat-q3-sent" method="get">
+            <label class="wf-sr" for="chat-q3-msg" data-key="label.message_field">Повідомлення</label>
+            <input id="chat-q3-msg" name="message" type="text" placeholder="Написати повідомлення..." data-key="label.message_placeholder" autocomplete="off" required>
+            <button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button>
           </form>
         </details>
         <footer>

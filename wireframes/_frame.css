@@ -407,6 +407,25 @@
 /* Варіант стану через :target: показано замість варіанта за замовчуванням */
 .device .app-main:has(.wf-variant:target) .wf-variant-default { display: none; }
 
+/* Обговорення квесту (2026-12-16): чат, згорнутий за замовчуванням, окремо від здачі й рішення.
+   Рамка пунктиром і власний відступ — щоб не читалось як ще одна форма здачі */
+.device .wf-chat { border: 1px dashed var(--wf-line); padding: 0; margin-top: 8px; }
+.device .wf-chat > summary { padding: 10px 14px; cursor: pointer; font-weight: bold; }
+.device .wf-chat[open] > summary { border-bottom: 1px dashed var(--wf-line); }
+.device .wf-chat > :not(summary) { margin: 10px 14px; }
+.device .wf-chat-log { list-style: none; padding: 0; display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
+.device .wf-chat-log:empty { display: none; }
+.device .wf-chat-log li { max-width: 85%; padding: 6px 10px; border: 1px solid var(--wf-line); background: var(--wf-bg); font-size: 13px; }
+.device .wf-chat-log li.is-own { justify-self: end; background: var(--wf-fill); }
+.device .wf-chat-log li.is-other { justify-self: start; }
+.device .wf-chat-log li.wf-overlay:target { display: block; }
+.device .wf-chat-meta { font-size: 11px; color: var(--wf-muted); margin-bottom: 2px; }
+.device .wf-chat:has(.wf-overlay:target) .wf-chat-empty { display: none; }
+.device .wf-chat:has(.wf-overlay:target) .wf-chat-log { display: grid; }
+.device .wf-chat-input { display: flex; gap: 6px; align-items: center; border: 0; padding: 0; }
+.device .wf-chat-input input { flex: 1; padding: 6px 10px; }
+.device .wf-chat-input button { padding: 6px 12px; }
+
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }
 

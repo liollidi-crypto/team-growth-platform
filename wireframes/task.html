@@ -10,7 +10,7 @@
   Брифінг за іншими статусами («Прийняти виклик» для «Доступне», «Здати знову» з коментарем рев'юера, «На перевірці»
   з «Переглянути») — той самий екран з іншими діями; інтерактивно їх показує home.html (Quest Tracker).
   Біля поля — критерії приймання, хто перевіряє й підказка про доступ: з ними людина звіряє посилання.
-  Перевірка формату — вбудована в браузер (type="url", required), без JS. «Надіслати» → task-loading.html (надсилання), далі — успіх чи помилка.
+  Перевірка формату — вбудована в браузер (type="url", required), без JS. «Подати на рев'ю» → task-loading.html (надсилання), далі — успіх чи помилка.
   «Відмовитися» ✅ з будь-якого статусу до підтвердження → модальне вікно #decline → результат trophy.html#declined
   («Квест знову доступний, історія лишилась», flows M 15, R3 11); «Ні, лишити квест» → назад до панелі.
   Точки маршруту під панеллю відкривають свої панелі на trophy.html (#q1, #q2, #q3, #q5, #artifact).
@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Квест — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=fb042d18">
+<link rel="stylesheet" href="_frame.css?v=c9c66e27">
 </head>
 <body data-root="../">
 
@@ -39,7 +39,7 @@
 
 <!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
 <nav class="wf-flow" aria-label="Переходи за flow M">
-  <p>Розвилка 16 «Посилання коректне?» — «Надіслати»</p>
+  <p>Розвилка 16 «Посилання коректне?» — «Подати на рев'ю»</p>
   <ul>
     <li><a href="task-loading.html">так → надсилання</a></li>
     <li>ні — помилка введення біля поля, на цьому ж кроці</li>
@@ -186,20 +186,27 @@
             <label><span data-key="label.result_link">Посилання на результат</span>
               <input type="url" name="link" placeholder="https://" required aria-describedby="f-hint"></label>
             <p class="wf-muted wf-small" id="f-hint" data-key="label.link_hint">Перевір, що посилання відкривається без твого доступу</p>
-            <label><span data-key="label.submit_comment">Коментар для рев'юера (необов'язково)</span>
-              <textarea name="comment" rows="3"></textarea></label>
+            <label><span data-key="label.work_description">Опис виконаної роботи (необов'язково)</span>
+              <textarea name="comment" rows="3" placeholder="Розкажи, що вдалося зробити та на що варто звернути увагу під час рев'ю" data-key="label.work_description_ph"></textarea></label>
           </fieldset>
           <footer>
-            <button type="submit" data-key="action.submit_send">Надіслати</button>
+            <button type="submit" data-key="action.submit_review">Подати на рев'ю</button>
             <a class="wf-action" href="#decline" data-key="action.decline_task">Відмовитися</a>
           </footer>
         </form>
-        <details>
-          <summary data-key="section.task.comments">Коментарі</summary>
-          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
-          <form class="wf-bare" action="task.html" method="get">
-            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
-            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+        <!-- Обговорення квесту (2026-12-16): чат учасника й рев'юерів ✅ (бриф, розділ 4 «Коментарі в завданні»).
+             Окремо від здачі й від рішення: доступне в будь-якому статусі, згорнуте, щоб не відволікати від головної дії -->
+        <details class="wf-chat" id="chat">
+          <summary><span data-key="section.quest.discussion">Обговорення квесту</span><span class="wf-muted wf-small"> · <span data-key="label.discussion_count">2 повідомлення</span></span></summary>
+          <ol class="wf-chat-log" aria-label="Історія повідомлень">
+            <li class="is-own"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time datetime="2026-12-09T10:15">9 грудня, 10:15</time></p><p>Чи підійде прототип у Figma замість живого продукту? Розробка ще не викотила екрани.</p></li>
+            <li class="is-other"><p class="wf-chat-meta"><strong>Андрій Мельник</strong> · рев'юер · <time datetime="2026-12-09T11:02">9 грудня, 11:02</time></p><p>Так, якщо це екрани реального проєкту і видно, які компоненти з бібліотеки використано.</p></li>
+            <li id="chat-sent" class="is-own wf-overlay"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time data-key="label.message_just_now">щойно</time></p><p data-key="label.message_sent">Повідомлення надіслано — Андрій отримає сповіщення</p></li>
+          </ol>
+          <form class="wf-chat-input" action="task.html#chat-sent" method="get">
+            <label class="wf-sr" for="chat-msg" data-key="label.message_field">Повідомлення</label>
+            <input id="chat-msg" name="message" type="text" placeholder="Написати повідомлення..." data-key="label.message_placeholder" autocomplete="off" required>
+            <button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button>
           </form>
         </details>
       </section>

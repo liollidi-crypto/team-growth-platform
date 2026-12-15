@@ -23,7 +23,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Журнал — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=fb042d18">
+<link rel="stylesheet" href="_frame.css?v=c9c66e27">
 </head>
 <body data-root="../">
 
@@ -235,12 +235,18 @@
         <form class="wf-bare" action="catalog.html#sq1-ok" method="get">
           <footer><button type="submit" data-key="action.start_task">Прийняти виклик</button></footer>
         </form>
-        <details>
-          <summary data-key="section.task.comments">Коментарі</summary>
-          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
-          <form class="wf-bare" action="catalog.html#sq1" method="get">
-            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
-            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+        <!-- Обговорення квесту (2026-12-16): чат учасника й рев'юерів ✅ (бриф, розділ 4 «Коментарі в завданні»).
+             Окремо від здачі й від рішення: доступне в будь-якому статусі, згорнуте, щоб не відволікати від головної дії -->
+        <details class="wf-chat" id="chat-sq1">
+          <summary><span data-key="section.quest.discussion">Обговорення квесту</span></summary>
+          <p class="wf-chat-empty wf-muted wf-small" data-key="label.discussion_empty">Є питання щодо квесту? Запитай рев'юера або уточни умови завдання</p>
+          <ol class="wf-chat-log" aria-label="Історія повідомлень">
+            <li id="chat-sq1-sent" class="is-own wf-overlay"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time data-key="label.message_just_now">щойно</time></p><p data-key="label.message_sent">Повідомлення надіслано — Андрій отримає сповіщення</p></li>
+          </ol>
+          <form class="wf-chat-input" action="catalog.html#chat-sq1-sent" method="get">
+            <label class="wf-sr" for="chat-sq1-msg" data-key="label.message_field">Повідомлення</label>
+            <input id="chat-sq1-msg" name="message" type="text" placeholder="Написати повідомлення..." data-key="label.message_placeholder" autocomplete="off" required>
+            <button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button>
           </form>
         </details>
       </section>
@@ -282,12 +288,18 @@
         <form class="wf-bare" action="catalog.html#sq2-ok" method="get">
           <footer><button type="submit" data-key="action.start_task">Прийняти виклик</button></footer>
         </form>
-        <details>
-          <summary data-key="section.task.comments">Коментарі</summary>
-          <p class="wf-muted wf-small" data-key="label.no_comments">Коментарів ще немає. Якщо щось у критеріях незрозуміло — спитай рев'юера тут</p>
-          <form class="wf-bare" action="catalog.html#sq2" method="get">
-            <label><span data-key="label.comment_field">Твій коментар</span><textarea name="comment" rows="2"></textarea></label>
-            <footer><button type="submit" data-key="action.comment_send">Надіслати коментар</button></footer>
+        <!-- Обговорення квесту (2026-12-16): чат учасника й рев'юерів ✅ (бриф, розділ 4 «Коментарі в завданні»).
+             Окремо від здачі й від рішення: доступне в будь-якому статусі, згорнуте, щоб не відволікати від головної дії -->
+        <details class="wf-chat" id="chat-sq2">
+          <summary><span data-key="section.quest.discussion">Обговорення квесту</span></summary>
+          <p class="wf-chat-empty wf-muted wf-small" data-key="label.discussion_empty">Є питання щодо квесту? Запитай рев'юера або уточни умови завдання</p>
+          <ol class="wf-chat-log" aria-label="Історія повідомлень">
+            <li id="chat-sq2-sent" class="is-own wf-overlay"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time data-key="label.message_just_now">щойно</time></p><p data-key="label.message_sent">Повідомлення надіслано — Андрій отримає сповіщення</p></li>
+          </ol>
+          <form class="wf-chat-input" action="catalog.html#chat-sq2-sent" method="get">
+            <label class="wf-sr" for="chat-sq2-msg" data-key="label.message_field">Повідомлення</label>
+            <input id="chat-sq2-msg" name="message" type="text" placeholder="Написати повідомлення..." data-key="label.message_placeholder" autocomplete="off" required>
+            <button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button>
           </form>
         </details>
       </section>

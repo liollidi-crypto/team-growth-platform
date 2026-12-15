@@ -5,8 +5,8 @@
   Три незалежні шари під єдиною верхньою панеллю: мапа (нескінченна канва), Quest Tracker (HUD праворуч), панель квесту.
   h1 — «Мапа пригод», як у реєстрі. Базова сторінка: робочий вигляд. Стани з sitemap.md — окремі сторінки home-loading, home-empty, home-error; success — «—» (не екран дії).
 
-  Main flow (flows.md, flow M): «Здати квест» у трекері (1) → стан «Здача» панелі квесту → «Надіслати» (2).
-  Через мапу: «Продовжити» → trophy.html (маршрут) → панель точки → «Здати квест» → «Надіслати» (3).
+  Main flow (flows.md, flow M): «Здати квест» у трекері (1) → стан «Здача» панелі квесту → «Подати на рев'ю» (2).
+  Через мапу: «Продовжити» → trophy.html (маршрут) → панель точки → «Здати квест» → «Подати на рев'ю» (3).
 
   Панель квесту тут — імітація панелі task.html над мапою, щоб перевірити швидкі дії трекера. Інтерактивність — у _hub.js,
   без збереження: демо-стан живе до перезавантаження.
@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=fb042d18">
+<link rel="stylesheet" href="_frame.css?v=c9c66e27">
 </head>
 <body data-root="../">
 
@@ -206,7 +206,7 @@
   </main>
 </div>
 
-<script src="_hub.js?v=5576dade"></script>
+<script src="_hub.js?v=de2206ee"></script>
 <script src="../_nav/tree.js?v=cb5a27f0"></script>
 <script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>

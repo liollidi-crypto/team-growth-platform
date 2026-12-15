@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Квест — завантаження — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=fb042d18">
+<link rel="stylesheet" href="_frame.css?v=c9c66e27">
 </head>
 <body data-root="../">
 
@@ -176,8 +176,8 @@
             <label><span data-key="label.result_link">Посилання на результат</span>
               <input type="url" name="link" placeholder="https://" required aria-describedby="f-hint" value="https://www.figma.com/file/client-cabinet-ds"></label>
             <p class="wf-muted wf-small" id="f-hint" data-key="label.link_hint">Перевір, що посилання відкривається без твого доступу</p>
-            <label><span data-key="label.submit_comment">Коментар для рев'юера (необов'язково)</span>
-              <textarea name="comment" rows="3">Бібліотека на 4 екранах кабінету клієнта: картки, таблиці, фільтри. Розробка забрала компоненти без перемальовування.</textarea></label>
+            <label><span data-key="label.work_description">Опис виконаної роботи (необов'язково)</span>
+              <textarea name="comment" rows="3" placeholder="Розкажи, що вдалося зробити та на що варто звернути увагу під час рев'ю" data-key="label.work_description_ph">Бібліотека на 4 екранах кабінету клієнта: картки, таблиці, фільтри. Розробка забрала компоненти без перемальовування.</textarea></label>
           </fieldset>
           <p class="wf-sr" role="status" data-key="state.quest.sending">Надсилаємо здачу</p>
           <footer>
@@ -185,6 +185,21 @@
             <a class="wf-action" data-key="action.decline_task">Відмовитися</a>
           </footer>
         </form>
+        <!-- Обговорення квесту (2026-12-16): чат учасника й рев'юерів ✅ (бриф, розділ 4 «Коментарі в завданні»).
+             Окремо від здачі й від рішення: доступне в будь-якому статусі, згорнуте, щоб не відволікати від головної дії -->
+        <details class="wf-chat" id="chat">
+          <summary><span data-key="section.quest.discussion">Обговорення квесту</span><span class="wf-muted wf-small"> · <span data-key="label.discussion_count">2 повідомлення</span></span></summary>
+          <ol class="wf-chat-log" aria-label="Історія повідомлень">
+            <li class="is-own"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time datetime="2026-12-09T10:15">9 грудня, 10:15</time></p><p>Чи підійде прототип у Figma замість живого продукту? Розробка ще не викотила екрани.</p></li>
+            <li class="is-other"><p class="wf-chat-meta"><strong>Андрій Мельник</strong> · рев'юер · <time datetime="2026-12-09T11:02">9 грудня, 11:02</time></p><p>Так, якщо це екрани реального проєкту і видно, які компоненти з бібліотеки використано.</p></li>
+            <li id="chat-sent" class="is-own wf-overlay"><p class="wf-chat-meta"><strong>Олена Коваль</strong> · учасниця · <time data-key="label.message_just_now">щойно</time></p><p data-key="label.message_sent">Повідомлення надіслано — Андрій отримає сповіщення</p></li>
+          </ol>
+          <form class="wf-chat-input" action="task-loading.html#chat-sent" method="get">
+            <label class="wf-sr" for="chat-msg" data-key="label.message_field">Повідомлення</label>
+            <input id="chat-msg" name="message" type="text" placeholder="Написати повідомлення..." data-key="label.message_placeholder" autocomplete="off" required>
+            <button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button>
+          </form>
+        </details>
 
       </section>
 
