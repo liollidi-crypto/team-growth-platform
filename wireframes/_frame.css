@@ -393,6 +393,20 @@
 .device .wf-shelf > li > article { width: 220px; border: 0; padding: 8px 0; justify-items: center; text-align: center; }
 .device .wf-shelf > li > article ul:not(.wf-dots) { text-align: left; }
 
+/* Перемикач (segmented control): радіокнопки як сегменти одного ряду; вибраний — рамкою й вагою шрифту, не кольором */
+.device .wf-segmented { border: 0; padding: 0; margin: 0; display: inline-flex; gap: 0; }
+.device .wf-segmented label { display: block; position: relative; border: 1px solid var(--wf-ink); padding: 8px 14px; cursor: pointer; }
+.device .wf-segmented label + label { border-left: 0; }
+.device .wf-segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.device .wf-segmented label:has(input:checked) { background: var(--wf-fill); font-weight: bold; box-shadow: inset 0 -3px 0 var(--wf-ink); }
+.device .wf-segmented label:has(input:focus-visible) { outline: 2px solid var(--wf-ink); outline-offset: 2px; }
+.device .wf-segmented:disabled label { cursor: default; color: var(--wf-muted); }
+.device fieldset.wf-plain { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.device fieldset.wf-plain > label { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.device button:disabled { cursor: default; opacity: .45; }
+/* Варіант стану через :target: показано замість варіанта за замовчуванням */
+.device .app-main:has(.wf-variant:target) .wf-variant-default { display: none; }
+
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }
 

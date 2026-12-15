@@ -6,7 +6,8 @@
   Верхня панель — header_reviewer('review') з набору wfkit (2026-12-14).
   Дані — демо-набір брифу раунду 2026-12-14: здача Олени з task-success.html (11 грудня). Написи — ключі microcopy.md (data-key).
   Екран дії: рев'юер ухвалює рішення. Базова сторінка — форма: подання, критерії поруч (з ними рев'юер звіряє роботу), рішення.
-  «Повернути на доопрацювання» — окрема форма з обов'язковим коментарем ✅ (required браузера, без JS). Empty — «—».
+  Рішення (2026-12-16): одне на подання ✅ — перемикач «Підтвердити» / «На доопрацювання», одне поле коментаря й одна головна кнопка
+  (_review.js). Для повернення коментар обов'язковий ✅, кнопка «Повернути на доопрацювання» неактивна, доки поле порожнє. Empty — «—».
   2026-12-14: додано стрічку коментарів завдання ✅ (flows.md, R4, «Статуси й моменти»): відповідь у стрічці не є рішенням.
   Гілки R4 «Власне подання?» і «Інший рев'юер уже вирішив?» у демо не трапляються (Андрій — лише рев'юер, і рев'юер один),
   тому їх перелічено в панелі переходів без сторінки: власне — перевіряє інший рев'юер ✅ (якщо рев'юер один — запросити другого ✅);
@@ -21,7 +22,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рев'ю подання — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+<link rel="stylesheet" href="_frame.css?v=fb042d18">
 </head>
 <body data-root="../">
 
@@ -100,33 +101,39 @@
 
         </section>
         <section class="wf-stack" aria-labelledby="dec-title">
-          <p class="wf-zone">Зона 3 · Рішення · одне на подання затверджено</p>
-          <h2 id="dec-title">Рішення</h2>
+          <p class="wf-zone">Зона 3 · Рішення · одне на подання: перемикач, один коментар, одна кнопка</p>
+          <h2 id="dec-title" data-key="section.review.decision">Рішення</h2>
           <section role="alert" aria-labelledby="dec-err">
             <h3 id="dec-err" data-key="state.review.error.title">Рішення не збережено</h3>
             <p class="wf-small" data-key="state.review.error.text">Коментар на місці. Спробуй ще раз — якщо не вийде, подання лишиться в черзі.</p>
             <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
           </section>
-          <form class="wf-bare" action="review-loading.html" method="get" aria-label="Підтвердити">
-            <fieldset>
-              <legend data-key="action.approve">Підтвердити</legend>
-              <label><span data-key="label.decision_comment">Коментар для учасника</span><textarea name="comment" rows="3">Сильна робота: видно, що розробка забрала компоненти. Наступного разу додай знімки до і після.</textarea></label>
+          <!-- Одне рішення — одна форма (2026-12-16). Поведінка — _review.js: перемикач міняє placeholder,
+               обов'язковість коментаря, підказку й кнопку; «На доопрацювання» — кнопка неактивна, доки поле порожнє ✅ -->
+          <form id="decision" class="wf-bare" action="review-loading.html" method="get" aria-labelledby="dec-title"
+                data-action-approve="review-loading.html" data-action-return="review-loading.html#returned" data-retry>
+            <fieldset class="wf-segmented" role="radiogroup" aria-label="Рішення щодо подання">
+              <legend class="wf-sr" data-key="section.review.decision">Рішення</legend>
+              <label><input type="radio" name="decision" value="approve" checked><span data-key="action.approve">Підтвердити</span></label>
+              <label id="return"><input type="radio" name="decision" value="return"><span data-key="action.decision_return">На доопрацювання</span></label>
             </fieldset>
-            <footer><button type="submit" data-key="action.retry">Спробувати ще</button></footer>
-          </form>
-          <form id="return" class="wf-bare" action="review-loading.html" method="get" aria-label="Повернути на доопрацювання">
-            <fieldset>
-              <legend data-key="action.return">Повернути на доопрацювання</legend>
-              <label><span data-key="label.decision_comment">Коментар для учасника</span><textarea name="return_comment" rows="3" required aria-describedby="req-hint"></textarea></label>
-              <p class="wf-muted wf-small" id="req-hint" data-key="label.comment_required">Обов'язково, якщо повертаєш: що саме змінити</p>
+            <fieldset class="wf-plain">
+              <legend class="wf-sr" data-key="label.decision_comment">Коментар для учасника</legend>
+              <label for="dec-comment"><span data-key="label.decision_comment">Коментар для учасника</span>
+                <span class="wf-muted wf-small" id="dec-req" data-key="label.optional" data-optional="необов'язково" data-required="обов'язково">необов'язково</span></label>
+              <textarea id="dec-comment" name="comment" rows="4" aria-describedby="dec-hint"
+                placeholder="Що вдалося — Олена побачить це разом із подією «Зараховано»" data-ph-approve="Що вдалося — Олена побачить це разом із подією «Зараховано»" data-ph-return="Що саме змінити, щоб дійти до критеріїв: це підказка, а не вирок">Сильна робота: видно, що розробка забрала компоненти. Наступного разу додай знімки до і після.</textarea>
+              <p class="wf-muted wf-small" id="dec-hint" data-key="label.decision_hint_approve"
+                 data-hint-approve="Зірочки й відзнака нарахуються після рішення. Коментар — за бажанням" data-hint-return="Обов'язково, якщо повертаєш: що саме змінити">Зірочки й відзнака нарахуються після рішення. Коментар — за бажанням</p>
             </fieldset>
-            <footer><button type="submit" data-key="action.return">Повернути на доопрацювання</button></footer>
+            <footer><button type="submit" id="dec-submit" class="wf-primary" data-key="action.retry" data-label-approve="Підтвердити" data-label-return="Повернути на доопрацювання">Спробувати ще</button></footer>
           </form>
         </section>
       </div>
   </main>
 </div>
 
+<script src="_review.js?v=f9cd7231"></script>
 <script src="../_nav/tree.js?v=cb5a27f0"></script>
 <script src="../_nav/nav.js?v=cb5a27f0"></script>
 </body>

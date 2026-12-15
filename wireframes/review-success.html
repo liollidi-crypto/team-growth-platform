@@ -6,7 +6,8 @@
   Верхня панель — header_reviewer('review') з набору wfkit (2026-12-14).
   Дані — демо-набір брифу раунду 2026-12-14: здача Олени з task-success.html (11 грудня). Написи — ключі microcopy.md (data-key).
   Екран дії: рев'юер ухвалює рішення. Базова сторінка — форма: подання, критерії поруч (з ними рев'юер звіряє роботу), рішення.
-  «Повернути на доопрацювання» — окрема форма з обов'язковим коментарем ✅ (required браузера, без JS). Empty — «—».
+  Рішення (2026-12-16): одне на подання ✅ — перемикач «Підтвердити» / «На доопрацювання», одне поле коментаря й одна головна кнопка
+  (_review.js). Для повернення коментар обов'язковий ✅, кнопка «Повернути на доопрацювання» неактивна, доки поле порожнє. Empty — «—».
   2026-12-14: додано стрічку коментарів завдання ✅ (flows.md, R4, «Статуси й моменти»): відповідь у стрічці не є рішенням.
   Гілки R4 «Власне подання?» і «Інший рев'юер уже вирішив?» у демо не трапляються (Андрій — лише рев'юер, і рев'юер один),
   тому їх перелічено в панелі переходів без сторінки: власне — перевіряє інший рев'юер ✅ (якщо рев'юер один — запросити другого ✅);
@@ -20,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рев'ю подання — вайрфрейм · Krona</title>
 <link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=1561ad0a">
+<link rel="stylesheet" href="_frame.css?v=fb042d18">
 </head>
 <body data-root="../">
 
@@ -80,12 +81,22 @@
         <p><a href="review-queue.html" data-key="action.to_queue">← До черги</a></p>
         <h1><span class="wf-muted wf-small">Рев'ю подання</span> Впровадження в реальний проєкт</h1>
       </header>
-      <section role="status" aria-labelledby="ok-title">
+      <section class="wf-variant-default" role="status" aria-labelledby="ok-title">
         <p class="wf-zone">Зона 3 · Рішення · підтверджено</p>
         <h2 id="ok-title" data-key="state.review.success">Зараховано. Олена Коваль отримає подію «Зараховано» і +3 ★</h2>
         <dl class="wf-small">
           <dt data-key="label.decision_comment">Коментар для учасника</dt><dd>Сильна робота: видно, що розробка забрала компоненти. Наступного разу додай знімки до і після.</dd>
           <dt data-key="label.confirmed_by">Підтвердив</dt><dd>Андрій Мельник, 14 грудня</dd>
+        </dl>
+        <footer><a class="wf-primary" href="review-queue.html" data-key="action.to_queue">До черги</a></footer>
+      </section>
+      <!-- Варіант успіху (2026-12-16): рішення «На доопрацювання». Відкривається якорем #returned з review-loading.html -->
+      <section id="returned" class="wf-overlay wf-variant" role="status" aria-labelledby="ret-title">
+        <p class="wf-zone">Зона 3 · Рішення · повернуто на доопрацювання</p>
+        <h2 id="ret-title" data-key="state.review.success_return">Повернуто на доопрацювання. Олена Коваль отримає подію «Майже» з твоїм коментарем</h2>
+        <dl class="wf-small">
+          <dt data-key="label.decision_comment">Коментар для учасника</dt><dd>Бібліотека є, але посилання відкривається лише з твоїм доступом. Відкрий файл для перегляду й додай знімки до і після — тоді зарахую.</dd>
+          <dt>Що далі</dt><dd>Наступні етапи лишаються відкритими ✅; нова здача прийде в чергу</dd>
         </dl>
         <footer><a class="wf-primary" href="review-queue.html" data-key="action.to_queue">До черги</a></footer>
       </section>
