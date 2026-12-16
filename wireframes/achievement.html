@@ -15,8 +15,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Досягнення — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -55,7 +55,7 @@
       </ul>
     </nav>
     <ul class="wf-globals">
-      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 1 нові">Сповіщення · 1</button>
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
         <div id="wf-notes" popover aria-label="Сповіщення">
           <ul class="wf-small">
             <li><a href="home.html#tracker" data-key="event.almost">Майже: є коментар рев'юера</a><br>Team Player · Допомогти колезі з дизайн-завданням</li>
@@ -68,7 +68,7 @@
           <ul class="wf-small">
             <li>Олена Коваль · дизайнерка</li>
             <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -105,7 +105,7 @@
           </section>
           <footer>
             <a class="wf-primary" href="#share" data-key="action.share">Поділитися</a>
-            <a class="wf-action" href="profile-loading.html" data-key="action.to_collection">До Колекції</a>
+            <a class="wf-action" href="profile.html#obtained" data-key="action.to_collection">До Колекції</a>
             <a class="wf-action" href="home.html" data-key="nav.back_to_map">До мапи</a>
           </footer>
         </aside>
@@ -129,15 +129,22 @@
           </article>
           <p id="share-hint" class="wf-muted wf-small" data-key="label.share_safe">На картці лише назва, навичка й дата — без матеріалів проєкту</p>
           <footer>
-            <a class="wf-primary" data-key="action.download_card">Завантажити картку</a>
+            <a class="wf-primary" href="#downloaded" data-key="action.download_card">Завантажити картку</a>
             <a class="wf-action" href="achievement.html" data-key="action.close_panel">Закрити</a>
           </footer>
         </section>
       </div>
+  <div id="downloaded" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="dl-title">
+      <h2 id="dl-title" data-key="state.share.downloaded">Картку збережено в завантаження</h2>
+      <p class="wf-small" data-key="label.share_safe">На картці лише назва, навичка й дата — без матеріалів проєкту</p>
+      <footer><a class="wf-primary" href="achievement.html" data-key="action.close_panel">Закрити</a></footer>
+    </section>
+  </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

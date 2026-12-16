@@ -41,7 +41,9 @@ window.NAV_TREE = [
       { title: "Мапа пригод", href: "wireframes/home.html", states: [
         { title: "Завантаження", href: "wireframes/home-loading.html" },
         { title: "Порожньо", href: "wireframes/home-empty.html" },
-        { title: "Помилка", href: "wireframes/home-error.html" }
+        { title: "Помилка", href: "wireframes/home-error.html" },
+        { title: "До входу", href: "wireframes/home-signin.html" },
+        { title: "Перший запуск", href: "wireframes/home-setup.html" }
       ] },
       { title: "Пригода", href: "wireframes/trophy.html", states: [
         { title: "Завантаження", href: "wireframes/trophy-loading.html" },

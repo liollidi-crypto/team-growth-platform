@@ -431,6 +431,41 @@
 | `label.message_sent` | Повідомлення надіслано — {адресат} отримає сповіщення | Повідомлення на місці після надсилання ✅ (сповіщення про коментар, бриф, розділ 4) |
 | `label.peer_comment` | Коментар для рев'юера (необов'язково) | `task-colleague.html`: коментар колеги до підтвердження допомоги |
 
+**Аудит 2026-12-16: вхід, перший запуск, тупики й посилання в нікуди**
+
+| Ключ | Текст | Де |
+|---|---|---|
+| `section.signin` | Вхід у Krona | `home-signin.html`: стан головного «до входу» |
+| `label.email` | Робоча пошта | `home-signin.html` |
+| `label.password` | Пароль | `home-signin.html` — місце для способу входу [?] |
+| `label.signin_method_open` | Спосіб входу ще не вирішено [?]: тут — місце для нього | `home-signin.html` |
+| `action.sign_in` | Увійти | `home-signin.html` → `home-loading.html` |
+| `label.signin_invite` | Тебе запросили в команду? Відкрий посилання-запрошення з листа чи месенджера — воно приведе сюди | `home-signin.html` |
+| `state.setup.title` | Світ ще порожній | `home-setup.html`: перший запуск простору |
+| `state.setup.text` | Назви простір команди, запроси колег і створи першу пригоду — вона з'явиться на мапі для всіх. | `home-setup.html` |
+| `label.setup_open` | Хто створює простір і чи стає першим рев'юером, ще не вирішено [?] | `home-setup.html` (❓ 5) |
+| `label.step` | Крок {n} | `home-setup.html` |
+| `label.space_name` | Назва простору | `home-setup.html` |
+| `state.setup.named` | Назву збережено | `home-setup.html#named` |
+| `action.create_first_adventure` | Створити першу пригоду | `home-setup.html` → `trophy-edit.html` |
+| `label.setup_first_adventure` | Без пригоди гравцям нічого обрати: на старті — 3 пригоди по 3–5 квестів і 2–3 побічні квести | `home-setup.html` (стартовий контент ✅, бриф, розділ 3) |
+| `label.invite_hint` | Надішли колегам посилання: за ним вони приєднаються до простору команди як учасники | Модальне вікно «Запросити», `review-queue*.html` |
+| `label.invite_link` | Посилання-запрошення | «Запросити»; `home-setup.html` |
+| `label.invite_open` | Як саме працює запрошення, ще не вирішено [?] | «Запросити»; `home-setup.html` (❓ 5) |
+| `action.copy_invite` | Скопіювати посилання | «Запросити»; `home-setup.html` |
+| `state.invite.copied` | Посилання скопійовано: надішли його колегам | Результат «Скопіювати посилання» |
+| `action.show_last_state` | Показати останній відомий стан | `home-error.html`: після невдалого повтору (flows.md, M, H_STALE) |
+| `state.home.stale.title` | Krona зараз недоступна | `home-error.html#stale`; текст — `state.home.stale` |
+| `label.stale_readonly` | Поки Krona недоступна, здавати квести не можна — повернись пізніше | `home-error.html#stale` |
+| `action.retry_later` | Спробувати пізніше | `home-error.html#stale` → `home-loading.html` |
+| `action.to_ready` | До погоджених, що чекають видачі | `requests-admin-empty.html`: головна дія порожнього стану |
+| `action.save` | Зберегти | Редагування бонусного завдання (`catalog-reviewer.html`); назва простору (`home-setup.html`) |
+| `label.edit_started_rule` | Хто вже почав чи виконав, той лишається на старих умовах і критеріях [?] | Редагування бонусного завдання (🟡, ❓ 40) |
+| `label.edit_not_started` | Ніхто ще не почав — можна змінити все | Редагування бонусного завдання |
+| `state.content.bonus_saved` | Зміни збережено | `catalog-reviewer.html#bonus-saved` |
+| `state.content.bonus_archived` | Бонусне завдання архівовано: нові гравці його не побачать, історія збережена | `catalog-reviewer.html#bonus-archived` |
+| `state.share.downloaded` | Картку збережено в завантаження | `achievement.html#downloaded` (картка 🟡) |
+
 ## Quest Tracker
 
 | Ключ | Текст | Де |

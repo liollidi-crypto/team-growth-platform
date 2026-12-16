@@ -558,6 +558,10 @@ window.NAV_TOC = {
      "title": "Видача винагород (рев'юер)"
     },
     {
+     "id": "flow-cg",
+     "title": "Контент гри (рев'юер)"
+    },
+    {
      "id": "shcho-flows-pokazaly",
      "title": "Що flows показали"
     }

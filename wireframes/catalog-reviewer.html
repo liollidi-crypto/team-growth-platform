@@ -39,8 +39,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Контент гри — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -106,7 +106,7 @@
         <div id="wf-profile" popover aria-label="Профіль">
           <ul class="wf-small">
             <li>Андрій Мельник · дизайн-лід, рев'юер</li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -119,7 +119,7 @@
       <header class="wf-map-title">
         <p class="wf-zone">Зона 1 · Контент гри · пригоди як області світу · стани [?] (питання 27)</p>
         <p class="wf-muted" data-key="section.content.map">Світ Krona очима гравців</p>
-        <h1 id="cr-title" data-key="nav.reviewer.content">Контент гри</h1>
+        <h1><span class="wf-muted wf-small" data-key="nav.participant.catalog">Журнал</span> <span data-key="nav.reviewer.content">Контент гри</span></h1>
       </header>
       <div class="wf-world">
         <svg class="wf-paths" viewBox="0 0 1400 1000" aria-hidden="true" focusable="false">
@@ -204,19 +204,19 @@
             <h3 id="bq1">Шаблон опису handoff для розробки</h3>
             <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · soft skills · <span data-key="label.reward">+1,5 ★</span></p>
             <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span> · Підтверджено: Олена Коваль</p>
-            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+            <footer><a class="wf-action" href="#edit-bq1" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-bq1" data-key="action.archive">Архівувати</a></footer>
           </article></li>
           <li><article aria-labelledby="bq2">
             <h3 id="bq2">Чекліст доступності для рев'ю макетів</h3>
             <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · hard skills · <span data-key="label.reward">+1,5 ★</span></p>
             <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span></p>
-            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+            <footer><a class="wf-action" href="#edit-bq2" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-bq2" data-key="action.archive">Архівувати</a></footer>
           </article></li>
           <li><article aria-labelledby="bq3">
             <h3 id="bq3">Демо нового інструмента для команди</h3>
             <p class="wf-small"><span data-key="label.task_state.active">Активне</span> · soft skills · <span data-key="label.reward">+1,5 ★</span></p>
             <p class="wf-small"><span data-key="label.availability.team">Уся команда</span> · <span data-key="label.players_in_progress">У процесі: 0</span></p>
-            <footer><a class="wf-action" data-key="action.edit">Редагувати</a><a class="wf-action" data-key="action.archive">Архівувати</a></footer>
+            <footer><a class="wf-action" href="#edit-bq3" data-key="action.edit">Редагувати</a><a class="wf-action" href="#archive-bq3" data-key="action.archive">Архівувати</a></footer>
           </article></li>
       </ul>
       <footer><a class="wf-primary" href="#bonus-new" data-key="action.create_bonus">Створити бонусне завдання</a></footer>
@@ -441,10 +441,109 @@
       </footer>
     </form>
   </div>
+  <div id="edit-bq1" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="edit-bq1-title" action="catalog-reviewer.html#bonus-saved" method="get">
+      <p class="wf-zone">Редагування бонусного завдання · правила — бриф, розділ 3, пропозиція</p>
+      <h2 id="edit-bq1-title"><span data-key="action.edit">Редагувати</span> «Шаблон опису handoff для розробки»</h2>
+      <label><span data-key="label.task.title">Назва</span><input name="title" required value="Шаблон опису handoff для розробки"></label>
+      <label><span data-key="label.category">Категорія</span><select name="category" required><option>hard skills</option><option selected>soft skills</option></select></label>
+      <p class="wf-small" data-key="label.bonus_stars_fixed">+1,5 ★ — однаково для всіх бонусних завдань</p>
+      <p class="wf-muted wf-small" data-key="label.edit_started_rule">Хто вже почав чи виконав, той лишається на старих умовах і критеріях [?]</p>
+      <footer>
+        <button type="submit" data-key="action.save">Зберегти</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="archive-bq1" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="archive-bq1-title" action="catalog-reviewer.html#bonus-archived" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="archive-bq1-title"><span data-key="action.archive">Архівувати</span> «Шаблон опису handoff для розробки»?</h2>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="edit-bq2" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="edit-bq2-title" action="catalog-reviewer.html#bonus-saved" method="get">
+      <p class="wf-zone">Редагування бонусного завдання · правила — бриф, розділ 3, пропозиція</p>
+      <h2 id="edit-bq2-title"><span data-key="action.edit">Редагувати</span> «Чекліст доступності для рев'ю макетів»</h2>
+      <label><span data-key="label.task.title">Назва</span><input name="title" required value="Чекліст доступності для рев'ю макетів"></label>
+      <label><span data-key="label.category">Категорія</span><select name="category" required><option selected>hard skills</option><option>soft skills</option></select></label>
+      <p class="wf-small" data-key="label.bonus_stars_fixed">+1,5 ★ — однаково для всіх бонусних завдань</p>
+      <p class="wf-muted wf-small" data-key="label.edit_not_started">Ніхто ще не почав — можна змінити все</p>
+      <footer>
+        <button type="submit" data-key="action.save">Зберегти</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="archive-bq2" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="archive-bq2-title" action="catalog-reviewer.html#bonus-archived" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="archive-bq2-title"><span data-key="action.archive">Архівувати</span> «Чекліст доступності для рев'ю макетів»?</h2>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="edit-bq3" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="edit-bq3-title" action="catalog-reviewer.html#bonus-saved" method="get">
+      <p class="wf-zone">Редагування бонусного завдання · правила — бриф, розділ 3, пропозиція</p>
+      <h2 id="edit-bq3-title"><span data-key="action.edit">Редагувати</span> «Демо нового інструмента для команди»</h2>
+      <label><span data-key="label.task.title">Назва</span><input name="title" required value="Демо нового інструмента для команди"></label>
+      <label><span data-key="label.category">Категорія</span><select name="category" required><option>hard skills</option><option selected>soft skills</option></select></label>
+      <p class="wf-small" data-key="label.bonus_stars_fixed">+1,5 ★ — однаково для всіх бонусних завдань</p>
+      <p class="wf-muted wf-small" data-key="label.edit_not_started">Ніхто ще не почав — можна змінити все</p>
+      <footer>
+        <button type="submit" data-key="action.save">Зберегти</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="archive-bq3" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="archive-bq3-title" action="catalog-reviewer.html#bonus-archived" method="get">
+      <p class="wf-zone">Підтвердження архівування · правила затверджено (бриф, розділ 3)</p>
+      <h2 id="archive-bq3-title"><span data-key="action.archive">Архівувати</span> «Демо нового інструмента для команди»?</h2>
+      <ul class="wf-small">
+        <li data-key="label.archive.rule_new">Хто ще не почав — більше не побачить її на мапі</li>
+        <li data-key="label.archive.rule_started">Хто вже в пригоді — може її завершити: здане перевіримо, повернуте можна здати знову</li>
+        <li data-key="label.archive.rule_kept">Зірочки, відзнаки, прогрес та історія зберігаються</li>
+      </ul>
+      <footer>
+        <button type="submit" data-key="action.archive">Архівувати</button>
+        <a class="wf-action" href="catalog-reviewer.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="bonus-saved" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="bs-title">
+      <h2 id="bs-title" data-key="state.content.bonus_saved">Зміни збережено</h2>
+      <footer><a class="wf-primary" href="catalog-reviewer.html#side" data-key="action.close_panel">Закрити</a></footer>
+    </section>
+  </div>
+  <div id="bonus-archived" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="ba-title">
+      <h2 id="ba-title" data-key="state.content.bonus_archived">Бонусне завдання архівовано: нові гравці його не побачать, історія збережена</h2>
+      <footer><a class="wf-primary" href="catalog-reviewer.html#side" data-key="action.close_panel">Закрити</a></footer>
+    </section>
+  </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

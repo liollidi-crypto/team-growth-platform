@@ -9,7 +9,7 @@
   Дії: «Підтвердити» (коментар необов'язковий) → #confirmed; «Відмовити» → модальне #refuse, причина обов'язкова (required)
   → #refused. В обох випадках остаточне рішення за рев'юером, колега не блокує прогрес ✅.
   Активна вкладка — «Пригоди» (під панеллю — мапа Ігоря, звідки відкрито сповіщення). «Закрити» → home.html [демо: мапа Олени].
-  Дані: Олена здала етап 1 Team Player 2 грудня [демо], до того як Ігор підтвердив допомогу (у демо-наборі — вже підтвердив).
+  Дані: Олена здала етап 1 Team Player 2 грудня, до того як Ігор підтвердив допомогу (у демо-наборі — вже підтвердив).
   Стани режиму (власних сторінок режим не має, правило 2026-12-14):
   — loading: панель із сірими смугами замість опису допомоги, дії неактивні;
   — error (рішення не збережено): повідомлення в панелі, коментар на місці, «Спробувати ще»;
@@ -17,14 +17,16 @@
   — успіх: оверлеї #confirmed і #refused на цій сторінці.
   Чи бачить Олена коментар колеги, який відмовив: ❓ 36 — тому поле підписано «для рев'юера».
   Написи — ключі microcopy.md; нові — scratchpad/kit/out/adventures-microcopy.md.
+  Навігація Ігоря (2026-12-16): вкладки головного меню ведуть на ті самі екрани як шаблони — інших сторінок Ігоря у вайрфреймах немає,
+  дані на них — Олени. «Моя Колекція» без href: Колекцію Ігоря намальовано лише очима колеги (profile-colleague.html).
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Квест — режим колеги — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -80,8 +82,8 @@
         <div id="wf-profile" popover aria-label="Профіль">
           <ul class="wf-small">
             <li>Ігор Бондар · дизайнер</li>
-            <li><a href="profile-colleague.html" data-key="action.my_collection">Моя Колекція</a></li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a data-key="action.my_collection">Моя Колекція</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -106,7 +108,7 @@
         <p class="wf-event wf-small" data-key="badge.awaiting_confirmation">Чекає твого підтвердження</p>
         <dl class="wf-small">
           <dt data-key="label.peer_asks">Просить підтвердити</dt><dd>Олена Коваль, дизайнерка</dd>
-          <dt data-key="label.submitted_on">Здано</dt><dd>2 грудня [демо]</dd>
+          <dt data-key="label.submitted_on">Здано</dt><dd>2 грудня</dd>
         </dl>
         <section aria-labelledby="help-title">
           <h2 id="help-title" data-key="label.peer_help">Що зроблено для тебе</h2>
@@ -171,7 +173,7 @@
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

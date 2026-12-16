@@ -15,8 +15,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мапа пригод — помилка — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -28,6 +28,8 @@
     <li><a href="home-loading.html">Завантаження</a></li>
     <li><a href="home-empty.html">Порожньо</a></li>
     <li><a href="home-error.html" aria-current="page">Помилка</a></li>
+    <li><a href="home-signin.html">До входу</a></li>
+    <li><a href="home-setup.html">Перший запуск</a></li>
   </ul>
 </nav>
 
@@ -36,7 +38,7 @@
   <p>Розвилка 2 «Повтор вдався?» — «Спробувати ще»</p>
   <ul>
     <li><a href="home-loading.html">так → завантаження мапи</a></li>
-    <li>ні — Krona недоступна, показано останній відомий стан; вихід — повернутися пізніше (варіант у коментарі)</li>
+    <li><a href="#stale">ні → Krona недоступна, показано останній відомий стан</a></li>
   </ul>
 </nav>
 
@@ -68,7 +70,7 @@
           <ul class="wf-small">
             <li>Олена Коваль · дизайнерка</li>
             <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -92,13 +94,29 @@
       </div>
 
       <!-- Повідомлення про помилку: над світом, не рухається з ним -->
-      <article class="wf-map-state" role="alert" aria-labelledby="error-title">
+      <article class="wf-map-state wf-variant-default" role="alert" aria-labelledby="error-title">
         <h2 id="error-title" data-key="state.home.error.title">Мапа не завантажилась</h2>
         <p data-key="state.home.error.text">Твій прогрес і здані квести збережено, нічого не загубилось. Спробуй ще раз за хвилину.</p>
         <footer>
           <form class="wf-bare" action="home-loading.html" method="get"><button type="submit" data-key="action.retry">Спробувати ще</button></form>
+          <a class="wf-action" href="#stale" data-key="action.show_last_state">Показати останній відомий стан</a>
         </footer>
         <p class="wf-muted wf-small" data-key="state.error.help">Не минає? Напиши своєму ліду, Андрію Мельнику: він передасть, що Krona не працює.</p>
+      </article>
+
+      <!-- Варіант після другого невдалого повтору (flows.md, M, H_STALE → X_H): останній відомий стан, вихід без втрат -->
+      <article id="stale" class="wf-overlay wf-variant wf-map-state" role="status" aria-labelledby="stale-title">
+        <h2 id="stale-title" data-key="state.home.stale.title">Krona зараз недоступна</h2>
+        <p data-key="state.home.stale">Krona зараз недоступна. Показуємо мапу такою, якою вона була сьогодні о 9:40. Нічого не загубилось.</p>
+        <ul class="wf-small">
+          <li>Design System Master — 2/5 підтверджено</li>
+          <li>Team Player — 0/3 підтверджено</li>
+          <li>Доступність — 0/3 підтверджено</li>
+        </ul>
+        <p class="wf-muted wf-small" data-key="label.stale_readonly">Поки Krona недоступна, здавати квести не можна — повернись пізніше</p>
+        <footer>
+          <form class="wf-bare" action="home-loading.html" method="get"><button type="submit" class="wf-primary" data-key="action.retry_later">Спробувати пізніше</button></form>
+        </footer>
       </article>
 
       <!-- Керування мапою: над світом, не рухається з ним -->
@@ -139,7 +157,7 @@
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

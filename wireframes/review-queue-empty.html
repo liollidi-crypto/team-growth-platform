@@ -23,8 +23,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Черга рев'ю — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -77,7 +77,7 @@
         <div id="wf-profile" popover aria-label="Профіль">
           <ul class="wf-small">
             <li>Андрій Мельник · дизайн-лід, рев'юер</li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -119,12 +119,31 @@
           <li>Олена Коваль — Team Player, етап 1 «На доопрацюванні» 3 дні; Design System Master, етап 5 відкрито</li>
           <li>Ігор Бондар — Design System Master, етап 3 «Бібліотека компонентів» «У процесі»</li>
         </ul>
-        <footer><a class="wf-action" data-key="action.invite">Запросити</a></footer>
+        <footer><a class="wf-action" href="#invite" data-key="action.invite">Запросити</a></footer>
       </section>
+  <div id="invite" class="wf-overlay wf-modal">
+    <form role="dialog" aria-modal="true" aria-labelledby="inv-title" action="review-queue-empty.html#invited" method="get">
+      <p class="wf-zone">Запрошення · онбординг (бриф, розділ 8)</p>
+      <h2 id="inv-title"><span data-key="action.invite">Запросити</span> в команду</h2>
+      <p class="wf-small" data-key="label.invite_hint">Надішли колегам посилання: за ним вони приєднаються до простору команди як учасники</p>
+      <label><span data-key="label.invite_link">Посилання-запрошення</span><input name="link" readonly value="https://krona.app/join/demo-team"></label>
+      <p class="wf-muted wf-small" data-key="label.invite_open">Як саме працює запрошення, ще не вирішено [?]</p>
+      <footer>
+        <button type="submit" data-key="action.copy_invite">Скопіювати посилання</button>
+        <a class="wf-action" href="review-queue-empty.html" data-key="action.close_panel">Закрити</a>
+      </footer>
+    </form>
+  </div>
+  <div id="invited" class="wf-overlay wf-modal">
+    <section role="dialog" aria-modal="true" aria-labelledby="invd-title">
+      <h2 id="invd-title" data-key="state.invite.copied">Посилання скопійовано: надішли його колегам</h2>
+      <footer><a class="wf-primary" href="review-queue-empty.html" data-key="action.close_panel">Закрити</a></footer>
+    </section>
+  </div>
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

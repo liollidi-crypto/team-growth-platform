@@ -27,8 +27,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Колекція — вайрфрейм · Krona</title>
-<link rel="stylesheet" href="../_nav/nav.css?v=cb5a27f0">
-<link rel="stylesheet" href="_frame.css?v=c9c66e27">
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
 </head>
 <body data-root="../">
 
@@ -81,7 +81,7 @@
           <ul class="wf-small">
             <li>Олена Коваль · дизайнерка</li>
             <li><a href="profile.html" data-key="action.my_collection">Моя Колекція</a></li>
-            <li><a data-key="action.sign_out">Вийти</a></li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
           </ul>
         </div></li>
     </ul>
@@ -92,7 +92,7 @@
         <p class="wf-zone">Зона 1 · Колекція · job S2, R5</p>
         <h1>Колекція</h1>
       </header>
-      <section aria-labelledby="art-title">
+      <section class="wf-variant-default" aria-labelledby="art-title">
         <p class="wf-zone">Зона 2 · Вітрина артефактів · S2: артефакт і відзнака відкривають «Досягнення»</p>
         <h2 id="art-title" data-key="section.collection.artifacts">Артефакти</h2>
         <p class="wf-muted wf-small" data-key="label.collection_no_artifacts">Артефакта ще немає: він з'явиться на полиці, коли підтвердять усі етапи пригоди</p>
@@ -135,6 +135,52 @@
           </li>
         </ul>
       </section>
+      <!-- Варіант «після здобуття» (2026-12-16): той самий момент, що на achievement.html (18 грудня, Design System Master здобуто).
+           Відкривається з «До Колекції» на Досягненні. Замінює полицю й зароблені зірочки; решта зон та сама -->
+      <div id="obtained" class="wf-overlay wf-variant wf-stack">
+        <section aria-labelledby="art-o-title">
+          <p class="wf-zone">Зона 2 · Вітрина артефактів · момент 18 грудня: Design System Master здобуто</p>
+          <h2 id="art-o-title" data-key="section.collection.artifacts">Артефакти</h2>
+          <ul class="wf-row wf-shelf" aria-label="Полиця артефактів">
+            <li>
+            <article aria-labelledby="art-o-dsm">
+              <div class="wf-box wf-object is-obtained" aria-hidden="true">Візуальне представлення трофея · здобутий</div>
+              <h3 id="art-o-dsm"><a href="achievement.html">Design System Master</a></h3>
+              <p class="wf-small"><span data-key="label.obtained_on">Здобуто</span> 18 грудня · 10 + 2 ★</p>
+              <section aria-labelledby="art-o-badges">
+                <h4 id="art-o-badges" data-key="section.collection.badges">Відзнаки</h4>
+                <ul class="wf-small">
+                  <li>Аудит дизайн-системи · +1 ★</li><li>Variables і стилі · +2 ★</li><li>Бібліотека компонентів · +2 ★</li>
+                  <li>Впровадження в реальний проєкт · +3 ★</li><li>Демонстрація результатів і користі · +2 ★</li>
+                </ul>
+              </section>
+              <footer><a class="wf-primary" href="achievement.html" data-key="action.adventure_view">Переглянути</a></footer>
+            </article>
+            </li>
+            <li>
+            <article aria-labelledby="art-o-tp">
+              <div class="wf-box wf-object is-progress" aria-hidden="true">Візуальне представлення трофея · контур, пригода в процесі</div>
+              <h3 id="art-o-tp"><a href="trophy.html">Team Player</a></h3>
+              <p class="wf-small" data-key="label.artifact_reward">7 + 2 ★ за пригоду</p>
+              <footer><a class="wf-action" href="trophy.html" data-key="action.adventure_continue" aria-describedby="art-o-tp">Продовжити</a></footer>
+            </article>
+            </li>
+            <li>
+            <article aria-labelledby="art-o-a11y">
+              <div class="wf-box wf-object is-available" aria-hidden="true">Візуальне представлення трофея · контур</div>
+              <h3 id="art-o-a11y"><a href="trophy.html">Доступність</a></h3>
+              <footer><a class="wf-action" href="trophy.html" data-key="action.adventure_new" aria-describedby="art-o-a11y">Нова пригода</a></footer>
+            </article>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="stars-o-title">
+          <p class="wf-zone">Зона 4 · Зароблені зірочки · публічне</p>
+          <h2 id="stars-o-title" data-key="label.earned_total">Зароблено за весь час</h2>
+          <p><strong>13,5 ★</strong> <span class="wf-muted wf-small" data-key="label.stars_public">за весь час, бачать колеги</span></p>
+          <p class="wf-muted wf-small" data-key="label.stars_kept">Від обміну в Магазині не зменшується</p>
+        </section>
+      </div>
 <div class="wf-cols">
       <section aria-labelledby="contrib-title">
         <p class="wf-zone">Зона 3 · Внесок у команду · відзнаки побічних квестів</p>
@@ -143,7 +189,7 @@
           <li><a href="achievement.html">Шаблон опису handoff для розробки</a> · +1,5 ★ · soft skills</li>
         </ul>
       </section>
-      <section aria-labelledby="stars-title">
+      <section class="wf-variant-default" aria-labelledby="stars-title">
         <p class="wf-zone">Зона 4 · Зароблені зірочки · публічне</p>
         <h2 id="stars-title" data-key="label.earned_total">Зароблено за весь час</h2>
         <p><strong>4,5 ★</strong> <span class="wf-muted wf-small" data-key="label.stars_public">за весь час, бачать колеги</span></p>
@@ -155,7 +201,7 @@
   </main>
 </div>
 
-<script src="../_nav/tree.js?v=cb5a27f0"></script>
-<script src="../_nav/nav.js?v=cb5a27f0"></script>
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
 </body>
 </html>

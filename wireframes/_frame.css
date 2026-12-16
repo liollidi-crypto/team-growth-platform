@@ -367,7 +367,7 @@
 .device .wf-sidepanel > header > * { grid-column: 1; }
 .device .wf-sidepanel > header > a.wf-action { grid-column: 2; grid-row: 1 / span 3; padding: 4px 10px; }
 /* Модальне вікно: підтвердження дії, затемнення сірим */
-.device .wf-modal { position: fixed; inset: 0; z-index: 20; place-items: center; background: rgba(0, 0, 0, .35); border: 0; padding: 24px; }
+.device .wf-modal { position: fixed; inset: 0; z-index: 20; place-items: center; background: color-mix(in srgb, var(--wf-ink) 35%, transparent); border: 0; padding: 24px; }
 .device .wf-modal > [role="dialog"] { background: var(--wf-bg); border: 1px solid var(--wf-ink); padding: 20px; width: min(480px, 100%); display: grid; gap: 12px; }
 /* Вкладки без JS: панель за замовчуванням видно, доки не вибрано іншу через :target */
 .device .wf-tabpanel:not(.is-default):not(:target) { display: none; }
@@ -398,7 +398,7 @@
 .device .wf-segmented label { display: block; position: relative; border: 1px solid var(--wf-ink); padding: 8px 14px; cursor: pointer; }
 .device .wf-segmented label + label { border-left: 0; }
 .device .wf-segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.device .wf-segmented label:has(input:checked) { background: var(--wf-fill); font-weight: bold; box-shadow: inset 0 -3px 0 var(--wf-ink); }
+.device .wf-segmented label:has(input:checked) { background: var(--wf-fill); font-weight: bold; border-bottom-width: 3px; }
 .device .wf-segmented label:has(input:focus-visible) { outline: 2px solid var(--wf-ink); outline-offset: 2px; }
 .device .wf-segmented:disabled label { cursor: default; color: var(--wf-muted); }
 .device fieldset.wf-plain { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
@@ -425,6 +425,9 @@
 .device .wf-chat-input { display: flex; gap: 6px; align-items: center; border: 0; padding: 0; }
 .device .wf-chat-input input { flex: 1; padding: 6px 10px; }
 .device .wf-chat-input button { padding: 6px 12px; }
+
+/* Вхід: одна вузька колонка по центру ігрового простору */
+.device .wf-signin { max-width: 420px; justify-self: center; margin-top: 48px; }
 
 /* Атрибут hidden сильніший за display з правил вище */
 .device [hidden] { display: none !important; }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html). Стан із розділу «Стани, а не екрани»:
+  «перший запуск простору» (sitemap.md; signin.html і setup.html злито в стани головного, «Прив'язані функції»).
+  Файл стану поза типовими empty/loading/error/success — home-setup.html (_conventions.md, розділ 6, 2026-12-16).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Перший запуск порожнього простору: «Назвіть простір і запросіть команду», потім створити першу пригоду
+  (sitemap.md, «Empty-стани: з чого почати»; «Прив'язані функції»: setup.html). Хто створює простір і чи стає першим рев'юером — ❓ 5:
+  у вайрфреймі це Андрій, роль рев'юера. Головна дія — «Створити першу пригоду» → trophy-edit.html.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мапа пригод — перший запуск — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Мапа пригод»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="home.html">Базова сторінка</a></li>
+    <li><a href="home-loading.html">Завантаження</a></li>
+    <li><a href="home-empty.html">Порожньо</a></li>
+    <li><a href="home-error.html">Помилка</a></li>
+    <li><a href="home-signin.html">До входу</a></li>
+    <li><a href="home-setup.html" aria-current="page">Перший запуск</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Далі</p>
+  <ul>
+    <li><a href="trophy-edit.html">створити першу пригоду → побудова маршруту</a></li>
+    <li><a href="catalog-reviewer.html">пізніше → Контент гри</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель рев'юера: та сама форма, що в учасника, пункти свої (sitemap.md, «Рев'юер — 3 пункти»).
+       Андрій має лише роль рев'юера: балансу й перемикача ролей немає -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+    <nav class="app-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="review-queue.html" data-key="nav.reviewer.review">Рев'ю</a></li>
+        <li><a href="catalog-reviewer.html" aria-current="page" data-key="nav.reviewer.content">Контент гри</a></li>
+        <li><a href="requests-admin.html" data-key="nav.reviewer.rewards">Видача винагород</a></li>
+      </ul>
+    </nav>
+    <ul class="wf-globals">
+      <li><button type="button" popovertarget="wf-notes" data-key="nav.notifications" aria-label="Сповіщення: 2 нові">Сповіщення · 2</button>
+        <div id="wf-notes" popover aria-label="Сповіщення">
+          <ul class="wf-small">
+            <li><a href="review.html">Олена Коваль здала квест</a><br>Впровадження в реальний проєкт · Design System Master</li>
+            <li><a href="requests-admin.html">Новий запит на винагороду</a><br>Олена Коваль · Піца або сертифікат на доставку · 4 ★</li>
+          </ul>
+        </div></li>
+      <li><button type="button" popovertarget="wf-profile" data-key="nav.profile" aria-label="Профіль: Андрій Мельник">Профіль</button>
+        <div id="wf-profile" popover aria-label="Профіль">
+          <ul class="wf-small">
+            <li>Андрій Мельник · дизайн-лід, рев'юер</li>
+            <li><a href="home-signin.html" data-key="action.sign_out">Вийти</a></li>
+          </ul>
+        </div></li>
+    </ul>
+  </header>
+
+  <main class="app-main">
+    <section aria-labelledby="setup-title">
+      <p class="wf-zone">Зона 1 · Перший запуск · простір порожній</p>
+      <p class="wf-muted" data-key="home.world">Світ Krona</p>
+      <h1 id="setup-title"><span class="wf-muted wf-small">Мапа пригод</span> <span data-key="state.setup.title">Світ ще порожній</span></h1>
+      <p data-key="state.setup.text">Назви простір команди, запроси колег і створи першу пригоду — вона з'явиться на мапі для всіх.</p>
+      <p class="wf-muted wf-small" data-key="label.setup_open">Хто створює простір і чи стає першим рев'юером, ще не вирішено [?]</p>
+      <ol class="wf-list">
+        <li><form class="wf-bare" action="home-setup.html#named" method="get" aria-labelledby="st1">
+          <h2 id="st1"><span data-key="label.step">Крок 1</span>. <span data-key="label.space_name">Назва простору</span></h2>
+          <label><span class="wf-sr" data-key="label.space_name">Назва простору</span><input name="space" required value="Дизайн-команда"></label>
+          <footer><button type="submit" data-key="action.save">Зберегти</button></footer>
+          <p id="named" class="wf-overlay wf-small" data-key="state.setup.named">Назву збережено</p>
+        </form></li>
+        <li><section aria-labelledby="st2">
+          <h2 id="st2"><span data-key="label.step">Крок 2</span>. <span data-key="action.invite">Запросити</span> команду</h2>
+          <label><span data-key="label.invite_link">Посилання-запрошення</span><input name="link" readonly value="https://krona.app/join/demo-team"></label>
+          <p class="wf-muted wf-small" data-key="label.invite_open">Як саме працює запрошення, ще не вирішено [?]</p>
+          <footer><a class="wf-action" href="#copied" data-key="action.copy_invite">Скопіювати посилання</a></footer>
+          <p id="copied" class="wf-overlay wf-small" data-key="state.invite.copied">Посилання скопійовано: надішли його колегам</p>
+        </section></li>
+        <li><section aria-labelledby="st3">
+          <h2 id="st3"><span data-key="label.step">Крок 3</span>. <span data-key="action.create_first_adventure">Створити першу пригоду</span></h2>
+          <p class="wf-small" data-key="label.setup_first_adventure">Без пригоди гравцям нічого обрати: на старті — 3 пригоди по 3–5 квестів і 2–3 побічні квести</p>
+          <footer><a class="wf-primary" href="trophy-edit.html" data-key="action.create_first_adventure">Створити першу пригоду</a>
+            <a class="wf-action" href="catalog-reviewer.html" data-key="nav.reviewer.content">Контент гри</a></footer>
+        </section></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
+</body>
+</html>

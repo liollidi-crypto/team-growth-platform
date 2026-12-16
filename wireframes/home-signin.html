@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  Екран: Мапа пригод — головний (sitemap.md, реєстр: група «Пригоди», файл home.html). Стан із розділу «Стани, а не екрани»:
+  «до входу» (sitemap.md; signin.html і setup.html злито в стани головного, «Прив'язані функції»).
+  Файл стану поза типовими empty/loading/error/success — home-signin.html (_conventions.md, розділ 6, 2026-12-16).
+  Дані — демо-набір _conventions.md, розділ 5. Написи — ключі microcopy.md (data-key).
+  Вхід і приєднання за запрошенням (sitemap.md, «Прив'язані функції»: signin.html). Спосіб входу в брифі не визначено [?]:
+  у вайрфреймі — пошта й пароль як місце для нього. SSO — поза MVP ✅. «Увійти» → home-loading.html.
+  Помилка введення — біля поля (required, type=email). Неправильні дані — варіант у коментарі: «Пошта чи пароль не підходять» + «Спробувати ще».
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мапа пригод — до входу — вайрфрейм · Krona</title>
+<link rel="stylesheet" href="../_nav/nav.css?v=e7a1e747">
+<link rel="stylesheet" href="_frame.css?v=92ab2597">
+</head>
+<body data-root="../">
+
+<!-- Стани екрана: інструмент перегляду вайрфрейма, поза продуктом (_conventions.md, розділ 7) -->
+<nav class="wf-states" aria-label="Стани екрана «Мапа пригод»">
+  <p>Стани екрана:</p>
+  <ul>
+    <li><a href="home.html">Базова сторінка</a></li>
+    <li><a href="home-loading.html">Завантаження</a></li>
+    <li><a href="home-empty.html">Порожньо</a></li>
+    <li><a href="home-error.html">Помилка</a></li>
+    <li><a href="home-signin.html" aria-current="page">До входу</a></li>
+    <li><a href="home-setup.html">Перший запуск</a></li>
+  </ul>
+</nav>
+
+<!-- Переходи вайрфрейма за flow M (flows.md): розвилки, які вирішує система, з обома гілками. Поза продуктом -->
+<nav class="wf-flow" aria-label="Переходи за flow M">
+  <p>Вхід</p>
+  <ul>
+    <li><a href="home-loading.html">увійшов → завантаження мапи</a></li>
+    <li><a href="home-setup.html">перший користувач простору → перший запуск</a></li>
+  </ul>
+</nav>
+
+<div class="device">
+
+  <!-- Верхня панель до входу: та сама панель, лише назва продукту — меню й баланс з'являються після входу -->
+  <header class="app-header">
+    <p><strong>Krona</strong></p>
+  </header>
+
+  <main class="app-main">
+    <section class="wf-signin" aria-labelledby="signin-title">
+      <p class="wf-zone">Зона 1 · Вхід · до входу</p>
+      <p class="wf-muted" data-key="home.world">Світ Krona</p>
+      <h1 id="signin-title" data-key="section.signin">Вхід у Krona</h1>
+      <form action="home-loading.html" method="get" aria-labelledby="signin-title">
+        <label><span data-key="label.email">Робоча пошта</span><input type="email" name="email" required autocomplete="email" value="olena.koval@studio.example"></label>
+        <label><span data-key="label.password">Пароль</span><input type="password" name="password" required autocomplete="current-password"></label>
+        <p class="wf-muted wf-small" data-key="label.signin_method_open">Спосіб входу ще не вирішено [?]: тут — місце для нього</p>
+        <footer><button type="submit" class="wf-primary" data-key="action.sign_in">Увійти</button></footer>
+      </form>
+      <p class="wf-small" data-key="label.signin_invite">Тебе запросили в команду? Відкрий посилання-запрошення з листа чи месенджера — воно приведе сюди</p>
+    </section>
+  </main>
+</div>
+
+<script src="../_nav/tree.js?v=e7a1e747"></script>
+<script src="../_nav/nav.js?v=e7a1e747"></script>
+</body>
+</html>

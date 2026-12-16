@@ -168,8 +168,13 @@
       '<h4 id="q-' + id + '">' + esc(q.title) + '</h4><p class="wf-small">' + ICON[q.status] + ' ' + esc(q.status) +
       ' · +' + q.stars + ' ★</p><footer>' + acts + '</footer></article></li>';
   }
+  // Ключі microcopy.md для написів, які малює скрипт (2026-12-16)
+  var KEYS = { 'Відкрити': 'action.quest_open', 'Здати квест ↗': 'action.submit_open', 'Здати знову ↗': 'action.rework_open',
+    'Переглянути': 'action.quest_view', 'Прийняти виклик': 'action.start_task', 'Відмовитися': 'action.decline_task' };
+  function k(key, text) { return '<span data-key="' + key + '">' + text + '</span>'; }
   function btn(act, id, text, primary) {
-    return '<button type="button"' + (primary ? ' class="wf-primary"' : '') + ' data-act="' + act + '" data-id="' + id + '">' + text + '</button>';
+    return '<button type="button"' + (primary ? ' class="wf-primary"' : '') + ' data-act="' + act + '" data-id="' + id + '"' +
+      (KEYS[text] ? ' data-key="' + KEYS[text] + '"' : '') + '>' + text + '</button>';
   }
   function renderTracker() {
     var need = order.filter(function (id) { return ACTION.indexOf(quests[id].status) > -1; });
@@ -212,27 +217,27 @@
   }
   function chat(id) {
     var list = chats[id] || [];
-    return '<details class="wf-chat" id="chat-' + id + '"><summary>Обговорення квесту' +
-      (list.length ? '<span class="wf-muted wf-small"> · ' + list.length + ' повідомлення</span>' : '') + '</summary>' +
-      (list.length ? '' : '<p class="wf-chat-empty wf-muted wf-small">Є питання щодо квесту? Запитай рев\'юера або уточни умови завдання</p>') +
+    return '<details class="wf-chat" id="chat-' + id + '"><summary>' + k('section.quest.discussion', 'Обговорення квесту') +
+      (list.length ? '<span class="wf-muted wf-small"> · ' + k('label.discussion_count', list.length + ' повідомлення') + '</span>' : '') + '</summary>' +
+      (list.length ? '' : '<p class="wf-chat-empty wf-muted wf-small" data-key="label.discussion_empty">Є питання щодо квесту? Запитай рев\'юера або уточни умови завдання</p>') +
       '<ol class="wf-chat-log" aria-label="Історія повідомлень">' + list.map(msg).join('') + '</ol>' +
-      '<form class="wf-chat-input" data-chat="' + id + '"><label class="wf-sr" for="chat-' + id + '-msg">Повідомлення</label>' +
-      '<input id="chat-' + id + '-msg" type="text" placeholder="Написати повідомлення..." autocomplete="off" required>' +
-      '<button type="submit" aria-label="Надіслати повідомлення"><span aria-hidden="true">➤</span></button></form></details>';
+      '<form class="wf-chat-input" data-chat="' + id + '"><label class="wf-sr" for="chat-' + id + '-msg" data-key="label.message_field">Повідомлення</label>' +
+      '<input id="chat-' + id + '-msg" type="text" data-key="label.message_placeholder" placeholder="Написати повідомлення..." autocomplete="off" required>' +
+      '<button type="submit" aria-label="Надіслати повідомлення" data-key="action.message_send"><span aria-hidden="true">➤</span></button></form></details>';
   }
 
   function criteria(q) {
-    return '<h3 class="wf-small">Критерії приймання</h3><ul class="wf-small">' +
+    return '<h3 class="wf-small" data-key="label.criteria">Критерії приймання</h3><ul class="wf-small">' +
       q.criteria.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
   }
-  function routeLink() { return '<a class="wf-action" href="trophy-loading.html">До маршруту</a>'; }
+  function routeLink() { return '<a class="wf-action" href="trophy-loading.html" data-key="action.to_route">До маршруту</a>'; }
   function brief(id) {
     var q = quests[id], h = '<p class="wf-small">' + ICON[q.status] + ' ' + esc(q.status) + ' · +' + q.stars + ' ★</p>' +
-      '<dl class="wf-small"><dt>Мета</dt><dd>' + esc(q.goal) + '</dd>' +
-      (q.real ? '<dt>Реальний проєкт</dt><dd>' + esc(q.real) + '</dd>' : '') +
-      '<dt>Перевіряє</dt><dd>Андрій Мельник, дизайн-лід</dd></dl>' + criteria(q);
-    if (q.comment) h += '<h3 class="wf-small">Коментар рев\'юера</h3><blockquote class="wf-small">' + esc(q.comment) + '</blockquote>';
-    h += '<p class="wf-muted wf-small">Кожну здачу дивиться рев\'юер, автоматичного зарахування немає.</p><footer>';
+      '<dl class="wf-small"><dt data-key="label.goal">Мета</dt><dd>' + esc(q.goal) + '</dd>' +
+      (q.real ? '<dt data-key="label.real_project">Реальний проєкт</dt><dd>' + esc(q.real) + '</dd>' : '') +
+      '<dt data-key="label.reviewer">Перевіряє</dt><dd>Андрій Мельник, дизайн-лід</dd></dl>' + criteria(q);
+    if (q.comment) h += '<h3 class="wf-small" data-key="label.reviewer_comment">Коментар рев\'юера</h3><blockquote class="wf-small">' + esc(q.comment) + '</blockquote>';
+    h += '<p class="wf-muted wf-small" data-key="label.no_auto">Кожну здачу дивиться рев\'юер, автоматичного зарахування немає</p><footer>';
     if (q.status === 'Доступне') h += btn('accept', id, 'Прийняти виклик', true);
     if (q.status === 'У процесі') h += btn('submit', id, 'Здати квест ↗', true);
     if (q.status === 'На доопрацюванні') h += btn('submit', id, 'Здати знову ↗', true);
@@ -242,30 +247,30 @@
   function viewPanel(id) {
     var q = quests[id];
     return '<p class="wf-small">' + ICON[q.status] + ' ' + esc(q.status) + ' · +' + q.stars + ' ★</p>' +
-      '<dl class="wf-small"><dt>Здано</dt><dd>' + esc(q.submittedOn || 'щойно') + '</dd>' +
-      '<dt>Посилання</dt><dd>' + esc(q.submitted || '') + '</dd><dt>Вирішує</dt><dd>Рев\'юер: Андрій Мельник</dd>' +
-      (q.reminded ? '<dt>Рев\'юерам нагадано</dt><dd>' + esc(q.reminded) + '</dd>' : '') + '</dl>' +
-      '<p class="wf-muted wf-small">Наступні етапи вже відкриті: можна рухатися далі, поки чекаєш.</p>' +
+      '<dl class="wf-small"><dt data-key="label.submitted_on">Здано</dt><dd>' + esc(q.submittedOn || 'щойно') + '</dd>' +
+      '<dt data-key="label.result_link">Посилання на результат</dt><dd>' + esc(q.submitted || '') + '</dd><dt data-key="label.decides">Вирішує</dt><dd>Рев\'юер: Андрій Мельник</dd>' +
+      (q.reminded ? '<dt data-key="label.reminded">Рев\'юерам нагадано</dt><dd>' + esc(q.reminded) + '</dd>' : '') + '</dl>' +
+      '<p class="wf-muted wf-small" data-key="label.keep_going">Наступні етапи вже відкриті: можна рухатися далі, поки чекаєш</p>' +
       '<footer>' + btn('decline', id, 'Відмовитися') + routeLink() + '</footer>' + chat(id);
   }
   function submitForm(id) {
     var q = quests[id];
-    return '<h3>Здача</h3>' +
-      (q.comment ? '<h3 class="wf-small">Коментар рев\'юера</h3><blockquote class="wf-small">' + esc(q.comment) + '</blockquote>' : '') +
+    return '<h3 data-key="section.quest.submit">Здача</h3>' +
+      (q.comment ? '<h3 class="wf-small" data-key="label.reviewer_comment">Коментар рев\'юера</h3><blockquote class="wf-small">' + esc(q.comment) + '</blockquote>' : '') +
       criteria(q) +
       '<form id="submit-form" novalidate data-id="' + id + '">' +
-      '<label>Посилання на результат<input type="url" id="f-link" name="link" placeholder="https://" aria-describedby="f-hint f-error" required></label>' +
-      '<p class="wf-muted wf-small" id="f-hint">Перевір, що посилання відкривається без твого доступу.</p>' +
-      '<p class="wf-error" id="f-error" hidden>Додай посилання на результат, що починається з https://</p>' +
-      '<label>Опис виконаної роботи (необов\'язково)<textarea id="f-comment" rows="3" placeholder="Розкажи, що вдалося зробити та на що варто звернути увагу під час рев\'ю"></textarea></label>' +
-      '<footer><button type="submit">Подати на рев\'ю</button></footer></form>' + chat(id);
+      '<label>' + k('label.result_link', 'Посилання на результат') + '<input type="url" id="f-link" name="link" placeholder="https://" aria-describedby="f-hint f-error" required></label>' +
+      '<p class="wf-muted wf-small" id="f-hint" data-key="label.link_hint">Перевір, що посилання відкривається без твого доступу</p>' +
+      '<p class="wf-error" id="f-error" data-key="label.link_error" hidden>Додай посилання на результат, що починається з https://</p>' +
+      '<label>' + k('label.work_description', 'Опис виконаної роботи (необов\'язково)') + '<textarea id="f-comment" rows="3" data-key="label.work_description_ph" placeholder="Розкажи, що вдалося зробити та на що варто звернути увагу під час рев\'ю"></textarea></label>' +
+      '<footer><button type="submit" data-key="action.submit_review">Подати на рев\'ю</button></footer></form>' + chat(id);
   }
   function success(id) {
     var q = quests[id], next = q.opened ? quests[q.opened] : null;
-    var h = '<p><strong>Здано.</strong> Квест на перевірці — рішення прийде подією на маршруті й сповіщенням.</p>';
+    var h = '<p data-key="label.submitted_wait">Здано. Квест на перевірці — рішення прийде подією на маршруті й сповіщенням</p>';
     if (next) {
-      h += '<section aria-labelledby="ev-title"><h3 id="ev-title">Шлях відкрито</h3>' +
-        '<p class="wf-muted wf-small">Наступний етап вийшов із туману</p><h4>' + esc(next.title) + '</h4>' +
+      h += '<section aria-labelledby="ev-title"><h3 id="ev-title" data-key="event.path_opened">Шлях відкрито</h3>' +
+        '<p class="wf-muted wf-small" data-key="label.next_opened">Наступний етап вийшов із туману</p><h4>' + esc(next.title) + '</h4>' +
         '<p class="wf-small">○ Доступне · +' + next.stars + ' ★</p><p class="wf-small">' + esc(next.goal) + '</p>' +
         criteria(next) + '<footer>' + btn('accept', q.opened, 'Прийняти виклик', true) + '</footer></section>';
     }
@@ -317,7 +322,7 @@
       box.querySelector('.wf-chat-log').insertAdjacentHTML('beforeend', msg(chats[cid][chats[cid].length - 1]));
       var empty = box.querySelector('.wf-chat-empty'); if (empty) empty.remove();
       var sum = box.querySelector('summary');
-      sum.innerHTML = 'Обговорення квесту<span class="wf-muted wf-small"> · ' + chats[cid].length + ' повідомлення</span>';
+      sum.innerHTML = k('section.quest.discussion', 'Обговорення квесту') + '<span class="wf-muted wf-small"> · ' + k('label.discussion_count', chats[cid].length + ' повідомлення') + '</span>';
       field.value = ''; field.focus();
       return;
     }
